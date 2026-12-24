@@ -4,8 +4,8 @@ import { Scene } from "@/components/scene";
 import { SectionArt } from "@/components/section-art";
 import { CrimeBars, MeetingList, Provenance, RiverGauges, SampleTag, Section, Unavailable } from "@/components/ui";
 import { linkOuts } from "@/lib/config";
-import { monthName, shortDate } from "@/lib/format";
-import { getAll } from "@/lib/items";
+import { longDate, monthName, shortDate } from "@/lib/format";
+import { getAll, getNow } from "@/lib/items";
 import { buildStories, latestUpdates, type Story } from "@/lib/stories";
 
 function Meta({ story }: { story: Story }) {
@@ -33,7 +33,7 @@ function StoryCard({ story }: { story: Story }) {
 }
 
 export default async function Home() {
-  const feeds = await getAll();
+  const [feeds, now] = await Promise.all([getAll(), getNow()]);
   const { meetings, rivers, hygiene, crime, floods } = feeds;
   const [lead, ...others] = buildStories(feeds);
   const updates = latestUpdates(feeds, 8);
@@ -44,6 +44,7 @@ export default async function Home() {
     <>
       <div className="bg-kent text-white">
         <div className="gutter pt-8 pb-6 md:pt-10">
+          <p className="mb-5 text-lg">{longDate(now)}</p>
           {lead ? (
             <article>
               <p className="mb-2">
