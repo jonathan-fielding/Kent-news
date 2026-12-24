@@ -1,0 +1,152 @@
+[
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5125&EVT=101&DT=M:Minutes published: Meeting of Wednesday, 21st October, 2026 7.00 pm, Planning Committee",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-10-28T15:35:00.000Z",
+    "title": "Minutes published: Meeting of Wednesday, 21st October, 2026 7.00 pm, Planning Committee",
+    "link": "https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5125&EVT=101&DT=M",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Minutes",
+      "committee": "Planning Committee",
+      "meetingDate": "2026-10-21"
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5102&EVT=101&DT=M:Minutes published: Meeting of Thursday, 15th October, 2026 7.00 pm, Council",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-10-21T16:08:00.000Z",
+    "title": "Minutes published: Meeting of Thursday, 15th October, 2026 7.00 pm, Council",
+    "link": "https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5102&EVT=101&DT=M",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Minutes",
+      "committee": "Council",
+      "meetingDate": "2026-10-15"
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5125&EVT=101&DT=A:Agenda supplement published - Update Report & List of Speakers : Meeting of Wednesday, 21st October, 2026 7.00 pm, Planning Committee",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-10-20T16:59:00.000Z",
+    "title": "Agenda supplement published - Update Report & List of Speakers : Meeting of Wednesday, 21st October, 2026 7.00 pm, Planning Committee",
+    "link": "https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5125&EVT=101&DT=A",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Agenda",
+      "committee": "Planning Committee",
+      "meetingDate": "2026-10-21"
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5094&EVT=101&DT=M:Minutes published: Meeting of Thursday, 8th October, 2026 7.00 pm, Cabinet",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-10-13T16:49:00.000Z",
+    "title": "Minutes published: Meeting of Thursday, 8th October, 2026 7.00 pm, Cabinet",
+    "link": "https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5094&EVT=101&DT=M",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Minutes",
+      "committee": "Cabinet",
+      "meetingDate": "2026-10-08"
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5149&EVT=101&DT=M:Minutes published: Meeting of Thursday, 8th October, 2026 6.00 pm, Selection & Constitutional Review Committee",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-10-13T16:31:00.000Z",
+    "title": "Minutes published: Meeting of Thursday, 8th October, 2026 6.00 pm, Selection & Constitutional Review Committee",
+    "link": "https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5149&EVT=101&DT=M",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Minutes",
+      "committee": "Selection & Constitutional Review Committee",
+      "meetingDate": "2026-10-08"
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5102&EVT=101&DT=A:Agenda supplement published - &#39;To Follow&#39; Minutes : Meeting of Thursday, 15th October, 2026 7.00 pm, Council",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-10-13T16:17:00.000Z",
+    "title": "Agenda supplement published - &#39;To Follow&#39; Minutes : Meeting of Thursday, 15th October, 2026 7.00 pm, Council",
+    "link": "https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5102&EVT=101&DT=A",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Minutes",
+      "committee": "Council",
+      "meetingDate": "2026-10-15"
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5112&EVT=101&DT=M:Minutes published: Meeting of Tuesday, 6th October, 2026 6.30 pm, Audit Committee",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-10-13T15:54:00.000Z",
+    "title": "Minutes published: Meeting of Tuesday, 6th October, 2026 6.30 pm, Audit Committee",
+    "link": "https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5112&EVT=101&DT=M",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Minutes",
+      "committee": "Audit Committee",
+      "meetingDate": "2026-10-06"
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5102&EVT=101&DT=A:Agenda supplement published - Agenda Item 12 and further Motions under Agenda Item 14 : Meeting of Thursday, 15th October, 2026 7.00 pm, Council",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-10-09T16:07:00.000Z",
+    "title": "Agenda supplement published - Agenda Item 12 and further Motions under Agenda Item 14 : Meeting of Thursday, 15th October, 2026 7.00 pm, Council",
+    "link": "https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5102&EVT=101&DT=A",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Agenda",
+      "committee": "Council",
+      "meetingDate": "2026-10-15"
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5149&EVT=101&DT=A:Agenda supplement published - Supplementary Agenda - Tabled Papers : Meeting of Thursday, 8th October, 2026 6.00 pm, Selection & Constitutional Review Committee",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-10-08T12:10:00.000Z",
+    "title": "Agenda supplement published - Supplementary Agenda - Tabled Papers : Meeting of Thursday, 8th October, 2026 6.00 pm, Selection & Constitutional Review Committee",
+    "link": "https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5149&EVT=101&DT=A",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Agenda",
+      "committee": "Selection & Constitutional Review Committee",
+      "meetingDate": "2026-10-08"
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5094&EVT=101&DT=A:Agenda supplement published - Agenda Item 15 - Parking Tariff Review : Meeting of Thursday, 8th October, 2026 7.00 pm, Cabinet",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-10-02T10:22:00.000Z",
+    "title": "Agenda supplement published - Agenda Item 15 - Parking Tariff Review : Meeting of Thursday, 8th October, 2026 7.00 pm, Cabinet",
+    "link": "https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5094&EVT=101&DT=A",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Agenda",
+      "committee": "Cabinet",
+      "meetingDate": "2026-10-08"
+    }
+  }
+]

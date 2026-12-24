@@ -1,0 +1,227 @@
+[
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5158&EVT=101&DT=M:Minutes published: Meeting of Tuesday, 22nd September, 2026 7.00 pm, Overview and Scrutiny Committee",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-09-29T14:49:00.000Z",
+    "title": "Minutes published: Meeting of Tuesday, 22nd September, 2026 7.00 pm, Overview and Scrutiny Committee",
+    "link": "https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5158&EVT=101&DT=M",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Minutes",
+      "committee": "Overview and Scrutiny Committee",
+      "meetingDate": "2026-09-22"
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5106&EVT=101&DT=M:Minutes published: Meeting of Tuesday, 22nd September, 2026 2.00 pm, Trading and Enterprise Board",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-09-25T14:24:00.000Z",
+    "title": "Minutes published: Meeting of Tuesday, 22nd September, 2026 2.00 pm, Trading and Enterprise Board",
+    "link": "https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5106&EVT=101&DT=M",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Minutes",
+      "committee": "Trading and Enterprise Board",
+      "meetingDate": "2026-09-22"
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5124&EVT=101&DT=M:Minutes published: Meeting of Wednesday, 16th September, 2026 7.00 pm, Planning Committee",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-09-23T15:53:00.000Z",
+    "title": "Minutes published: Meeting of Wednesday, 16th September, 2026 7.00 pm, Planning Committee",
+    "link": "https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5124&EVT=101&DT=M",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Minutes",
+      "committee": "Planning Committee",
+      "meetingDate": "2026-09-16"
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5093&EVT=101&DT=M:Minutes published: Meeting of Thursday, 10th September, 2026 7.00 pm, Cabinet",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-09-15T16:18:00.000Z",
+    "title": "Minutes published: Meeting of Thursday, 10th September, 2026 7.00 pm, Cabinet",
+    "link": "https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5093&EVT=101&DT=M",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Minutes",
+      "committee": "Cabinet",
+      "meetingDate": "2026-09-10"
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5124&EVT=101&DT=A:Agenda supplement published - Update Report & Speakers List : Meeting of Wednesday, 16th September, 2026 7.00 pm, Planning Committee",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-09-15T16:11:00.000Z",
+    "title": "Agenda supplement published - Update Report & Speakers List : Meeting of Wednesday, 16th September, 2026 7.00 pm, Planning Committee",
+    "link": "https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5124&EVT=101&DT=A",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Agenda",
+      "committee": "Planning Committee",
+      "meetingDate": "2026-09-16"
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieDecisionDetails.aspx?Id=310&EVT=103:Decision Published: Ashford Parks Foundation; Deputy Chief Executive",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-09-10T15:11:08.000Z",
+    "title": "Decision Published: Ashford Parks Foundation; Deputy Chief Executive",
+    "link": "https://ashford.moderngov.co.uk/ieDecisionDetails.aspx?Id=310&EVT=103",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Decision",
+      "committee": "Ashford Parks Foundation",
+      "meetingDate": null
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/mgIssueHistoryHome.aspx?IId=21155&EVT=113:Issue Published: Ashford Parks Foundation",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-09-10T15:11:06.000Z",
+    "title": "Issue Published: Ashford Parks Foundation",
+    "link": "https://ashford.moderngov.co.uk/mgIssueHistoryHome.aspx?IId=21155&EVT=113",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Update",
+      "committee": "Ashford Parks Foundation",
+      "meetingDate": null
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieDecisionDetails.aspx?Id=309&EVT=103:Decision Published: Housing Revenue Account Business Plan 2024-2054; Chief Executive",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-09-10T12:54:03.000Z",
+    "title": "Decision Published: Housing Revenue Account Business Plan 2024-2054; Chief Executive",
+    "link": "https://ashford.moderngov.co.uk/ieDecisionDetails.aspx?Id=309&EVT=103",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Decision",
+      "committee": "Housing Revenue Account Business Plan 2024-2054",
+      "meetingDate": null
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/mgIssueHistoryHome.aspx?IId=21145&EVT=113:Issue Published: Housing Revenue Account Business Plan 2024-2054",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-09-10T12:54:02.000Z",
+    "title": "Issue Published: Housing Revenue Account Business Plan 2024-2054",
+    "link": "https://ashford.moderngov.co.uk/mgIssueHistoryHome.aspx?IId=21145&EVT=113",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Update",
+      "committee": "Housing Revenue Account Business Plan 2024-2054",
+      "meetingDate": null
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieDecisionDetails.aspx?Id=308&EVT=103:Decision Published: Civic Centre Relocation; Chief Executive",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-09-10T09:49:46.000Z",
+    "title": "Decision Published: Civic Centre Relocation; Chief Executive",
+    "link": "https://ashford.moderngov.co.uk/ieDecisionDetails.aspx?Id=308&EVT=103",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Decision",
+      "committee": "Civic Centre Relocation",
+      "meetingDate": null
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/mgIssueHistoryHome.aspx?IId=21144&EVT=113:Issue Published: Civic Centre Relocation",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-09-10T09:49:45.000Z",
+    "title": "Issue Published: Civic Centre Relocation",
+    "link": "https://ashford.moderngov.co.uk/mgIssueHistoryHome.aspx?IId=21144&EVT=113",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Update",
+      "committee": "Civic Centre Relocation",
+      "meetingDate": null
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5085&EVT=101&DT=M:Minutes published: Meeting of Tuesday, 1st September, 2026 7.00 pm, Joint Transportation Board",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-09-09T15:10:00.000Z",
+    "title": "Minutes published: Meeting of Tuesday, 1st September, 2026 7.00 pm, Joint Transportation Board",
+    "link": "https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5085&EVT=101&DT=M",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Minutes",
+      "committee": "Joint Transportation Board",
+      "meetingDate": "2026-09-01"
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5093&EVT=101&DT=A:Agenda supplement published - Update Report - Agenda Item 7 : Meeting of Thursday, 10th September, 2026 7.00 pm, Cabinet",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-09-07T16:06:00.000Z",
+    "title": "Agenda supplement published - Update Report - Agenda Item 7 : Meeting of Thursday, 10th September, 2026 7.00 pm, Cabinet",
+    "link": "https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5093&EVT=101&DT=A",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Agenda",
+      "committee": "Cabinet",
+      "meetingDate": "2026-09-10"
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieDecisionDetails.aspx?Id=307&EVT=103:Decision Published: Removal of Free After 3pm at Elwick Place Car Park; Deputy Chief Executive",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-09-04T09:25:04.000Z",
+    "title": "Decision Published: Removal of Free After 3pm at Elwick Place Car Park; Deputy Chief Executive",
+    "link": "https://ashford.moderngov.co.uk/ieDecisionDetails.aspx?Id=307&EVT=103",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Decision",
+      "committee": "Removal of Free After 3pm at Elwick Place Car Park",
+      "meetingDate": null
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/mgIssueHistoryHome.aspx?IId=21125&EVT=113:Issue Published: Removal of Free After 3pm at Elwick Place Car Park",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-09-04T09:25:02.000Z",
+    "title": "Issue Published: Removal of Free After 3pm at Elwick Place Car Park",
+    "link": "https://ashford.moderngov.co.uk/mgIssueHistoryHome.aspx?IId=21125&EVT=113",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Update",
+      "committee": "Removal of Free After 3pm at Elwick Place Car Park",
+      "meetingDate": null
+    }
+  }
+]

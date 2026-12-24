@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { HygieneExplorer } from "@/components/hygiene-list";
+import { HygieneExplorer, RatingChanges } from "@/components/hygiene-list";
 import { ArticleHead, Provenance, Section, Unavailable } from "@/components/ui";
-import { getHygiene } from "@/lib/items";
+import { getHygiene, getRatingChanges } from "@/lib/items";
 
 export const metadata: Metadata = { title: "Food hygiene" };
 
 export default async function FoodHygiene() {
-  const hygiene = await getHygiene();
+  const [hygiene, changes] = await Promise.all([getHygiene(), getRatingChanges()]);
   const counts = hygiene.counts;
   const total = counts ? Object.values(counts).reduce((a, b) => a + b, 0) : 0;
   const title = counts && total
@@ -23,18 +23,26 @@ export default async function FoodHygiene() {
           {hygiene.status === "unavailable" ? <Unavailable result={hygiene} /> : <HygieneExplorer items={hygiene.items} />}
           <Provenance result={hygiene} />
         </Section>
-        {counts && total > 0 && (
-          <Section title="All rated businesses">
-            <ul className="grid gap-3">
-              {["5", "4", "3", "2", "1", "0"].map((r) => (
-                <li key={r}>
-                  <div className="flex justify-between"><span>Rated {r}</span><span className="font-semibold tabular-nums">{(counts[r] ?? 0).toLocaleString("en-GB")}</span></div>
-                  <div className={`mt-1 h-2.5 ${Number(r) <= 2 ? "bg-kent" : "bg-ink"}`} style={{ width: `${((counts[r] ?? 0) / total) * 100}%` }} aria-hidden />
-                </li>
-              ))}
-            </ul>
-          </Section>
-        )}
+        <div className="grid content-start gap-14">
+          {counts && total > 0 && (
+            <Section title="All rated businesses">
+              <ul className="grid gap-3">
+                {["5", "4", "3", "2", "1", "0"].map((r) => (
+                  <li key={r}>
+                    <div className="flex justify-between"><span>Rated {r}</span><span className="font-semibold tabular-nums">{(counts[r] ?? 0).toLocaleString("en-GB")}</span></div>
+                    <div className={`mt-1 h-2.5 ${Number(r) <= 2 ? "bg-kent" : "bg-ink"}`} style={{ width: `${((counts[r] ?? 0) / total) * 100}%` }} aria-hidden />
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          )}
+          {changes.length > 0 && (
+            <Section title="Changed ratings">
+              <p className="mb-4 text-soft">Businesses whose score changed at their latest inspection, since we began keeping records.</p>
+              <RatingChanges changes={changes.slice(0, 20)} />
+            </Section>
+          )}
+        </div>
       </div>
     </>
   );

@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { shortDate } from "@/lib/format";
+import type { RatingChange } from "@/lib/ratings";
 import type { HygieneItem } from "@/lib/types";
 import { Rating } from "./ui";
 
@@ -21,6 +22,24 @@ export function HygieneRows({ items }: { items: HygieneItem[] }) {
             <a href={h.link} className="leading-snug font-semibold underline-offset-4 hover:underline">{h.details.business}</a>
             <p className="text-base text-soft">
               {[h.details.kind.replaceAll("/", ", "), h.details.locality, `inspected ${shortDate(h.date)}`].filter(Boolean).join(" · ")}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function RatingChanges({ changes }: { changes: RatingChange[] }) {
+  return (
+    <ul className="divide-y divide-line">
+      {changes.map((c) => (
+        <li key={c.id} className="flex gap-4 py-3 first:pt-0">
+          <Rating value={c.rating} />
+          <div className="min-w-0">
+            <a href={`https://ratings.food.gov.uk/business/${c.id}`} className="leading-snug font-semibold underline-offset-4 hover:underline">{c.business}</a>
+            <p className="text-base text-soft">
+              {[`${Number(c.rating) > Number(c.previousRating) ? "Up" : "Down"} from ${c.previousRating}`, c.locality, `inspected ${shortDate(c.date)}`].filter(Boolean).join(" · ")}
             </p>
           </div>
         </li>

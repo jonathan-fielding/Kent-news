@@ -12,7 +12,9 @@ export function documentKind(title: string): MeetingItem["details"]["document"] 
   return "Update";
 }
 
-const TITLE = /^.+? published: Meeting of \w+, (\d{1,2})\w{2} (\w+), (\d{4})[^,]*, (.+)$/;
+const TITLE = /^.+? published(?: - .+?)? ?: Meeting of \w+, (\d{1,2})\w{2} (\w+), (\d{4})[^,]*, (.+)$/;
+/** "Decision Published: Ashford Town Centre Market Review; Deputy Chief Executive" */
+const DECISION = /^(?:Decision|Issue) Published: (.+?)\.?(?:; [^;]+)?$/;
 
 /** Modern.gov: "Minutes published: Meeting of Thursday, 17th December, 2026 7.00 pm, Council" */
 export function parseTitle(title: string): MeetingItem["details"] {
@@ -20,7 +22,7 @@ export function parseTitle(title: string): MeetingItem["details"] {
   const day = match ? new Date(`${match[1]} ${match[2]} ${match[3]} UTC`) : null;
   return {
     document: documentKind(title),
-    committee: match?.[4] ?? title,
+    committee: match?.[4] ?? DECISION.exec(title)?.[1] ?? title,
     meetingDate: day && !Number.isNaN(day.getTime()) ? day.toISOString().slice(0, 10) : null,
   };
 }
@@ -32,9 +34,12 @@ export function parseCommitteeFeed(xml: string): MeetingItem[] {
   if (channel === undefined) throw new Error("Committee feed is not RSS");
   const items: RssItem[] = channel?.item ?? [];
   return items.flatMap((item) => {
-    const title = String(item.title ?? "").trim();
+    // The feed encodes ampersands twice.
+    const title = String(item.title ?? "").replaceAll("&amp;", "&").trim();
     const link = String(item.link ?? "").trim().replace(/^http:/, "https:");
     const date = new Date(String(item.pubDate ?? ""));
+    // A meeting taking place is not a paper being published.
+    if (title.startsWith("Meeting held:")) return [];
     if (!title || !/^https:\/\//.test(link) || Number.isNaN(date.getTime())) return [];
     return [{
       id: `committee:${link}:${title}`,
@@ -50,6 +55,11 @@ export function parseCommitteeFeed(xml: string): MeetingItem[] {
   });
 }
 
-export const collectCommittees = async () => ({
-  items: parseCommitteeFeed(await (await get(area.committeeFeed)).text()),
-});
+const ukDate = (d: Date) => d.toISOString().slice(0, 10).split("-").reverse().join("/");
+
+/** The past week by default. The feed also accepts any date range. */
+export async function collectCommittees(since?: Date) {
+  const url = new URL(area.committeeFeed);
+  if (since) url.searchParams.set("DR", `${ukDate(since)}-${ukDate(new Date(Date.now() + 86_400_000))}`);
+  return { items: parseCommitteeFeed(await (await get(url.href)).text()) };
+}
