@@ -3,7 +3,7 @@ import { site } from "@/lib/config";
 
 export function Footer() {
   return (
-    <footer className="gutter mt-6 border-t border-line bg-[#161616] py-10 text-base text-white">
+    <footer className="gutter bg-field py-10 text-base text-white">
       <div className="grid gap-6 md:grid-cols-2">
         <p className="max-w-prose">
           {site.name} is a prototype. Pages are assembled automatically from public data, with no

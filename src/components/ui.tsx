@@ -10,28 +10,26 @@ export function ArticleHead({ section, title, results, children }: {
 }) {
   const names = [...new Set(results.map((r) => sources[r.source].publisher))].join(" and ");
   return (
-    <header className="gutter pt-8">
-      <div className="border-b border-line pb-6">
-        <p className="mb-2 font-semibold text-kent-ink">{section}</p>
-        <h1 className="max-w-4xl font-serif text-4xl leading-[1.1] font-bold text-balance md:text-5xl">{title}</h1>
-        {children && <p className="mt-4 max-w-3xl font-serif text-xl leading-normal text-soft">{children}</p>}
-        <p className="mt-5 text-sm text-soft">
-          {results.some((r) => r.status === "sample") && <SampleTag />}
-          Compiled automatically from {names} data. Updated {dateTime(results[0].checkedAt)}
-        </p>
-      </div>
+    <header className="gutter bg-kent py-10 text-white md:py-12">
+      <p className="mb-2 font-semibold">{section}</p>
+      <h1 className="max-w-4xl font-serif text-4xl leading-[1.08] font-bold text-balance md:text-5xl">{title}</h1>
+      {children && <p className="mt-4 max-w-3xl font-serif text-xl leading-normal">{children}</p>}
+      <p className="mt-5 text-sm">
+        {results.some((r) => r.status === "sample") && <SampleTag />}
+        Compiled automatically from {names} data. Updated {dateTime(results[0].checkedAt)}
+      </p>
     </header>
   );
 }
 
 export function SampleTag() {
-  return <strong className="mr-2 bg-kent px-1.5 py-0.5 text-sm font-semibold text-white">Sample data, not real</strong>;
+  return <strong className="mr-2 bg-[#ffd9b8] px-1.5 py-0.5 text-sm font-semibold text-[#23121a]">Sample data, not real</strong>;
 }
 
 export function Section({ title, href, children }: { title: string; href?: string; children: ReactNode }) {
   return (
-    <section className="min-w-0 border-t-4 border-ink pt-2">
-      <h2 className="mb-4 font-serif text-2xl font-bold">
+    <section className="min-w-0">
+      <h2 className="mb-4 border-b border-ink pb-2 font-serif text-2xl font-bold">
         {href ? <Link href={href} className="hover:text-kent-ink hover:underline">{title}</Link> : title}
       </h2>
       {children}

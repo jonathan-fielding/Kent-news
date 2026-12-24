@@ -68,7 +68,7 @@ function crimeStory({ crime }: Feeds): Story | null {
     id: "crime",
     section: "Crime",
     href: "/crime",
-    headline: `Police record ${total.toLocaleString("en-GB")} crimes and anti-social incidents in central ${area.name}`,
+    headline: `Police record ${total.toLocaleString("en-GB")} crimes and incidents in central ${area.name}`,
     standfirst: [
       change === null ? "" : change === 0 ? `The total is the same as in ${before}.` : `That is ${Math.abs(change)} ${change > 0 ? "more" : "fewer"} than in ${before}.`,
       categories[0] ? `The largest category was ${categories[0].name.toLowerCase()}, with ${categories[0].count}.` : "",

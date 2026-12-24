@@ -14,14 +14,14 @@ const links = [
 export function NavLinks() {
   const path = usePathname();
   return (
-    <nav aria-label="Sections" className="gutter bg-kent text-white">
-      <ul className="-mx-3 flex flex-wrap md:justify-center">
+    <nav aria-label="Sections" className="-mx-3">
+      <ul className="flex flex-wrap">
         {links.map(([href, label]) => (
           <li key={href}>
             <Link
               href={href}
               aria-current={path === href ? "page" : undefined}
-              className="block px-3 py-2.5 font-semibold hover:bg-black/20 focus-visible:outline-offset-[-3px] focus-visible:outline-white aria-[current=page]:bg-black/30"
+              className="block px-3 py-2.5 font-medium underline-offset-8 hover:underline focus-visible:outline-white aria-[current=page]:underline aria-[current=page]:decoration-2"
             >
               {label}
             </Link>

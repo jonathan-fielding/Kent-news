@@ -21,7 +21,7 @@ export default async function Crime() {
   const change = previousTotal === null ? null : total - previousTotal;
   return (
     <>
-      <ArticleHead section="Crime" results={[crime]} title={`Police record ${total.toLocaleString("en-GB")} crimes and anti-social incidents in central Ashford`}>
+      <ArticleHead section="Crime" results={[crime]} title={`Police record ${total.toLocaleString("en-GB")} crimes and incidents in central Ashford`}>
         
         {change === null ? `These are the figures for ${monthName(month)}. ` : change === 0 ? `The ${monthName(month)} total is the same as in ${monthName(previousMonth(month))}. ` :
           `The ${monthName(month)} total is ${Math.abs(change)} ${change > 0 ? "more" : "fewer"} than in ${monthName(previousMonth(month))} (${previousTotal}). `}
