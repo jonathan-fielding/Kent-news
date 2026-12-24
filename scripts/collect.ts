@@ -2,10 +2,11 @@
 import { addToArchive } from "../src/lib/archive";
 import { collectCommittees } from "../src/lib/collectors/committees";
 import { collectAllHygiene } from "../src/lib/collectors/hygiene";
+import { collectCollisionYears } from "../src/lib/collectors/collisions";
 import { collectCrimeMonths } from "../src/lib/collectors/police";
 import { collectFloods } from "../src/lib/collectors/floods";
 import { collectRiverDays } from "../src/lib/collectors/rivers";
-import { newestRiverDays, readCrimeMonths, saveCrimeMonths, saveNotices, saveRiverDays } from "../src/lib/history";
+import { newestRiverDays, readCollisionYears, readCrimeMonths, saveCollisionYears, saveCrimeMonths, saveNotices, saveRiverDays } from "../src/lib/history";
 import { saveRatings } from "../src/lib/ratings";
 
 const DAYS = 30;
@@ -24,6 +25,9 @@ const jobs: Record<string, () => Promise<string>> = {
   async crime() {
     const months = await collectCrimeMonths(new Set((await readCrimeMonths()).map((m) => m.month)));
     return `${months.length} months checked, ${await saveCrimeMonths(months)} new or revised`;
+  },
+  async collisions() {
+    return `${await saveCollisionYears(await collectCollisionYears(await readCollisionYears()))} years new or revised`;
   },
   async rivers() {
     const days = await collectRiverDays(await newestRiverDays());

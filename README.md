@@ -18,6 +18,7 @@ Each source has a collector in `src/lib/collectors`. Every collector returns the
 | Flooding | Environment Agency warnings and river levels |
 | Food hygiene | Food Standards Agency ratings |
 | Crime | data.police.uk street-level crime |
+| Roads | Department for Transport collision statistics |
 | Sources | Health, refresh schedule and licence for each source |
 
 ## Saved data
@@ -32,6 +33,8 @@ Each commit to `main` redeploys the site. A source that fails saves nothing, and
 - `hygiene/changes.json`: each new inspection of a business we already had, with its previous rating.
 - `crime/months.json`: monthly totals by type. The police publish 36 months; older ones stay here. The newest
   three are checked again each run, because totals can be revised.
+- `collisions/years.json`: yearly totals of injury collisions by severity and road. The source files are about
+  20 MB each and have no version, so a run compares their size with `bytes` and only downloads those that changed.
 - `rivers/<YYYY-MM>.json`: each gauge's lowest, average and highest level per day (UTC). The API keeps about a month.
 - `floods/<YYYY-MM>.json`: flood notices seen by a run. A notice that comes and goes between runs is missed.
   Never use this to say what is in force: that always comes from the live source.
@@ -52,6 +55,8 @@ an invented flood warning.
 
 ## Not built yet
 
-- Roadworks, rail, buses and planning.
+- Roadworks and live road closures. National Highways has an API that needs a key; local roads need Street
+  Manager, which pushes about a million messages a month for England.
+- Rail, buses and planning.
 - Alerts when a source goes quiet (the Sources page only displays it).
 - The weekly email digest and other towns.

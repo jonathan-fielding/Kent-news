@@ -9,8 +9,9 @@ const nextConfig: NextConfig = {
     "/council": ["./data/*/council/*.json"],
     // The front page and Sources fall back to saved ratings too.
     "/": ["./data/*/hygiene/*.json"],
-    "/sources": ["./data/*/hygiene/*.json"],
+    "/sources": ["./data/*/{hygiene,collisions}/*.json"],
     "/food-hygiene": ["./data/*/hygiene/*.json"],
+    "/roads": ["./data/*/collisions/*.json"],
     "/crime": ["./data/*/crime/*.json"],
     "/flooding": ["./data/*/{rivers,floods}/*.json"],
   },

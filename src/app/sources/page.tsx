@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
 import { ArticleHead, Section } from "@/components/ui";
-import { sources } from "@/lib/config";
+import { collisionSource, sources } from "@/lib/config";
 import { dateTime, shortDate } from "@/lib/format";
 import { healthOf } from "@/lib/health";
-import { getAll, getNow } from "@/lib/items";
+import { getAll, getCollisionYears, getNow } from "@/lib/items";
 
 export const metadata: Metadata = { title: "Sources" };
 
 const rules = [
   ["Open data", "Where a source uses the Open Government Licence, we republish it with attribution."],
   ["Council and police news", "We link to it. We don't copy text or images without permission."],
-  ["Crime", "Totals only. Nothing is generated about identifiable people."],
+  ["Crime and collisions", "Totals only. Nothing is generated about identifiable people."],
   ["Personal data", "We leave out full addresses, and names of planning applicants and objectors."],
   ["Automation", "Headlines come from fixed templates filled with source data. No AI writes them."],
 ];
 
 export default async function Sources() {
-  const [all, now] = await Promise.all([getAll(), getNow()]);
+  const [all, now, collisions] = await Promise.all([getAll(), getNow(), getCollisionYears()]);
+  const newest = collisions.at(-1);
   const rows = Object.values(all).map((result) => ({ result, source: sources[result.source], health: healthOf(result, now) }));
   const working = rows.filter((r) => r.health.ok).length;
   return (
@@ -44,6 +45,18 @@ export default async function Sources() {
             ))}
           </ul>
         </Section>
+        {newest && (
+          <Section title="Yearly statistics">
+            <div className="grid gap-x-8 gap-y-1 md:grid-cols-[1.4fr_1fr_1fr]">
+              <div>
+                <a href={collisionSource.url} className="text-lg font-semibold underline-offset-4 hover:underline">{collisionSource.name}</a>
+                <p className="text-base text-soft">{collisionSource.publisher}. {collisionSource.covers}.</p>
+              </div>
+              <p className="text-base text-soft">Newest figures: {newest.provisional ? `January to June ${newest.year}, provisional` : newest.year}.</p>
+              <div className="text-base text-soft"><p>{collisionSource.refresh}</p><p>{collisionSource.licence}</p></div>
+            </div>
+          </Section>
+        )}
         <Section title="How we use them">
           <dl className="grid gap-x-14 gap-y-6 md:grid-cols-2">
             {rules.map(([term, text]) => (

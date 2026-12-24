@@ -10,6 +10,8 @@ export const area = {
   lat: 51.1465,
   lng: 0.875,
   hygieneAuthority: "Ashford",
+  /** Office for National Statistics code for the borough. */
+  district: "E07000105",
   committeeFeed: "https://ashford.moderngov.co.uk/mgRss.aspx?XXR=0",
   /** Words that mark a county flood notice as local. */
   floodTerms: ["ashford", "stour", "beult", "tenterden", "wye", "aldington"],
@@ -80,6 +82,16 @@ export const sources: Record<SourceId, SourceConfig> = {
     refresh: "Every day (published monthly)",
     quietAfterDays: 120,
   },
+};
+
+/** Published once or twice a year, so read from data/ and never checked live. */
+export const collisionSource = {
+  name: "Road collisions",
+  publisher: "Department for Transport",
+  covers: "Collisions in the borough that injured someone",
+  url: "https://www.gov.uk/government/statistical-data-sets/road-safety-open-data",
+  licence: OGL,
+  refresh: "Every year, with early figures in November",
 };
 
 /** Publishers whose words we may not reuse, so we only send readers to them. */
