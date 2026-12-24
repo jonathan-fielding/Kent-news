@@ -35,6 +35,7 @@
   --color-kent-ink: var(--kent-ink);
   --color-water: var(--water);
   --color-field: var(--field);
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
 }
 @utility gutter {

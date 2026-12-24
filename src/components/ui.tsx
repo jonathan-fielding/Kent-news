@@ -4,22 +4,34 @@ import { sources } from "@/lib/config";
 import { dateTime, shortDate } from "@/lib/format";
 import type { CrimeItem, FloodItem, MeetingItem, RiverItem, SourceResult } from "@/lib/types";
 
-export function PageHead({ title, children }: { title: string; children?: ReactNode }) {
+/** Article-style heading: section, headline, standfirst, byline. */
+export function ArticleHead({ section, title, results, children }: {
+  section: string; title: string; results: SourceResult[]; children?: ReactNode;
+}) {
+  const names = [...new Set(results.map((r) => sources[r.source].publisher))].join(" and ");
   return (
-    <div className="gutter bg-kent py-10 text-white md:py-14">
-      <h1 className="max-w-4xl text-4xl leading-[1.05] font-extrabold tracking-tight text-balance md:text-5xl">{title}</h1>
-      {children && <p className="mt-4 max-w-2xl text-lg">{children}</p>}
-    </div>
+    <header className="gutter bg-kent py-10 text-white md:py-12">
+      <p className="mb-2 font-semibold">{section}</p>
+      <h1 className="max-w-4xl font-serif text-4xl leading-[1.08] font-bold text-balance md:text-5xl">{title}</h1>
+      {children && <p className="mt-4 max-w-3xl font-serif text-xl leading-normal">{children}</p>}
+      <p className="mt-5 text-sm">
+        {results.some((r) => r.status === "sample") && <SampleTag />}
+        Compiled automatically from {names} data. Updated {dateTime(results[0].checkedAt)}
+      </p>
+    </header>
   );
 }
 
-export function Section({ title, href, more, children }: { title: string; href?: string; more?: string; children: ReactNode }) {
+export function SampleTag() {
+  return <strong className="mr-2 bg-[#ffd9b8] px-1.5 py-0.5 text-sm font-semibold text-[#23121a]">Sample data, not real</strong>;
+}
+
+export function Section({ title, href, children }: { title: string; href?: string; children: ReactNode }) {
   return (
     <section className="min-w-0">
-      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 border-b-2 border-ink pb-2">
-        <h2 className="text-2xl font-bold tracking-tight">{title}</h2>
-        {href && <Link href={href} className="py-1 text-base font-medium text-kent-ink underline underline-offset-4">{more}</Link>}
-      </div>
+      <h2 className="mb-4 border-b border-ink pb-2 font-serif text-2xl font-bold">
+        {href ? <Link href={href} className="hover:text-kent-ink hover:underline">{title}</Link> : title}
+      </h2>
       {children}
     </section>
   );
@@ -30,9 +42,7 @@ export function Provenance({ result }: { result: SourceResult }) {
   const source = sources[result.source];
   return (
     <p className="mt-4 text-sm text-soft">
-      {result.status === "sample" && (
-        <strong className="mr-2 bg-kent px-1.5 py-0.5 font-semibold text-white">Sample data, not real</strong>
-      )}
+      {result.status === "sample" && <SampleTag />}
       Source: <a className="underline" href={source.url}>{source.publisher}</a>. Checked {dateTime(result.checkedAt)}.
     </p>
   );
@@ -54,7 +64,7 @@ export function MeetingList({ items }: { items: MeetingItem[] }) {
     <ul className="divide-y divide-line">
       {items.map((m) => (
         <li key={m.id} className="py-3 first:pt-0">
-          <a href={m.link} className="text-lg leading-snug font-semibold underline-offset-4 hover:underline">
+          <a href={m.link} className="font-serif text-lg leading-snug font-bold underline-offset-4 hover:underline">
             {m.details.committee}: {m.details.document.toLowerCase()}
           </a>
           <p className="text-base text-soft">
@@ -72,7 +82,7 @@ export function FloodList({ items }: { items: FloodItem[] }) {
     <ul className="divide-y divide-line">
       {items.map((f) => (
         <li key={f.id} className="flex flex-wrap items-baseline gap-x-4 py-3 first:pt-0">
-          <a href={f.link} className="text-lg font-semibold underline-offset-4 hover:underline">{f.title}</a>
+          <a href={f.link} className="font-serif text-lg font-bold underline-offset-4 hover:underline">{f.title}</a>
           <span className={f.details.level <= 2 ? "bg-kent px-2 font-semibold text-white" : "font-semibold text-water"}>
             {f.details.severity}
           </span>

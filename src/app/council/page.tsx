@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { MeetingList, PageHead, Provenance, Section, Unavailable } from "@/components/ui";
+import { ArticleHead, MeetingList, Provenance, Section, Unavailable } from "@/components/ui";
 import { getMeetings } from "@/lib/items";
 
 export const metadata: Metadata = { title: "Council" };
@@ -8,9 +8,9 @@ export default async function Council() {
   const meetings = await getMeetings();
   return (
     <>
-      <PageHead title="What the council has published this week">
+      <ArticleHead section="Council" results={[meetings]} title="What the council has published this week">
         Agendas, minutes and decisions from Ashford Borough Council&apos;s committees. Links open the council&apos;s own papers.
-      </PageHead>
+      </ArticleHead>
       <div className="gutter grid gap-14 py-12 lg:grid-cols-[2fr_1fr]">
         <Section title="Latest papers">
           {meetings.status === "unavailable" ? <Unavailable result={meetings} /> : <MeetingList items={meetings.items} />}
