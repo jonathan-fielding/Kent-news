@@ -1,29 +1,14 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
-import { folder } from "./archive";
+import { readRows, writeRows } from "./archive";
 import type { HygieneItem } from "./types";
 
 /** `id` is the Food Standards Agency's own number for the business. */
 export type SavedRating = { id: string; business: string; kind: string; locality: string; date: string; rating: string };
 export type RatingChange = SavedRating & { previousRating: string; previousDate: string };
 
-const RATINGS = "ratings.json";
-const CHANGES = "changes.json";
+const RATINGS = "hygiene/ratings.json";
+const CHANGES = "hygiene/changes.json";
 
-async function read<T>(name: string): Promise<T[]> {
-  try {
-    return JSON.parse(await readFile(path.join(folder("hygiene"), name), "utf8")) as T[];
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
-    throw error;
-  }
-}
-
-export const readRatings = () => read<SavedRating>(RATINGS);
-
-/** One row per line, so a commit shows exactly which businesses changed. */
-const write = (name: string, rows: object[]) =>
-  writeFile(path.join(folder("hygiene"), name), rows.length ? `[\n${rows.map((r) => JSON.stringify(r)).join(",\n")}\n]\n` : "[]\n");
+export const readRatings = () => readRows<SavedRating>(RATINGS);
 
 export const toSaved = ({ id, date, details }: HygieneItem): SavedRating => ({
   id: id.replace("hygiene:", ""),
@@ -52,9 +37,8 @@ export async function saveRatings(items: HygieneItem[]) {
   if (!after.length || after.length < before.length * 0.8)
     throw new Error(`Only ${after.length} ratings, but ${before.length} are saved. Not saving.`);
   const changes = findChanges(before, after);
-  await mkdir(folder("hygiene"), { recursive: true });
-  if (changes.length) await write(CHANGES, [...(await read<RatingChange>(CHANGES)), ...changes]);
-  await write(RATINGS, after);
+  if (changes.length) await writeRows(CHANGES, [...(await readRows<RatingChange>(CHANGES)), ...changes]);
+  await writeRows(RATINGS, after);
   return { total: after.length, changed: changes.length };
 }
 
@@ -71,4 +55,4 @@ export function currentChanges(changes: RatingChange[], ratings: SavedRating[]):
 }
 
 export const readRatingChanges = async () =>
-  currentChanges(await read<RatingChange>(CHANGES), await readRatings());
+  currentChanges(await readRows<RatingChange>(CHANGES), await readRatings());
