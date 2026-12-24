@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { FloodList, PageHead, Provenance, RiverGauges, Section, Unavailable } from "@/components/ui";
+import { ArticleHead, FloodList, Provenance, RiverGauges, Section, Unavailable } from "@/components/ui";
 import { area } from "@/lib/config";
 import { getFloods, getRivers } from "@/lib/items";
 import { plural } from "@/lib/format";
@@ -14,11 +14,11 @@ export default async function Flooding() {
     : `No flood warnings in force in ${area.county}`;
   return (
     <>
-      <PageHead title={title}>
+      <ArticleHead section="Flooding" results={[floods, rivers]} title={title}>
         This page can lag behind events. If you are at risk, use the{" "}
         <a className="underline" href="https://check-for-flooding.service.gov.uk/">official flood service</a> or
         call Floodline on 0345 988 1188.
-      </PageHead>
+      </ArticleHead>
       <div className="gutter grid gap-14 py-12 lg:grid-cols-2">
         <Section title="Warnings and alerts">
           {floods.status === "unavailable" ? <Unavailable result={floods} />

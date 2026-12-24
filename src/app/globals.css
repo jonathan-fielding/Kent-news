@@ -3,26 +3,24 @@
 :root {
   color-scheme: light dark;
   --paper: #ffffff;
-  --ink: #23121a;
-  --soft: #6a5560;
-  --line: #e6dadf;
-  --wash: #fbf1f1;
+  --ink: #161616;
+  --soft: #5a5a5a;
+  --line: #d6d6d3;
+  --wash: #f3f3f0;
   --kent: #b5122e;
   --kent-ink: #a50f29;
   --water: #0d6d8c;
-  --field: #8f0d26;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #1a0f14;
-    --ink: #f6ebee;
-    --soft: #c0a9b1;
-    --line: #42303a;
-    --wash: #26161d;
+    --paper: #141414;
+    --ink: #f0f0ee;
+    --soft: #b0b0ac;
+    --line: #3a3a38;
+    --wash: #222220;
     --kent: #c21c39;
     --kent-ink: #ff8d9d;
     --water: #63bcd8;
-    --field: #6f0a1e;
   }
 }
 @theme inline {
@@ -34,7 +32,7 @@
   --color-kent: var(--kent);
   --color-kent-ink: var(--kent-ink);
   --color-water: var(--water);
-  --color-field: var(--field);
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
 }
 @utility gutter {

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHead, Section } from "@/components/ui";
+import { ArticleHead, Section } from "@/components/ui";
 import { sources } from "@/lib/config";
 import { dateTime, shortDate } from "@/lib/format";
 import { healthOf } from "@/lib/health";
@@ -21,9 +21,9 @@ export default async function Sources() {
   const working = rows.filter((r) => r.health.ok).length;
   return (
     <>
-      <PageHead title={working === rows.length ? `All ${rows.length} sources are working` : `${working} of ${rows.length} sources are working`}>
+      <ArticleHead section="Sources" results={Object.values(all)} title={working === rows.length ? `All ${rows.length} sources are working` : `${working} of ${rows.length} sources are working`}>
         Where every item comes from, how often we check, and what we are allowed to reuse.
-      </PageHead>
+      </ArticleHead>
       <div className="gutter grid gap-14 py-12">
         <Section title="Source health">
           <ul className="divide-y divide-line">

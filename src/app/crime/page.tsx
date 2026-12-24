@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CrimeBars, PageHead, Provenance, Section, Unavailable } from "@/components/ui";
+import { ArticleHead, CrimeBars, Provenance, Section, Unavailable } from "@/components/ui";
 import { previousMonth } from "@/lib/collectors/police";
 import { monthName } from "@/lib/format";
 import { getCrime } from "@/lib/items";
@@ -12,7 +12,7 @@ export default async function Crime() {
   if (!item) {
     return (
       <>
-        <PageHead title="Crime figures are unavailable right now" />
+        <ArticleHead section="Crime" results={[crime]} title="Crime figures are unavailable right now" />
         <div className="gutter py-12"><Unavailable result={crime} /></div>
       </>
     );
@@ -21,11 +21,12 @@ export default async function Crime() {
   const change = previousTotal === null ? null : total - previousTotal;
   return (
     <>
-      <PageHead title={`${total.toLocaleString("en-GB")} crimes and anti-social incidents in central Ashford in ${monthName(month)}`}>
-        {change === null ? "" : change === 0 ? `The same as ${monthName(previousMonth(month))}. ` :
-          `${Math.abs(change)} ${change > 0 ? "more" : "fewer"} than in ${monthName(previousMonth(month))} (${previousTotal}). `}
+      <ArticleHead section="Crime" results={[crime]} title={`Police record ${total.toLocaleString("en-GB")} crimes and anti-social incidents in central Ashford`}>
+        
+        {change === null ? `These are the figures for ${monthName(month)}. ` : change === 0 ? `The ${monthName(month)} total is the same as in ${monthName(previousMonth(month))}. ` :
+          `The ${monthName(month)} total is ${Math.abs(change)} ${change > 0 ? "more" : "fewer"} than in ${monthName(previousMonth(month))} (${previousTotal}). `}
         Single months go up and down, so one change is not a trend.
-      </PageHead>
+      </ArticleHead>
       <div className="gutter grid gap-14 py-12 lg:grid-cols-[2fr_1fr]">
         <Section title="By type"><CrimeBars item={item} /><Provenance result={crime} /></Section>
         <Section title="About these figures">

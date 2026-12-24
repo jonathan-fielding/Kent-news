@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { HygieneExplorer } from "@/components/hygiene-list";
-import { PageHead, Provenance, Section, Unavailable } from "@/components/ui";
+import { ArticleHead, Provenance, Section, Unavailable } from "@/components/ui";
 import { getHygiene } from "@/lib/items";
 
 export const metadata: Metadata = { title: "Food hygiene" };
@@ -14,10 +14,10 @@ export default async function FoodHygiene() {
     : "Food hygiene ratings in Ashford";
   return (
     <>
-      <PageHead title={title}>
+      <ArticleHead section="Food hygiene" results={[hygiene]} title={title}>
         Ratings run from 0 (urgent improvement needed) to 5 (very good). They describe the day of the inspection, and a
         business may have improved since.
-      </PageHead>
+      </ArticleHead>
       <div className="gutter grid gap-14 py-12 lg:grid-cols-[2fr_1fr]">
         <Section title="Recent inspections">
           {hygiene.status === "unavailable" ? <Unavailable result={hygiene} /> : <HygieneExplorer items={hygiene.items} />}
