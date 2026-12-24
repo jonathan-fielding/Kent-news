@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
     "/": ["./data/*/hygiene/*.json"],
     "/sources": ["./data/*/hygiene/*.json"],
     "/food-hygiene": ["./data/*/hygiene/*.json"],
+    "/crime": ["./data/*/crime/*.json"],
+    "/flooding": ["./data/*/{rivers,floods}/*.json"],
   },
   turbopack: {
     rules: {

@@ -4,7 +4,23 @@ import { area } from "./config";
 import type { Item } from "./types";
 
 /** Where a section is saved in the repository: data/<town>/<section> */
-export const folder = (section: string) => path.join(process.cwd(), "data", area.slug, section);
+const folder = (section: string) => path.join(process.cwd(), "data", area.slug, section);
+
+/** Reads a file such as "crime/months.json". A file not saved yet has no rows. */
+export async function readRows<T>(file: string): Promise<T[]> {
+  try {
+    return JSON.parse(await readFile(folder(file), "utf8")) as T[];
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw error;
+  }
+}
+
+/** One row per line, so a commit shows exactly what changed. */
+export async function writeRows(file: string, rows: object[]) {
+  await mkdir(path.dirname(folder(file)), { recursive: true });
+  await writeFile(folder(file), rows.length ? `[\n${rows.map((r) => JSON.stringify(r)).join(",\n")}\n]\n` : "[]\n");
+}
 
 const newestFirst = (a: Item, b: Item) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id);
 

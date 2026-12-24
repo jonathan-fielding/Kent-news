@@ -34,15 +34,34 @@ export function summariseCrimes(month: string, crimes: Crime[], names: Map<strin
   };
 }
 
+const crimesIn = (month: string) =>
+  getJson<Crime[]>(`${API}/crimes-street/all-crime?lat=${area.lat}&lng=${area.lng}&date=${month}`, undefined, 30_000);
+const categoryNames = async (month: string) =>
+  new Map((await getJson<{ url: string; name: string }[]>(`${API}/crime-categories?date=${month}`)).map((c) => [c.url, c.name]));
+
+export type CrimeMonth = { month: string; total: number; categories: { name: string; count: number }[] };
+
+/** Published months we have not saved, plus the newest three, because totals can be revised. */
+export async function collectCrimeMonths(saved: Set<string>): Promise<CrimeMonth[]> {
+  const published = (await getJson<{ date: string }[]>(`${API}/crimes-street-dates`)).map((d) => d.date).sort().reverse();
+  if (!published.length) throw new Error("No crime months are published");
+  const names = await categoryNames(published[0]);
+  const months: CrimeMonth[] = [];
+  for (const month of published.filter((m, i) => i < 3 || !saved.has(m))) {
+    const { total, categories } = summariseCrimes(month, await crimesIn(month), names, null).details;
+    // An empty month means the force sent no figures, not that there was no crime.
+    if (total) months.push({ month, total, categories });
+  }
+  return months;
+}
+
 export async function collectCrime(): Promise<{ items: CrimeItem[] }> {
   const { date } = await getJson<{ date: string }>(`${API}/crime-last-updated`);
   const month = date.slice(0, 7);
-  const crimesIn = (m: string) =>
-    getJson<Crime[]>(`${API}/crimes-street/all-crime?lat=${area.lat}&lng=${area.lng}&date=${m}`);
-  const [crimes, before, categories] = await Promise.all([
+  const [crimes, before, names] = await Promise.all([
     crimesIn(month),
     crimesIn(previousMonth(month)).catch(() => null),
-    getJson<{ url: string; name: string }[]>(`${API}/crime-categories?date=${month}`),
+    categoryNames(month),
   ]);
-  return { items: [summariseCrimes(month, crimes, new Map(categories.map((c) => [c.url, c.name])), before?.length ?? null)] };
+  return { items: [summariseCrimes(month, crimes, names, before?.length ?? null)] };
 }

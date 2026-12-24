@@ -38,10 +38,56 @@ export function toRiver(station: Station, reading: Reading | undefined): RiverIt
   }];
 }
 
-export async function collectRivers() {
+async function gauges() {
   const { items } = await getJson<{ items: Station[] }>(
     `${API}/id/stations?lat=${area.lat}&long=${area.lng}&dist=10&parameter=level&_view=full`);
-  const usable = items.filter((s) => s.riverName && s.stageScale?.typicalRangeHigh !== undefined);
+  return items.filter((s) => s.riverName && s.stageScale?.typicalRangeHigh !== undefined);
+}
+
+export type RiverDay = { gauge: string; name: string; date: string; low: number; average: number; high: number; readings: number };
+
+/** One row per finished day (UTC). Today is left out until it is over. */
+export function summariseDays(station: Station, readings: Reading[], today: string): RiverDay[] {
+  const days = new Map<string, number[]>();
+  let name = station.label;
+  for (const r of readings) {
+    const [river] = toRiver(station, r);
+    const date = r.dateTime.slice(0, 10);
+    if (!river || !Number.isFinite(r.value) || date >= today) continue;
+    name = river.title;
+    days.set(date, [...(days.get(date) ?? []), r.value]);
+  }
+  return [...days].map(([date, values]) => ({
+    gauge: station.stationReference, name, date,
+    low: Math.min(...values),
+    average: Number((values.reduce((a, b) => a + b, 0) / values.length).toFixed(3)),
+    high: Math.max(...values),
+    readings: values.length,
+  }));
+}
+
+/** The API keeps about a month of readings, so a gauge with nothing saved starts from there. */
+export async function collectRiverDays(newestSaved: Map<string, string>): Promise<RiverDay[]> {
+  const today = new Date().toISOString().slice(0, 10);
+  const usable = await gauges();
+  const results = await Promise.allSettled(usable.map(async (s) => {
+    const newest = newestSaved.get(s.stationReference);
+    // Go back over the last two saved days, in case readings arrived late.
+    const since = new Date((newest ? Date.parse(newest) - 86_400_000 : Date.now() - 28 * 86_400_000)).toISOString().slice(0, 10);
+    const { items } = await getJson<{ items: Reading[] }>(
+      `${API}/id/stations/${encodeURIComponent(s.stationReference)}/readings?parameter=level&since=${since}T00:00:00Z&_limit=10000`,
+      undefined, 90_000);
+    return summariseDays(s, items.filter((r) => r.measure.endsWith("mASD")), today);
+  }));
+  results.forEach((r, i) => {
+    if (r.status === "rejected") console.warn(`[rivers] ${usable[i].stationReference}: ${r.reason}`);
+  });
+  if (results.every((r) => r.status === "rejected")) throw new Error("No river gauge answered");
+  return results.flatMap((r) => (r.status === "fulfilled" ? r.value : []));
+}
+
+export async function collectRivers() {
+  const usable = await gauges();
   const rivers = await Promise.all(usable.map(async (s) => {
     try {
       const { items } = await getJson<{ items: Reading[] }>(

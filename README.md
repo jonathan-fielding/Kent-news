@@ -30,6 +30,11 @@ Each commit to `main` redeploys the site. A source that fails saves nothing, and
 - `hygiene/ratings.json`: the current rating of every rated business, one per line. Businesses that leave the
   register leave this file.
 - `hygiene/changes.json`: each new inspection of a business we already had, with its previous rating.
+- `crime/months.json`: monthly totals by type. The police publish 36 months; older ones stay here. The newest
+  three are checked again each run, because totals can be revised.
+- `rivers/<YYYY-MM>.json`: each gauge's lowest, average and highest level per day (UTC). The API keeps about a month.
+- `floods/<YYYY-MM>.json`: flood notices seen by a run. A notice that comes and goes between runs is missed.
+  Never use this to say what is in force: that always comes from the live source.
 
 To fetch older council papers, run `npm run collect -- 2025-01-01`.
 
@@ -47,7 +52,6 @@ an invented flood warning.
 
 ## Not built yet
 
-- History for floods, rivers and crime. Those items live only in the cache.
 - Roadworks, rail, buses and planning.
 - Alerts when a source goes quiet (the Sources page only displays it).
 - The weekly email digest and other towns.
