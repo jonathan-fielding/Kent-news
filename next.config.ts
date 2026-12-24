@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/council": ["./data/*/council/*.json"],
     "/food-hygiene": ["./data/*/hygiene/*.json"],
+    "/crime": ["./data/*/crime/*.json"],
+    "/flooding": ["./data/*/{rivers,floods}/*.json"],
   },
   turbopack: {
     rules: {
