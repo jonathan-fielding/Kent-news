@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   // Pages read the saved data from disk, including when they refresh after the build.
   outputFileTracingIncludes: {
     "/council": ["./data/*/council/*.json"],
+    // The front page and Sources fall back to saved ratings too.
+    "/": ["./data/*/hygiene/*.json"],
+    "/sources": ["./data/*/hygiene/*.json"],
     "/food-hygiene": ["./data/*/hygiene/*.json"],
     "/crime": ["./data/*/crime/*.json"],
     "/flooding": ["./data/*/{rivers,floods}/*.json"],

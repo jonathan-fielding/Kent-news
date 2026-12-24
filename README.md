@@ -46,8 +46,9 @@ Town-specific settings are in `src/lib/config.ts`.
 ## When a source fails
 
 In development, `SAMPLE_DATA=fallback` (set in `.env.development`) shows invented items, labelled as
-sample data. In production, a failed source says it is unavailable. Leave the variable unset there, so
-the site can never show an invented flood warning.
+sample data. In production, food hygiene falls back to the ratings saved in `data/` and says so. Any
+other failed source says it is unavailable. Leave the variable unset there, so the site can never show
+an invented flood warning.
 
 ## Not built yet
 

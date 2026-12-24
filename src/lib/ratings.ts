@@ -8,6 +8,8 @@ export type RatingChange = SavedRating & { previousRating: string; previousDate:
 const RATINGS = "hygiene/ratings.json";
 const CHANGES = "hygiene/changes.json";
 
+export const readRatings = () => readRows<SavedRating>(RATINGS);
+
 export const toSaved = ({ id, date, details }: HygieneItem): SavedRating => ({
   id: id.replace("hygiene:", ""),
   business: details.business,
@@ -29,7 +31,7 @@ export function findChanges(before: SavedRating[], after: SavedRating[]): Rating
 
 /** Replaces the saved ratings and logs what changed. */
 export async function saveRatings(items: HygieneItem[]) {
-  const before = await readRows<SavedRating>(RATINGS);
+  const before = await readRatings();
   const after = items.map(toSaved).sort((a, b) => Number(a.id) - Number(b.id));
   // A half-empty answer must not wipe the saved list.
   if (!after.length || after.length < before.length * 0.8)
@@ -53,4 +55,4 @@ export function currentChanges(changes: RatingChange[], ratings: SavedRating[]):
 }
 
 export const readRatingChanges = async () =>
-  currentChanges(await readRows<RatingChange>(CHANGES), await readRows<SavedRating>(RATINGS));
+  currentChanges(await readRows<RatingChange>(CHANGES), await readRatings());
