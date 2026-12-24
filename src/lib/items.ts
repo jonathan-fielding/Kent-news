@@ -1,0 +1,62 @@
+import "server-only";
+import { cacheLife } from "next/cache";
+import { collectCommittees } from "./collectors/committees";
+import { collectFloods } from "./collectors/floods";
+import { collectHygiene } from "./collectors/hygiene";
+import { collectCrime } from "./collectors/police";
+import { collectRivers } from "./collectors/rivers";
+import { sampleCrime, sampleFloods, sampleHygiene, sampleMeetings, sampleRivers } from "./sample";
+import type { Item, SourceId, SourceResult } from "./types";
+
+const HOUR = 3600;
+
+/** Call only inside a "use cache" function: it sets that function's lifetime. */
+async function load<T extends Item>(
+  source: SourceId, revalidate: number, collect: () => Promise<{ items: T[]; counts?: Record<string, number> }>, sample: () => T[],
+): Promise<SourceResult<T>> {
+  const checkedAt = new Date().toISOString();
+  try {
+    const collected = await collect();
+    cacheLife({ stale: 300, revalidate, expire: Math.max(revalidate * 4, HOUR) });
+    return { source, status: "live", checkedAt, ...collected };
+  } catch (error) {
+    console.warn(`[${source}] ${error instanceof Error ? error.message : error}`);
+    // Try a failed source again soon, whatever its usual schedule.
+    cacheLife({ stale: 300, revalidate: 300, expire: HOUR });
+    return process.env.SAMPLE_DATA === "fallback"
+      ? { source, status: "sample", checkedAt, items: sample() }
+      : { source, status: "unavailable", checkedAt, items: [] };
+  }
+}
+
+export async function getMeetings() {
+  "use cache";
+  return load("ashford-committees", HOUR, collectCommittees, sampleMeetings);
+}
+export async function getFloods() {
+  "use cache";
+  return load("ea-floods", 900, collectFloods, sampleFloods);
+}
+export async function getRivers() {
+  "use cache";
+  return load("ea-rivers", 900, collectRivers, sampleRivers);
+}
+export async function getHygiene() {
+  "use cache";
+  return load("food-hygiene", 24 * HOUR, collectHygiene, sampleHygiene);
+}
+export async function getCrime() {
+  "use cache";
+  return load("police-data", 24 * HOUR, collectCrime, sampleCrime);
+}
+
+export async function getAll() {
+  const [meetings, floods, rivers, hygiene, crime] = await Promise.all([getMeetings(), getFloods(), getRivers(), getHygiene(), getCrime()]);
+  return { meetings, floods, rivers, hygiene, crime };
+}
+
+export async function getNow() {
+  "use cache";
+  cacheLife({ stale: 300, revalidate: 900, expire: HOUR });
+  return new Date().toISOString();
+}

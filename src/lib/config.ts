@@ -1,0 +1,91 @@
+import type { SourceId } from "./types";
+
+export const site = { name: "Kent News" };
+
+/** Everything specific to one town. Add another object to cover another town. */
+export const area = {
+  slug: "ashford",
+  name: "Ashford",
+  county: "Kent",
+  lat: 51.1465,
+  lng: 0.875,
+  hygieneAuthority: "Ashford",
+  committeeFeed: "https://ashford.moderngov.co.uk/mgRss.aspx?XXR=0",
+  /** Words that mark a county flood notice as local. */
+  floodTerms: ["ashford", "stour", "beult", "tenterden", "wye", "aldington"],
+};
+
+export type SourceConfig = {
+  id: SourceId;
+  name: string;
+  publisher: string;
+  covers: string;
+  url: string;
+  licence: string;
+  refresh: string;
+  /** Newest item older than this many days is suspicious. Null: silence is normal. */
+  quietAfterDays: number | null;
+};
+
+const OGL = "Open Government Licence v3.0";
+
+export const sources: Record<SourceId, SourceConfig> = {
+  "ashford-committees": {
+    id: "ashford-committees",
+    name: "Committee papers",
+    publisher: "Ashford Borough Council",
+    covers: "Agendas, minutes and decisions",
+    url: "https://ashford.moderngov.co.uk/",
+    licence: "Title and link only",
+    refresh: "Every hour",
+    quietAfterDays: 14,
+  },
+  "ea-floods": {
+    id: "ea-floods",
+    name: "Flood warnings",
+    publisher: "Environment Agency",
+    covers: "Alerts and warnings across Kent",
+    url: "https://environment.data.gov.uk/flood-monitoring/doc/reference",
+    licence: OGL,
+    refresh: "Every 15 minutes",
+    quietAfterDays: null,
+  },
+  "ea-rivers": {
+    id: "ea-rivers",
+    name: "River levels",
+    publisher: "Environment Agency",
+    covers: "Gauges within 10 km of Ashford",
+    url: "https://check-for-flooding.service.gov.uk/river-and-sea-levels",
+    licence: OGL,
+    refresh: "Every 15 minutes",
+    quietAfterDays: 1,
+  },
+  "food-hygiene": {
+    id: "food-hygiene",
+    name: "Food hygiene ratings",
+    publisher: "Food Standards Agency",
+    covers: "Most recent inspections in the borough",
+    url: "https://ratings.food.gov.uk/",
+    licence: OGL,
+    refresh: "Every day",
+    quietAfterDays: 30,
+  },
+  "police-data": {
+    id: "police-data",
+    name: "Street-level crime",
+    publisher: "data.police.uk",
+    covers: "Monthly totals within a mile of the town centre",
+    url: "https://data.police.uk/",
+    licence: OGL,
+    refresh: "Every day (published monthly)",
+    quietAfterDays: 120,
+  },
+};
+
+/** Publishers whose words we may not reuse, so we only send readers to them. */
+export const linkOuts = [
+  { name: "Ashford Borough Council news", note: "Council announcements", url: "https://www.ashford.gov.uk/news" },
+  { name: "Kent Police news", note: "Appeals and updates from the force", url: "https://www.kent.police.uk/news/kent/latest/" },
+  { name: "Kent Fire and Rescue", note: "Latest incidents and call-outs", url: "https://www.kent.fire-uk.org/news-and-incidents" },
+  { name: "Kent County Council news", note: "Highways, schools and social care", url: "https://news.kent.gov.uk/" },
+];

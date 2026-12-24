@@ -1,0 +1,57 @@
+import type { Metadata } from "next";
+import { PageHead, Section } from "@/components/ui";
+import { sources } from "@/lib/config";
+import { dateTime, shortDate } from "@/lib/format";
+import { healthOf } from "@/lib/health";
+import { getAll, getNow } from "@/lib/items";
+
+export const metadata: Metadata = { title: "Sources" };
+
+const rules = [
+  ["Open data", "Where a source uses the Open Government Licence, we republish it with attribution."],
+  ["Council and police news", "We link to it. We don't copy text or images without permission."],
+  ["Crime", "Totals only. Nothing is generated about identifiable people."],
+  ["Personal data", "We leave out full addresses, and names of planning applicants and objectors."],
+  ["Automation", "Headlines come from fixed templates filled with source data. No AI writes them."],
+];
+
+export default async function Sources() {
+  const [all, now] = await Promise.all([getAll(), getNow()]);
+  const rows = Object.values(all).map((result) => ({ result, source: sources[result.source], health: healthOf(result, now) }));
+  const working = rows.filter((r) => r.health.ok).length;
+  return (
+    <>
+      <PageHead title={working === rows.length ? `All ${rows.length} sources are working` : `${working} of ${rows.length} sources are working`}>
+        Where every item comes from, how often we check, and what we are allowed to reuse.
+      </PageHead>
+      <div className="gutter grid gap-14 py-12">
+        <Section title="Source health">
+          <ul className="divide-y divide-line">
+            {rows.map(({ result, source, health }) => (
+              <li key={source.id} className="grid gap-x-8 gap-y-1 py-4 first:pt-0 md:grid-cols-[1.4fr_1fr_1fr]">
+                <div>
+                  <a href={source.url} className="text-lg font-semibold underline-offset-4 hover:underline">{source.name}</a>
+                  <p className="text-base text-soft">{source.publisher}. {source.covers}.</p>
+                </div>
+                <div>
+                  <p className={health.ok ? "font-semibold" : "font-semibold text-kent-ink"}>{health.label}</p>
+                  <p className="text-base text-soft">
+                    Checked {dateTime(result.checkedAt)}. {health.newest ? `Newest item ${shortDate(health.newest)}.` : "No items at present."}
+                  </p>
+                </div>
+                <div className="text-base text-soft"><p>{source.refresh}</p><p>{source.licence}</p></div>
+              </li>
+            ))}
+          </ul>
+        </Section>
+        <Section title="How we use them">
+          <dl className="grid gap-x-14 gap-y-6 md:grid-cols-2">
+            {rules.map(([term, text]) => (
+              <div key={term}><dt className="font-semibold">{term}</dt><dd>{text}</dd></div>
+            ))}
+          </dl>
+        </Section>
+      </div>
+    </>
+  );
+}

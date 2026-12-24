@@ -1,0 +1,42 @@
+import type { Metadata } from "next";
+import { CrimeBars, PageHead, Provenance, Section, Unavailable } from "@/components/ui";
+import { previousMonth } from "@/lib/collectors/police";
+import { monthName } from "@/lib/format";
+import { getCrime } from "@/lib/items";
+
+export const metadata: Metadata = { title: "Crime" };
+
+export default async function Crime() {
+  const crime = await getCrime();
+  const item = crime.items[0];
+  if (!item) {
+    return (
+      <>
+        <PageHead title="Crime figures are unavailable right now" />
+        <div className="gutter py-12"><Unavailable result={crime} /></div>
+      </>
+    );
+  }
+  const { month, total, previousTotal, categories } = item.details;
+  const change = previousTotal === null ? null : total - previousTotal;
+  return (
+    <>
+      <PageHead title={`${total.toLocaleString("en-GB")} crimes and anti-social incidents in central Ashford in ${monthName(month)}`}>
+        {change === null ? "" : change === 0 ? `The same as ${monthName(previousMonth(month))}. ` :
+          `${Math.abs(change)} ${change > 0 ? "more" : "fewer"} than in ${monthName(previousMonth(month))} (${previousTotal}). `}
+        Single months go up and down, so one change is not a trend.
+      </PageHead>
+      <div className="gutter grid gap-14 py-12 lg:grid-cols-[2fr_1fr]">
+        <Section title="By type"><CrimeBars item={item} /><Provenance result={crime} /></Section>
+        <Section title="About these figures">
+          <div className="grid gap-4">
+            <p>They cover {categories.length} types of crime and anti-social behaviour within a mile of the town centre, not the whole borough.</p>
+            <p>Police forces publish about two months behind, and totals can be revised.</p>
+            <p>We show totals only. We don&apos;t publish individual incidents, suspects or court cases.</p>
+            <p><a className="font-semibold text-kent-ink underline underline-offset-4" href="https://www.police.uk/pu/your-area/kent-police/">Find your neighbourhood team</a></p>
+          </div>
+        </Section>
+      </div>
+    </>
+  );
+}
