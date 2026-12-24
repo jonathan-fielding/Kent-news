@@ -1,8 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
-import { shortDate } from "@/lib/format";
-import type { RatingChange } from "@/lib/ratings";
-import type { HygieneItem } from "@/lib/types";
+import { plural, shortDateYear } from "@/lib/format";
+import type { RatingChange, SavedRating } from "@/lib/ratings";
 import { Rating } from "./ui";
 
 const filters = [
@@ -12,16 +11,19 @@ const filters = [
   ["low", "Rated 2 or below", (r: number) => r <= 2],
 ] as const;
 
-export function HygieneRows({ items }: { items: HygieneItem[] }) {
+/** Rows shown at first, and added by each "Show more". */
+const BATCH = 50;
+
+export function HygieneRows({ items }: { items: SavedRating[] }) {
   return (
     <ul className="divide-y divide-line">
       {items.map((h) => (
         <li key={h.id} className="flex gap-4 py-3 first:pt-0">
-          <Rating value={h.details.rating} />
+          <Rating value={h.rating} />
           <div className="min-w-0">
-            <a href={h.link} className="leading-snug font-semibold underline-offset-4 hover:underline">{h.details.business}</a>
+            <a href={`https://ratings.food.gov.uk/business/${h.id}`} className="leading-snug font-semibold underline-offset-4 hover:underline">{h.business}</a>
             <p className="text-base text-soft">
-              {[h.details.kind.replaceAll("/", ", "), h.details.locality, `inspected ${shortDate(h.date)}`].filter(Boolean).join(" · ")}
+              {[h.kind.replaceAll("/", ", "), h.locality, `inspected ${shortDateYear(h.date)}`].filter(Boolean).join(" · ")}
             </p>
           </div>
         </li>
@@ -39,7 +41,7 @@ export function RatingChanges({ changes }: { changes: RatingChange[] }) {
           <div className="min-w-0">
             <a href={`https://ratings.food.gov.uk/business/${c.id}`} className="leading-snug font-semibold underline-offset-4 hover:underline">{c.business}</a>
             <p className="text-base text-soft">
-              {[`${Number(c.rating) > Number(c.previousRating) ? "Up" : "Down"} from ${c.previousRating}`, c.locality, `inspected ${shortDate(c.date)}`].filter(Boolean).join(" · ")}
+              {[`${Number(c.rating) > Number(c.previousRating) ? "Up" : "Down"} from ${c.previousRating}`, c.locality, `inspected ${shortDateYear(c.date)}`].filter(Boolean).join(" · ")}
             </p>
           </div>
         </li>
@@ -48,16 +50,19 @@ export function RatingChanges({ changes }: { changes: RatingChange[] }) {
   );
 }
 
-export function HygieneExplorer({ items }: { items: HygieneItem[] }) {
+export function HygieneExplorer({ items }: { items: SavedRating[] }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<(typeof filters)[number][0]>("all");
-  const shown = useMemo(() => {
+  const [limit, setLimit] = useState(BATCH);
+  const matches = useMemo(() => {
     const test = filters.find(([id]) => id === filter)![2];
     const q = query.trim().toLowerCase();
     return items.filter((h) =>
-      test(Number(h.details.rating)) &&
-      `${h.details.business} ${h.details.kind} ${h.details.locality}`.toLowerCase().includes(q));
+      test(Number(h.rating)) &&
+      `${h.business} ${h.kind} ${h.locality}`.toLowerCase().includes(q));
   }, [items, query, filter]);
+
+  const shown = matches.slice(0, limit);
 
   return (
     <>
@@ -65,14 +70,14 @@ export function HygieneExplorer({ items }: { items: HygieneItem[] }) {
         <label className="grid gap-1 text-base font-medium">
           Name, type or postcode area
           <input
-            type="search" value={query} onChange={(e) => setQuery(e.target.value)}
+            type="search" value={query} onChange={(e) => { setQuery(e.target.value); setLimit(BATCH); }}
             className="h-11 w-72 max-w-full border border-soft bg-paper px-3 text-base font-normal"
           />
         </label>
         <div role="group" aria-label="Filter by rating" className="flex flex-wrap gap-2">
           {filters.map(([id, label]) => (
             <button
-              key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}
+              key={id} type="button" aria-pressed={filter === id} onClick={() => { setFilter(id); setLimit(BATCH); }}
               className="h-11 cursor-pointer border border-soft px-4 text-base font-medium hover:bg-wash aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
             >
               {label}
@@ -80,8 +85,16 @@ export function HygieneExplorer({ items }: { items: HygieneItem[] }) {
           ))}
         </div>
       </div>
-      <p role="status" className="mb-4 text-base text-soft">Showing {shown.length} of the {items.length} most recent inspections</p>
-      {shown.length ? <HygieneRows items={shown} /> : <p>No recent inspections match. Try a shorter search or all ratings.</p>}
+      <p role="status" className="mb-4 text-base text-soft">Showing {shown.length.toLocaleString("en-GB")} of {plural(matches.length, "business", "businesses")}, most recently inspected first</p>
+      {shown.length ? <HygieneRows items={shown} /> : <p>No businesses match. Try a shorter search or all ratings.</p>}
+      {shown.length < matches.length && (
+        <button
+          type="button" onClick={() => setLimit(limit + BATCH)}
+          className="mt-6 h-11 cursor-pointer border border-soft px-4 text-base font-medium hover:bg-wash"
+        >
+          Show more
+        </button>
+      )}
     </>
   );
 }
