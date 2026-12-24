@@ -4,7 +4,7 @@ import type { HygieneItem } from "../types";
 
 const API = "https://api.ratings.food.gov.uk";
 const headers = { "x-api-version": "2", accept: "application/json" };
-/** Enough for the page; the borough's full list is over a thousand places. */
+/** Enough for the page. The full list of over a thousand places is saved in data/ instead. */
 const KEEP = 60;
 
 export type Establishments = {
@@ -42,11 +42,11 @@ export function parseHygiene(data: Establishments, now: Date): HygieneItem[] {
         rating: e.RatingValue,
       },
     }))
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, KEEP);
+    .sort((a, b) => b.date.localeCompare(a.date));
 }
 
-export async function collectHygiene() {
+/** Every rated business in the borough, newest inspection first. */
+export async function collectAllHygiene() {
   const { authorities } = await getJson<{ authorities: { LocalAuthorityId: number; Name: string }[] }>(
     `${API}/Authorities/basic`, headers);
   const authority = authorities.find((a) => a.Name === area.hygieneAuthority);
@@ -57,4 +57,9 @@ export async function collectHygiene() {
   for (const e of data.establishments)
     if (/^[0-5]$/.test(e.RatingValue)) counts[e.RatingValue] = (counts[e.RatingValue] ?? 0) + 1;
   return { items: parseHygiene(data, new Date()), counts };
+}
+
+export async function collectHygiene() {
+  const { items, counts } = await collectAllHygiene();
+  return { items: items.slice(0, KEEP), counts };
 }

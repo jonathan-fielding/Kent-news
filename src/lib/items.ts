@@ -6,6 +6,7 @@ import { collectFloods } from "./collectors/floods";
 import { collectHygiene } from "./collectors/hygiene";
 import { collectCrime } from "./collectors/police";
 import { collectRivers } from "./collectors/rivers";
+import { readRatingChanges } from "./ratings";
 import { sampleCrime, sampleFloods, sampleHygiene, sampleMeetings, sampleRivers } from "./sample";
 import type { Item, MeetingItem, SourceId, SourceResult } from "./types";
 
@@ -51,6 +52,12 @@ export async function getRivers() {
 export async function getHygiene() {
   "use cache";
   return load("food-hygiene", 24 * HOUR, collectHygiene, sampleHygiene);
+}
+/** Saved rating changes. They only change when a new commit deploys. */
+export async function getRatingChanges() {
+  "use cache";
+  cacheLife("max");
+  return readRatingChanges();
 }
 export async function getCrime() {
   "use cache";

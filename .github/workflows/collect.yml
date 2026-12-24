@@ -24,7 +24,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run collect
-      - name: Commit new papers
+      - name: Commit new data
+        # Keep what worked, even if another source failed.
+        if: ${{ !cancelled() }}
         run: |
           git add data
           if git diff --cached --quiet; then
@@ -33,6 +35,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Add new council papers"
+          git commit -m "Update saved data"
           git pull --rebase
           git push

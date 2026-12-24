@@ -3,11 +3,12 @@ import path from "node:path";
 import { area } from "./config";
 import type { Item } from "./types";
 
-/** Items saved in the repository: data/<town>/<section>/<YYYY-MM>.json */
-const folder = (section: string) => path.join(process.cwd(), "data", area.slug, section);
+/** Where a section is saved in the repository: data/<town>/<section> */
+export const folder = (section: string) => path.join(process.cwd(), "data", area.slug, section);
 
 const newestFirst = (a: Item, b: Item) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id);
 
+/** Items are saved by month, as <YYYY-MM>.json. */
 export async function readArchive<T extends Item>(section: string): Promise<T[]> {
   const files = await readdir(folder(section)).catch((error: NodeJS.ErrnoException) => {
     if (error.code === "ENOENT") return [];
