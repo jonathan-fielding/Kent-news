@@ -20,6 +20,17 @@ Each source has a collector in `src/lib/collectors`. Every collector returns the
 | Crime | data.police.uk street-level crime |
 | Sources | Health, refresh schedule and licence for each source |
 
+## Saved papers
+
+The council feed covers about a week, so `.github/workflows/collect.yml` runs `npm run collect` twice a day
+and commits any new papers to `data/ashford/council`, one file per month. Each commit to `main` redeploys the
+site. Every run looks back 30 days, so a missed run catches up. Nothing is ever removed from the files, and a
+failed source saves nothing.
+
+To fetch older papers, run `npm run collect -- 2025-01-01`.
+
+This repository is public and git keeps everything, so never save personal data here.
+
 Town-specific settings are in `src/lib/config.ts`.
 
 ## When a source fails
@@ -30,7 +41,7 @@ the site can never show an invented flood warning.
 
 ## Not built yet
 
-- A database. Items live only in the cache, so there is no history, and the council feed covers about a week.
+- History for anything except council papers. Other items live only in the cache.
 - Roadworks, rail, buses and planning.
 - Alerts when a source goes quiet (the Sources page only displays it).
 - The weekly email digest and other towns.

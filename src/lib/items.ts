@@ -1,12 +1,13 @@
 import "server-only";
 import { cacheLife } from "next/cache";
+import { readArchive } from "./archive";
 import { collectCommittees } from "./collectors/committees";
 import { collectFloods } from "./collectors/floods";
 import { collectHygiene } from "./collectors/hygiene";
 import { collectCrime } from "./collectors/police";
 import { collectRivers } from "./collectors/rivers";
 import { sampleCrime, sampleFloods, sampleHygiene, sampleMeetings, sampleRivers } from "./sample";
-import type { Item, SourceId, SourceResult } from "./types";
+import type { Item, MeetingItem, SourceId, SourceResult } from "./types";
 
 const HOUR = 3600;
 
@@ -31,7 +32,13 @@ async function load<T extends Item>(
 
 export async function getMeetings() {
   "use cache";
-  return load("ashford-committees", HOUR, collectCommittees, sampleMeetings);
+  return load("ashford-committees", HOUR, () => collectCommittees(), sampleMeetings);
+}
+/** Saved papers. They only change when a new commit deploys. */
+export async function getMeetingArchive() {
+  "use cache";
+  cacheLife("max");
+  return readArchive<MeetingItem>("council");
 }
 export async function getFloods() {
   "use cache";

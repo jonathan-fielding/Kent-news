@@ -1,0 +1,107 @@
+[
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5111&EVT=101&DT=M:Minutes published: Meeting of Tuesday, 23rd June, 2026 6.30 pm, Audit Committee",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-06-30T14:13:00.000Z",
+    "title": "Minutes published: Meeting of Tuesday, 23rd June, 2026 6.30 pm, Audit Committee",
+    "link": "https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5111&EVT=101&DT=M",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Minutes",
+      "committee": "Audit Committee",
+      "meetingDate": "2026-06-23"
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5121&EVT=101&DT=M:Minutes published: Meeting of Wednesday, 17th June, 2026 7.00 pm, Planning Committee",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-06-24T10:08:00.000Z",
+    "title": "Minutes published: Meeting of Wednesday, 17th June, 2026 7.00 pm, Planning Committee",
+    "link": "https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5121&EVT=101&DT=M",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Minutes",
+      "committee": "Planning Committee",
+      "meetingDate": "2026-06-17"
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5090&EVT=101&DT=M:Minutes published: Meeting of Thursday, 11th June, 2026 7.00 pm, Cabinet",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-06-17T09:54:00.000Z",
+    "title": "Minutes published: Meeting of Thursday, 11th June, 2026 7.00 pm, Cabinet",
+    "link": "https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5090&EVT=101&DT=M",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Minutes",
+      "committee": "Cabinet",
+      "meetingDate": "2026-06-11"
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5145&EVT=101&DT=M:Minutes published: Meeting of Thursday, 11th June, 2026 6.00 pm, Selection & Constitutional Review Committee",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-06-16T16:19:00.000Z",
+    "title": "Minutes published: Meeting of Thursday, 11th June, 2026 6.00 pm, Selection & Constitutional Review Committee",
+    "link": "https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5145&EVT=101&DT=M",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Minutes",
+      "committee": "Selection & Constitutional Review Committee",
+      "meetingDate": "2026-06-11"
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5121&EVT=101&DT=A:Agenda supplement published - List of Speakers : Meeting of Wednesday, 17th June, 2026 7.00 pm, Planning Committee",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-06-16T15:51:00.000Z",
+    "title": "Agenda supplement published - List of Speakers : Meeting of Wednesday, 17th June, 2026 7.00 pm, Planning Committee",
+    "link": "https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5121&EVT=101&DT=A",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Agenda",
+      "committee": "Planning Committee",
+      "meetingDate": "2026-06-17"
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5084&EVT=101&DT=M:Minutes published: Meeting of Tuesday, 2nd June, 2026 7.00 pm, Joint Transportation Board",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-06-09T14:49:00.000Z",
+    "title": "Minutes published: Meeting of Tuesday, 2nd June, 2026 7.00 pm, Joint Transportation Board",
+    "link": "https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5084&EVT=101&DT=M",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Minutes",
+      "committee": "Joint Transportation Board",
+      "meetingDate": "2026-06-02"
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5039&EVT=101&DT=M:Minutes published: Meeting of Tuesday, 26th May, 2026 7.00 pm, Overview and Scrutiny Committee",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-06-01T16:29:00.000Z",
+    "title": "Minutes published: Meeting of Tuesday, 26th May, 2026 7.00 pm, Overview and Scrutiny Committee",
+    "link": "https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5039&EVT=101&DT=M",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Minutes",
+      "committee": "Overview and Scrutiny Committee",
+      "meetingDate": "2026-05-26"
+    }
+  }
+]

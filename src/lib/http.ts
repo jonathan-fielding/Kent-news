@@ -1,5 +1,3 @@
-import "server-only";
-
 export async function get(url: string, headers: Record<string, string> = {}) {
   const res = await fetch(url, { headers, signal: AbortSignal.timeout(10_000) });
   if (!res.ok) throw new Error(`${new URL(url).host} answered ${res.status}`);
