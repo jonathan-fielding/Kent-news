@@ -3,7 +3,7 @@ import { cacheLife } from "next/cache";
 import { readArchive } from "./archive";
 import { collectCommittees } from "./collectors/committees";
 import { collectFloods } from "./collectors/floods";
-import { collectHygiene } from "./collectors/hygiene";
+import { collectHygiene, savedHygiene } from "./collectors/hygiene";
 import { collectCrime } from "./collectors/police";
 import { collectRivers } from "./collectors/rivers";
 import { readRatingChanges } from "./ratings";
@@ -12,9 +12,13 @@ import type { Item, MeetingItem, SourceId, SourceResult } from "./types";
 
 const HOUR = 3600;
 
+type Collected<T extends Item> = { items: T[]; counts?: Record<string, number> };
+
 /** Call only inside a "use cache" function: it sets that function's lifetime. */
 async function load<T extends Item>(
-  source: SourceId, revalidate: number, collect: () => Promise<{ items: T[]; counts?: Record<string, number> }>, sample: () => T[],
+  source: SourceId, revalidate: number, collect: () => Promise<Collected<T>>, sample: () => T[],
+  /** Real items saved earlier, preferred to showing nothing. */
+  saved?: () => Promise<Collected<T> | null>,
 ): Promise<SourceResult<T>> {
   const checkedAt = new Date().toISOString();
   try {
@@ -25,6 +29,8 @@ async function load<T extends Item>(
     console.warn(`[${source}] ${error instanceof Error ? error.message : error}`);
     // Try a failed source again soon, whatever its usual schedule.
     cacheLife({ stale: 300, revalidate: 300, expire: HOUR });
+    const fallback = await saved?.();
+    if (fallback) return { source, status: "saved", checkedAt, ...fallback };
     return process.env.SAMPLE_DATA === "fallback"
       ? { source, status: "sample", checkedAt, items: sample() }
       : { source, status: "unavailable", checkedAt, items: [] };
@@ -51,7 +57,7 @@ export async function getRivers() {
 }
 export async function getHygiene() {
   "use cache";
-  return load("food-hygiene", 24 * HOUR, collectHygiene, sampleHygiene);
+  return load("food-hygiene", 24 * HOUR, collectHygiene, sampleHygiene, savedHygiene);
 }
 /** Saved rating changes. They only change when a new commit deploys. */
 export async function getRatingChanges() {

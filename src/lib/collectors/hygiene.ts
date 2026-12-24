@@ -1,5 +1,6 @@
 import { area, sources } from "../config";
 import { getJson } from "../http";
+import { readRatings } from "../ratings";
 import type { HygieneItem } from "../types";
 
 const API = "https://api.ratings.food.gov.uk";
@@ -45,6 +46,12 @@ export function parseHygiene(data: Establishments, now: Date): HygieneItem[] {
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
+function countRatings(ratings: string[]) {
+  const counts: Record<string, number> = {};
+  for (const r of ratings) if (/^[0-5]$/.test(r)) counts[r] = (counts[r] ?? 0) + 1;
+  return counts;
+}
+
 /** Every rated business in the borough, newest inspection first. */
 export async function collectAllHygiene() {
   const { authorities } = await getJson<{ authorities: { LocalAuthorityId: number; Name: string }[] }>(
@@ -53,13 +60,30 @@ export async function collectAllHygiene() {
   if (!authority) throw new Error(`No hygiene authority called ${area.hygieneAuthority}`);
   const data = await getJson<Establishments>(
     `${API}/Establishments?localAuthorityId=${authority.LocalAuthorityId}&pageNumber=1&pageSize=5000`, headers);
-  const counts: Record<string, number> = {};
-  for (const e of data.establishments)
-    if (/^[0-5]$/.test(e.RatingValue)) counts[e.RatingValue] = (counts[e.RatingValue] ?? 0) + 1;
-  return { items: parseHygiene(data, new Date()), counts };
+  return { items: parseHygiene(data, new Date()), counts: countRatings(data.establishments.map((e) => e.RatingValue)) };
 }
 
 export async function collectHygiene() {
   const { items, counts } = await collectAllHygiene();
   return { items: items.slice(0, KEEP), counts };
+}
+
+/** The last ratings saved in data/, for when the agency's service does not answer. */
+export async function savedHygiene() {
+  const saved = await readRatings();
+  if (!saved.length) return null;
+  const items = saved
+    .map((r): HygieneItem => ({
+      id: `hygiene:${r.id}`,
+      source: "food-hygiene",
+      area: area.slug,
+      type: "hygiene",
+      date: r.date,
+      title: `${r.business} rated ${r.rating} out of 5`,
+      link: `https://ratings.food.gov.uk/business/${r.id}`,
+      licence: sources["food-hygiene"].licence,
+      details: { business: r.business, kind: r.kind, locality: r.locality, rating: r.rating },
+    }))
+    .sort((a, b) => b.date.localeCompare(a.date));
+  return { items: items.slice(0, KEEP), counts: countRatings(saved.map((r) => r.rating)) };
 }

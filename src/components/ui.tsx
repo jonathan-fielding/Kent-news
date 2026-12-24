@@ -16,7 +16,7 @@ export function ArticleHead({ section, title, results, children }: {
       {children && <p className="mt-4 max-w-3xl font-serif text-xl leading-normal">{children}</p>}
       <p className="mt-5 text-sm">
         {results.some((r) => r.status === "sample") && <SampleTag />}
-        Compiled automatically from {names} data. Updated {dateTime(results[0].checkedAt)}
+        Compiled automatically from {names} data. {results[0].status === "saved" ? "Showing our last saved copy." : `Updated ${dateTime(results[0].checkedAt)}`}
       </p>
     </header>
   );
@@ -43,7 +43,10 @@ export function Provenance({ result }: { result: SourceResult }) {
   return (
     <p className="mt-4 text-sm text-soft">
       {result.status === "sample" && <SampleTag />}
-      Source: <a className="underline" href={source.url}>{source.publisher}</a>. Checked {dateTime(result.checkedAt)}.
+      Source: <a className="underline" href={source.url}>{source.publisher}</a>.{" "}
+      {result.status === "saved"
+        ? `We could not reach it at ${dateTime(result.checkedAt)}, so this is our last saved copy.`
+        : `Checked ${dateTime(result.checkedAt)}.`}
     </p>
   );
 }
