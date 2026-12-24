@@ -67,7 +67,8 @@ export type Item = MeetingItem | FloodItem | RiverItem | HygieneItem | CrimeItem
 
 export type SourceResult<T extends Item = Item> = {
   source: SourceId;
-  status: "live" | "sample" | "unavailable";
+  /** "saved" means the check failed and these are the last items saved in data/. */
+  status: "live" | "saved" | "sample" | "unavailable";
   checkedAt: string;
   items: T[];
   /** Totals over everything the source holds, beyond the items kept. */

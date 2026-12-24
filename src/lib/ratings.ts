@@ -19,6 +19,8 @@ async function read<T>(name: string): Promise<T[]> {
   }
 }
 
+export const readRatings = () => read<SavedRating>(RATINGS);
+
 /** One row per line, so a commit shows exactly which businesses changed. */
 const write = (name: string, rows: object[]) =>
   writeFile(path.join(folder("hygiene"), name), rows.length ? `[\n${rows.map((r) => JSON.stringify(r)).join(",\n")}\n]\n` : "[]\n");
@@ -44,7 +46,7 @@ export function findChanges(before: SavedRating[], after: SavedRating[]): Rating
 
 /** Replaces the saved ratings and logs what changed. */
 export async function saveRatings(items: HygieneItem[]) {
-  const before = await read<SavedRating>(RATINGS);
+  const before = await readRatings();
   const after = items.map(toSaved).sort((a, b) => Number(a.id) - Number(b.id));
   // A half-empty answer must not wipe the saved list.
   if (!after.length || after.length < before.length * 0.8)
@@ -69,4 +71,4 @@ export function currentChanges(changes: RatingChange[], ratings: SavedRating[]):
 }
 
 export const readRatingChanges = async () =>
-  currentChanges(await read<RatingChange>(CHANGES), await read<SavedRating>(RATINGS));
+  currentChanges(await read<RatingChange>(CHANGES), await readRatings());
