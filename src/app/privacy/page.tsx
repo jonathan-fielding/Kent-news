@@ -18,7 +18,7 @@ export default function Privacy() {
         information that is involved in running the site.
       </ArticleHead>
       <div className="gutter py-12">
-        <div className="grid max-w-prose gap-12 [&_p+p]:mt-4 [&_ul]:mt-4 [&_ul]:grid [&_ul]:list-disc [&_ul]:gap-2 [&_ul]:pl-5">
+        <div className="grid max-w-prose gap-12 [&_p+p]:mt-4 [&_ul+p]:mt-4 [&_ul]:mt-4 [&_ul]:grid [&_ul]:list-disc [&_ul]:gap-2 [&_ul]:pl-5">
           <Section title="Who we are">
             <p>
               {site.name} is run by {publisher.name}, who is responsible for the personal information described
