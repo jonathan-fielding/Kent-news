@@ -18,7 +18,7 @@ Each source has a collector in `src/lib/collectors`. Every collector returns the
 | Flooding | Environment Agency warnings and river levels |
 | Food hygiene | Food Standards Agency ratings |
 | Crime | data.police.uk street-level crime |
-| Roads | Department for Transport collision statistics |
+| Roads | National Highways planned closures, Department for Transport collision statistics |
 | Sources | Health, refresh schedule and licence for each source |
 
 ## Saved data
@@ -46,6 +46,13 @@ food businesses, that means the postcode district only.
 
 Town-specific settings are in `src/lib/config.ts`.
 
+## Road closures
+
+The Roads page needs a free key from the [National Highways developer portal](https://developer.data.nationalhighways.co.uk/)
+in `NATIONAL_HIGHWAYS_KEY`. Without it, that section says it is unavailable. The key allows 10 calls a minute and one
+check takes about 4, so only the Roads page makes it. Closures are never saved. The API's "unplanned" closures are left
+out: they come from overhead signs, give no cause, and none seen in December 2026 were near Ashford.
+
 ## When a source fails
 
 In development, `SAMPLE_DATA=fallback` (set in `.env.development`) shows invented items, labelled as
@@ -55,8 +62,8 @@ an invented flood warning.
 
 ## Not built yet
 
-- Roadworks and live road closures. National Highways has an API that needs a key; local roads need Street
-  Manager, which pushes about a million messages a month for England.
+- Accidents, and roadworks on local roads. Local works need Street Manager, which pushes about a million
+  messages a month for England. We found no free feed of live accidents.
 - Rail, buses and planning.
 - Alerts when a source goes quiet (the Sources page only displays it).
 - The weekly email digest and other towns.

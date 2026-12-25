@@ -1,0 +1,106 @@
+import { area, sources } from "../config";
+import { request } from "../http";
+import type { ClosureItem } from "../types";
+
+const HOST = "https://api.data.nationalhighways.co.uk/";
+const DAYS = 14;
+const DAY = 86_400_000;
+/** Two weeks is about 4 pages of 500 works. The limit is 10 calls a minute. */
+const MAX_PAGES = 8;
+/** A cached function that runs for much longer fails the whole build. */
+const MAX_MS = 20_000;
+
+type Works = {
+  validity: { validityStatus: string; validityTimeSpecification: { overallStartTime: string; overallEndTime?: string } };
+  generalPublicComment?: { comment: string }[];
+  locationReference: unknown;
+};
+/** Each record holds its works under a single key that names their type. */
+export type ClosureResponse = { D2Payload: { situation: { situationRecord: Record<string, Works>[] }[] } };
+
+/** Every value stored under a key, however deep: one place and many places are nested differently. */
+function valuesOf(node: unknown, key: string): string[] {
+  if (Array.isArray(node)) return node.flatMap((n) => valuesOf(n, key));
+  if (!node || typeof node !== "object") return [];
+  return Object.entries(node).flatMap(([k, v]) => (k === key && typeof v === "string" ? [v.trim()] : valuesOf(v, key)));
+}
+
+/** Distance from the town centre to the nearest point of the works. Lines are "lat lng lat lng …". */
+function kmAway(lines: string[]) {
+  let nearest = Infinity;
+  for (const line of lines) {
+    const n = line.split(/[\s,]+/).map(Number);
+    for (let i = 0; i + 1 < n.length; i += 2) {
+      const north = (n[i] - area.lat) * 111.2;
+      const east = (n[i + 1] - area.lng) * 111.2 * Math.cos((area.lat * Math.PI) / 180);
+      const km = Math.hypot(north, east);
+      if (km < nearest) nearest = km;
+    }
+  }
+  return nearest;
+}
+
+/** Spells out road-worker shorthand, and drops marker posts such as "(86/7a to 90/9a)". */
+export const plainTitle = (comment: string) =>
+  comment.replace(/\(\s*\d+\/\d+[^)]*\)/g, "").replace(/\bJct\b/g, "junction").replace(/\bRBT\b/g, "roundabout")
+    .replace(/\s+/g, " ").trim();
+
+export function parseClosures(pages: ClosureResponse[], now = new Date()): ClosureItem[] {
+  const until = now.getTime() + DAYS * DAY;
+  const found = new Map<string, ClosureItem>();
+  for (const works of pages.flatMap((p) => p.D2Payload.situation).flatMap((s) => s.situationRecord).flatMap((r) => Object.values(r))) {
+    const { validityStatus: status, validityTimeSpecification: time } = works.validity;
+    // "suspended" is cancelled. Finished works stay "active" for a week, so check the end time too.
+    if ((status !== "planned" && status !== "active") || !time.overallEndTime) continue;
+    const from = new Date(time.overallStartTime);
+    const to = new Date(time.overallEndTime);
+    if (to <= now || from.getTime() > until) continue;
+    if (kmAway(valuesOf(works.locationReference, "posList")) > area.roadsKm) continue;
+
+    const places = [...new Set(valuesOf(works.locationReference, "locationDescription"))];
+    const comment = works.generalPublicComment?.[0]?.comment ?? places[0] ?? "Road closure";
+    const title = plainTitle(comment);
+    const where = /\d+\/\d+/.test(comment) ? places.slice(0, 3).join("; ") : "";
+    const key = `${title}|${where}`;
+    const item = found.get(key) ?? {
+      id: `closure:${key}`,
+      source: "road-closures" as const,
+      area: area.slug,
+      type: "closure" as const,
+      date: from.toISOString(),
+      title,
+      link: sources["road-closures"].url,
+      licence: sources["road-closures"].licence,
+      details: { where, times: [] },
+    };
+    const slot = { from: from.toISOString(), to: to.toISOString() };
+    // The same night can be listed once for each stretch of road.
+    if (!item.details.times.some((t) => t.from === slot.from && t.to === slot.to)) item.details.times.push(slot);
+    found.set(key, item);
+  }
+  for (const item of found.values()) {
+    item.details.times.sort((a, b) => a.from.localeCompare(b.from));
+    item.date = item.details.times[0].from;
+  }
+  return [...found.values()].sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
+}
+
+export async function collectClosures(now = new Date()) {
+  const key = process.env.NATIONAL_HIGHWAYS_KEY;
+  if (!key) throw new Error("NATIONAL_HIGHWAYS_KEY is not set");
+  const stamp = (ms: number) => new Date(ms).toISOString().slice(0, 19);
+  const started = Date.now();
+  const pages: ClosureResponse[] = [];
+  let url: string | null = `${HOST}roads/v2.0/closures?closureType=planned&startDateTime=${stamp(now.getTime())}&endDateTime=${stamp(now.getTime() + DAYS * DAY)}`;
+  while (url) {
+    // The next address comes from the answer, so never send the key anywhere else.
+    if (!url.startsWith(HOST)) throw new Error("National Highways gave an unexpected next page");
+    if (pages.length === MAX_PAGES) throw new Error(`More than ${MAX_PAGES} pages of closures`);
+    if (Date.now() - started > MAX_MS) throw new Error("National Highways is too slow");
+    const res: Response = await request(url, { "Ocp-Apim-Subscription-Key": key, "X-Response-MediaType": "application/json" }, 10_000);
+    if (!res.ok) throw new Error(`National Highways answered ${res.status}`);
+    pages.push((await res.json()) as ClosureResponse);
+    url = res.headers.get("x-next");
+  }
+  return { items: parseClosures(pages, now) };
+}

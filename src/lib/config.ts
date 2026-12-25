@@ -12,6 +12,8 @@ export const area = {
   hygieneAuthority: "Ashford",
   /** Office for National Statistics code for the borough. */
   district: "E07000105",
+  /** How far from the town centre to list closures on major roads. */
+  roadsKm: 20,
   committeeFeed: "https://ashford.moderngov.co.uk/mgRss.aspx?XXR=0",
   /** Words that mark a county flood notice as local. */
   floodTerms: ["ashford", "stour", "beult", "tenterden", "wye", "aldington"],
@@ -81,6 +83,16 @@ export const sources: Record<SourceId, SourceConfig> = {
     licence: OGL,
     refresh: "Every day (published monthly)",
     quietAfterDays: 120,
+  },
+  "road-closures": {
+    id: "road-closures",
+    name: "Planned road closures",
+    publisher: "National Highways",
+    covers: "Closures on motorways and major A roads within 20 km of Ashford, two weeks ahead",
+    url: "https://developer.data.nationalhighways.co.uk/",
+    licence: "National Highways licence, based on the Open Government Licence",
+    refresh: "Every hour",
+    quietAfterDays: null,
   },
 };
 

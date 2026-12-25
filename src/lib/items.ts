@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife } from "next/cache";
 import { readArchive } from "./archive";
+import { collectClosures } from "./collectors/closures";
 import { collectCommittees } from "./collectors/committees";
 import { collectFloods } from "./collectors/floods";
 import { collectHygiene, savedHygiene } from "./collectors/hygiene";
@@ -8,7 +9,7 @@ import { collectCrime } from "./collectors/police";
 import { collectRivers } from "./collectors/rivers";
 import { readCollisionYears, readCrimeMonths, readNotices, summariseRivers } from "./history";
 import { readRatingChanges } from "./ratings";
-import { sampleCrime, sampleFloods, sampleHygiene, sampleMeetings, sampleRivers } from "./sample";
+import { sampleClosures, sampleCrime, sampleFloods, sampleHygiene, sampleMeetings, sampleRivers } from "./sample";
 import type { Item, MeetingItem, SourceId, SourceResult } from "./types";
 
 const HOUR = 3600;
@@ -90,6 +91,12 @@ export async function getRatingChanges() {
 export async function getCrime() {
   "use cache";
   return load("police-data", 24 * HOUR, collectCrime, sampleCrime);
+}
+
+/** Not in getAll: each check is about 14 MB and 4 of the 10 calls allowed a minute, so only the Roads page makes it. */
+export async function getClosures() {
+  "use cache";
+  return load("road-closures", HOUR, () => collectClosures(), sampleClosures);
 }
 
 export async function getAll() {

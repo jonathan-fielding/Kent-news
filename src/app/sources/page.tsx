@@ -18,6 +18,7 @@ const rules = [
 export default async function Sources() {
   const [all, now, collisions] = await Promise.all([getAll(), getNow(), getCollisionYears()]);
   const newest = collisions.at(-1);
+  const closures = sources["road-closures"];
   const rows = Object.values(all).map((result) => ({ result, source: sources[result.source], health: healthOf(result, now) }));
   const working = rows.filter((r) => r.health.ok).length;
   return (
@@ -45,18 +46,26 @@ export default async function Sources() {
             ))}
           </ul>
         </Section>
-        {newest && (
-          <Section title="Yearly statistics">
-            <div className="grid gap-x-8 gap-y-1 md:grid-cols-[1.4fr_1fr_1fr]">
+        <Section title="Also used on the Roads page">
+          <div className="divide-y divide-line">
+            <div className="grid gap-x-8 gap-y-1 pb-4 md:grid-cols-[1.4fr_1fr_1fr]">
+              <div>
+                <a href={closures.url} className="text-lg font-semibold underline-offset-4 hover:underline">{closures.name}</a>
+                <p className="text-base text-soft">{closures.publisher}. {closures.covers}.</p>
+              </div>
+              <p className="text-base text-soft">The Roads page shows when we last checked.</p>
+              <div className="text-base text-soft"><p>{closures.refresh}</p><p>{closures.licence}</p></div>
+            </div>
+            {newest && <div className="grid gap-x-8 gap-y-1 pt-4 md:grid-cols-[1.4fr_1fr_1fr]">
               <div>
                 <a href={collisionSource.url} className="text-lg font-semibold underline-offset-4 hover:underline">{collisionSource.name}</a>
                 <p className="text-base text-soft">{collisionSource.publisher}. {collisionSource.covers}.</p>
               </div>
               <p className="text-base text-soft">Newest figures: {newest.provisional ? `January to June ${newest.year}, provisional` : newest.year}.</p>
               <div className="text-base text-soft"><p>{collisionSource.refresh}</p><p>{collisionSource.licence}</p></div>
-            </div>
-          </Section>
-        )}
+            </div>}
+          </div>
+        </Section>
         <Section title="How we use them">
           <dl className="grid gap-x-14 gap-y-6 md:grid-cols-2">
             {rules.map(([term, text]) => (
