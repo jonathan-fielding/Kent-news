@@ -1,5 +1,8 @@
 export type SourceId = "ashford-committees" | "ea-floods" | "ea-rivers" | "food-hygiene" | "police-data" | "road-closures";
 
+/** East and south of the town centre, in units of 10 m. */
+export type Point = [x: number, y: number];
+
 /** Columns every item shares. This is the shape of the future `items` table. */
 type Base = {
   id: string;
@@ -69,6 +72,10 @@ export type ClosureItem = Base & {
     /** Stretch of road, when the title doesn't give it. */
     where: string;
     times: { from: string; to: string }[];
+    /** A closed carriageway or slip road. False for closed lanes and other works. */
+    closed: boolean;
+    /** Lines on the map, in the units of src/lib/map.ts. */
+    lines: Point[][];
   };
 };
 

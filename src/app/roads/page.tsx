@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ClosureList } from "@/components/closure-list";
+import { ClosureMap } from "@/components/closure-map";
 import { ArticleHead, Provenance, Section, Unavailable } from "@/components/ui";
 import { UNNUMBERED } from "@/lib/collectors/collisions";
 import { area, collisionSource } from "@/lib/config";
@@ -34,7 +35,7 @@ async function PlannedClosures() {
             Motorways and major A roads within {area.roadsKm} km of {area.name}, for the next two weeks. Works can be
             changed or cancelled at short notice, so check before you travel.
           </p>
-          {closures.items.length ? <ClosureList items={closures.items} /> : <p>National Highways lists no planned closures here.</p>}
+          {closures.items.length ? <><ClosureMap items={closures.items} /><ClosureList items={closures.items} /></> : <p>National Highways lists no planned closures here.</p>}
         </>
       )}
       <Provenance result={closures} />

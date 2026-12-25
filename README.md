@@ -53,6 +53,9 @@ in `NATIONAL_HIGHWAYS_KEY`. Without it, that section says it is unavailable. The
 check takes about 4, so only the Roads page makes it. Closures are never saved. The API's "unplanned" closures are left
 out: they come from overhead signs, give no cause, and none seen in December 2026 were near Ashford.
 
+The map behind them, `src/lib/maps/ashford.json`, is cut down from Ordnance Survey open data by `scripts/make-map.py`.
+It only needs making again for a new town or a new major road, and the site never contacts Ordnance Survey.
+
 ## When a source fails
 
 In development, `SAMPLE_DATA=fallback` (set in `.env.development`) shows invented items, labelled as
