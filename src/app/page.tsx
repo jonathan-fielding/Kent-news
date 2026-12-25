@@ -97,7 +97,7 @@ export default async function Home() {
                 {updates.map((u) => (
                   <li key={u.id} className="py-2.5 last:pb-0">
                     <p className="text-sm text-soft"><time dateTime={u.date}>{shortDate(u.date)}</time> | {u.section}</p>
-                    <a href={u.link} className="block leading-snug font-semibold hover:underline">{u.text}</a>
+                    <Link href={u.link} className="block leading-snug font-semibold hover:underline">{u.text}</Link>
                   </li>
                 ))}
               </ol>

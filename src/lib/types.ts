@@ -49,7 +49,16 @@ export type RiverItem = Base & {
 
 export type HygieneItem = Base & {
   type: "hygiene";
-  details: { business: string; kind: string; locality: string; rating: string };
+  details: {
+    business: string;
+    kind: string;
+    locality: string;
+    rating: string;
+    /** Points for each part of the inspection, fewer being better. Not in our saved copy. */
+    scores?: { hygiene: number; structural: number; management: number };
+    /** Inspected again, with the new rating not published yet. */
+    newRatingPending?: boolean;
+  };
 };
 
 export type CrimeItem = Base & {

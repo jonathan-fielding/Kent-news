@@ -1,6 +1,8 @@
+import { businessPath } from "./business";
 import { area } from "./config";
 import { monthName, plural, shortDate } from "./format";
 import { previousMonth } from "./collectors/police";
+import { toSaved } from "./ratings";
 import type { CrimeItem, FloodItem, HygieneItem, MeetingItem, RiverItem, SourceResult } from "./types";
 
 export type Story = {
@@ -134,6 +136,6 @@ export function latestUpdates({ meetings, floods, hygiene }: Feeds, limit: numbe
   return [
     ...floods.items.map((f) => ({ id: f.id, date: f.date, section: "Flooding", text: `${f.title}: ${f.details.severity.toLowerCase()}`, link: f.link })),
     ...meetings.items.map((m) => ({ id: m.id, date: m.date, section: "Council", text: `${m.details.committee}: ${m.details.document.toLowerCase()} published`, link: m.link })),
-    ...hygiene.items.slice(0, Math.ceil(limit / 2)).map((h) => ({ id: h.id, date: h.date, section: "Food hygiene", text: h.title, link: h.link })),
+    ...hygiene.items.slice(0, Math.ceil(limit / 2)).map((h) => ({ id: h.id, date: h.date, section: "Food hygiene", text: h.title, link: businessPath(toSaved(h)) })),
   ].sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, limit);
 }

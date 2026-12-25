@@ -1,5 +1,7 @@
 "use client";
+import Link from "next/link";
 import { useMemo, useState } from "react";
+import { businessPath, kindName } from "@/lib/business";
 import { plural, shortDateYear } from "@/lib/format";
 import type { RatingChange, SavedRating } from "@/lib/ratings";
 import { Rating } from "./ui";
@@ -21,9 +23,9 @@ export function HygieneRows({ items }: { items: SavedRating[] }) {
         <li key={h.id} className="flex gap-4 py-3 first:pt-0">
           <Rating value={h.rating} />
           <div className="min-w-0">
-            <a href={`https://ratings.food.gov.uk/business/${h.id}`} className="leading-snug font-semibold underline-offset-4 hover:underline">{h.business}</a>
+            <Link href={businessPath(h)} className="leading-snug font-semibold underline-offset-4 hover:underline">{h.business}</Link>
             <p className="text-base text-soft">
-              {[h.kind.replaceAll("/", ", "), h.locality, `inspected ${shortDateYear(h.date)}`].filter(Boolean).join(" · ")}
+              {[kindName(h.kind), h.locality, `inspected ${shortDateYear(h.date)}`].filter(Boolean).join(" · ")}
             </p>
           </div>
         </li>
@@ -39,7 +41,7 @@ export function RatingChanges({ changes }: { changes: RatingChange[] }) {
         <li key={c.id} className="flex gap-4 py-3 first:pt-0">
           <Rating value={c.rating} />
           <div className="min-w-0">
-            <a href={`https://ratings.food.gov.uk/business/${c.id}`} className="leading-snug font-semibold underline-offset-4 hover:underline">{c.business}</a>
+            <Link href={businessPath(c)} className="leading-snug font-semibold underline-offset-4 hover:underline">{c.business}</Link>
             <p className="text-base text-soft">
               {[`${Number(c.rating) > Number(c.previousRating) ? "Up" : "Down"} from ${c.previousRating}`, c.locality, `inspected ${shortDateYear(c.date)}`].filter(Boolean).join(" · ")}
             </p>

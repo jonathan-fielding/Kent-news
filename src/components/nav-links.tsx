@@ -6,6 +6,7 @@ const links = [
   ["/council", "Council"],
   ["/flooding", "Flooding"],
   ["/food-hygiene", "Food hygiene"],
+  ["/businesses", "Businesses"],
   ["/crime", "Crime"],
   ["/roads", "Roads"],
   ["/sources", "Sources"],
