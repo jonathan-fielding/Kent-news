@@ -15,7 +15,7 @@ const links = [
 export function NavLinks() {
   const path = usePathname();
   return (
-    <nav aria-label="Sections" className="-mx-3 flex flex-wrap">
+    <nav aria-label="Sections" className="-mx-3 flex flex-wrap max-lg:basis-full">
       {links.map(([href, label]) => (
         <Link
           key={href}
