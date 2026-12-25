@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { HygieneExplorer, RatingChanges } from "@/components/hygiene-list";
 import { ArticleHead, Provenance, Section, Unavailable } from "@/components/ui";
 import { getHygiene, getRatingChanges } from "@/lib/items";
+import { toSaved } from "@/lib/ratings";
 
 export const metadata: Metadata = { title: "Food hygiene" };
 
@@ -19,13 +20,13 @@ export default async function FoodHygiene() {
         business may have improved since.
       </ArticleHead>
       <div className="gutter grid gap-14 py-12 lg:grid-cols-[2fr_1fr]">
-        <Section title="Recent inspections">
-          {hygiene.status === "unavailable" ? <Unavailable result={hygiene} /> : <HygieneExplorer items={hygiene.items} />}
+        <Section title="Find a business">
+          {hygiene.status === "unavailable" ? <Unavailable result={hygiene} /> : <HygieneExplorer items={hygiene.items.map(toSaved)} />}
           <Provenance result={hygiene} />
         </Section>
         <div className="grid content-start gap-14">
           {counts && total > 0 && (
-            <Section title="All rated businesses">
+            <Section title="Ratings across the borough">
               <ul className="grid gap-3">
                 {["5", "4", "3", "2", "1", "0"].map((r) => (
                   <li key={r}>

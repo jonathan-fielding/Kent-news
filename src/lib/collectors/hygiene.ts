@@ -5,8 +5,6 @@ import type { HygieneItem } from "../types";
 
 const API = "https://api.ratings.food.gov.uk";
 const headers = { "x-api-version": "2", accept: "application/json" };
-/** Enough for the page. The full list of over a thousand places is saved in data/ instead. */
-const KEEP = 60;
 
 export type Establishments = {
   establishments: {
@@ -53,7 +51,7 @@ function countRatings(ratings: string[]) {
 }
 
 /** Every rated business in the borough, newest inspection first. */
-export async function collectAllHygiene() {
+export async function collectHygiene() {
   const { authorities } = await getJson<{ authorities: { LocalAuthorityId: number; Name: string }[] }>(
     `${API}/Authorities/basic`, headers);
   const authority = authorities.find((a) => a.Name === area.hygieneAuthority);
@@ -61,11 +59,6 @@ export async function collectAllHygiene() {
   const data = await getJson<Establishments>(
     `${API}/Establishments?localAuthorityId=${authority.LocalAuthorityId}&pageNumber=1&pageSize=5000`, headers);
   return { items: parseHygiene(data, new Date()), counts: countRatings(data.establishments.map((e) => e.RatingValue)) };
-}
-
-export async function collectHygiene() {
-  const { items, counts } = await collectAllHygiene();
-  return { items: items.slice(0, KEEP), counts };
 }
 
 /** The last ratings saved in data/, for when the agency's service does not answer. */
@@ -85,5 +78,5 @@ export async function savedHygiene() {
       details: { business: r.business, kind: r.kind, locality: r.locality, rating: r.rating },
     }))
     .sort((a, b) => b.date.localeCompare(a.date));
-  return { items: items.slice(0, KEEP), counts: countRatings(saved.map((r) => r.rating)) };
+  return { items, counts: countRatings(saved.map((r) => r.rating)) };
 }

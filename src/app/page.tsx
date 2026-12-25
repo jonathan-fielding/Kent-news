@@ -6,6 +6,7 @@ import { CrimeBars, MeetingList, Provenance, RiverGauges, SampleTag, Section, Un
 import { linkOuts } from "@/lib/config";
 import { longDate, monthName, shortDate } from "@/lib/format";
 import { getAll, getNow } from "@/lib/items";
+import { toSaved } from "@/lib/ratings";
 import { buildStories, latestUpdates, type Story } from "@/lib/stories";
 
 function Meta({ story }: { story: Story }) {
@@ -83,7 +84,7 @@ export default async function Home() {
             <Provenance result={crime} />
           </Section>
           <Section title="Food hygiene" href="/food-hygiene">
-            {hygiene.status === "unavailable" ? <Unavailable result={hygiene} /> : <HygieneRows items={hygiene.items.slice(0, 4)} />}
+            {hygiene.status === "unavailable" ? <Unavailable result={hygiene} /> : <HygieneRows items={hygiene.items.slice(0, 4).map(toSaved)} />}
             <Provenance result={hygiene} />
           </Section>
         </div>
