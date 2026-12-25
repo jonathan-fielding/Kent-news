@@ -1,7 +1,7 @@
 /** Saves new data to data/. Usage: npm run collect -- [council papers since, as YYYY-MM-DD] */
 import { addToArchive } from "../src/lib/archive";
 import { collectCommittees } from "../src/lib/collectors/committees";
-import { collectAllHygiene } from "../src/lib/collectors/hygiene";
+import { collectHygiene } from "../src/lib/collectors/hygiene";
 import { collectCollisionYears } from "../src/lib/collectors/collisions";
 import { collectCrimeMonths } from "../src/lib/collectors/police";
 import { collectFloods } from "../src/lib/collectors/floods";
@@ -19,7 +19,7 @@ const jobs: Record<string, () => Promise<string>> = {
     return `${items.length} papers found, ${await addToArchive("council", items)} new`;
   },
   async hygiene() {
-    const { total, changed } = await saveRatings((await collectAllHygiene()).items);
+    const { total, changed } = await saveRatings((await collectHygiene()).items);
     return `${total} ratings saved, ${changed} new inspections`;
   },
   async crime() {

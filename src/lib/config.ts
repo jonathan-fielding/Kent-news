@@ -66,7 +66,7 @@ export const sources: Record<SourceId, SourceConfig> = {
     id: "food-hygiene",
     name: "Food hygiene ratings",
     publisher: "Food Standards Agency",
-    covers: "Most recent inspections in the borough",
+    covers: "Every rated business in the borough",
     url: "https://ratings.food.gov.uk/",
     licence: OGL,
     refresh: "Every day",

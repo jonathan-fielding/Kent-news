@@ -182,5 +182,13 @@
 {"gauge":"E4351","name":"East Stour at Aldington","date":"2026-12-23","low":-0.03,"average":-0.03,"high":-0.03,"readings":96},
 {"gauge":"E4370","name":"Great Stour at Brown Mill","date":"2026-12-23","low":0.239,"average":0.259,"high":0.287,"readings":96},
 {"gauge":"E4402","name":"White Water Dyke","date":"2026-12-23","low":0.132,"average":0.17,"high":0.224,"readings":96},
-{"gauge":"E4412","name":"Old Mill Stream at Aylesford Stream","date":"2026-12-23","low":0.975,"average":0.985,"high":0.998,"readings":191}
+{"gauge":"E4412","name":"Old Mill Stream at Aylesford Stream","date":"2026-12-23","low":0.975,"average":0.985,"high":0.998,"readings":191},
+{"gauge":"1113SO","name":"East Stour at Sellindge","date":"2026-12-24","low":0.358,"average":0.373,"high":0.393,"readings":96},
+{"gauge":"E4321","name":"Great Stour at Hothfield","date":"2026-12-24","low":0.028,"average":0.045,"high":0.077,"readings":96},
+{"gauge":"E4330","name":"Great Stour at Chart Leacon","date":"2026-12-24","low":0.254,"average":0.282,"high":0.314,"readings":96},
+{"gauge":"E4341","name":"Great Stour at Wye","date":"2026-12-24","low":0.301,"average":0.317,"high":0.345,"readings":96},
+{"gauge":"E4351","name":"East Stour at Aldington","date":"2026-12-24","low":-0.03,"average":-0.03,"high":-0.029,"readings":96},
+{"gauge":"E4370","name":"Great Stour at Brown Mill","date":"2026-12-24","low":0.217,"average":0.228,"high":0.239,"readings":96},
+{"gauge":"E4402","name":"White Water Dyke","date":"2026-12-24","low":0.088,"average":0.107,"high":0.132,"readings":96},
+{"gauge":"E4412","name":"Old Mill Stream at Aylesford Stream","date":"2026-12-24","low":0.961,"average":0.967,"high":0.976,"readings":191}
 ]
