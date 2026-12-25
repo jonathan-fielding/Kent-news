@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { site } from "@/lib/config";
+import { areas, site, type Area } from "@/lib/config";
 
-export function Footer() {
+export function Footer({ area = areas[0] }: { area?: Area }) {
   return (
     <footer className="gutter bg-field py-10 text-base text-white">
       <div className="grid gap-6 md:grid-cols-2">
@@ -15,7 +15,7 @@ export function Footer() {
             Open Government Licence v3.0
           </a>
           . Uses Environment Agency flood and river level data from the real-time data API (Beta).{" "}
-          <Link className="underline" href="/sources">All sources</Link>.{" "}
+          <Link className="underline" href={`/${area.slug}/sources`}>All sources</Link>.{" "}
           <Link className="underline" href="/privacy">Privacy</Link>
         </p>
       </div>

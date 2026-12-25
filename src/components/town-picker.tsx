@@ -1,0 +1,42 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useRef } from "react";
+
+/** The town's name, which opens a list of the others. Built on <details>, so it works before scripts load. */
+export function TownPicker({ towns, current }: { towns: { slug: string; name: string }[]; current?: string }) {
+  const menu = useRef<HTMLDetailsElement>(null);
+  // Stay in the same section. A business belongs to one town, so its page leads to the directory.
+  const section = usePathname().split("/")[2];
+  const close = () => { if (menu.current) menu.current.open = false; };
+  const name = towns.find((t) => t.slug === current)?.name;
+  return (
+    <details
+      ref={menu} className="group relative"
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) close(); }}
+      onKeyDown={(e) => {
+        if (e.key !== "Escape") return;
+        close();
+        menu.current?.querySelector("summary")?.focus();
+      }}
+    >
+      <summary className="flex cursor-pointer list-none items-center gap-1.5 py-1 underline-offset-8 hover:underline [&::-webkit-details-marker]:hidden">
+        {name && <span className="sr-only">Change town, now </span>}{name ?? "Pick a town"}
+        <svg viewBox="0 0 24 24" className="size-5 group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m6 9 6 6 6-6" /></svg>
+      </summary>
+      {/* Focusable, so a press inside it does not count as leaving. */}
+      <ul tabIndex={-1} className="absolute top-full left-0 z-20 min-w-48 border border-line bg-paper py-1 text-lg tracking-normal text-ink shadow-lg">
+        {towns.map((t) => (
+          <li key={t.slug}>
+            <Link
+              href={`/${t.slug}${current && section ? `/${section}` : ""}`} onClick={close} aria-current={t.slug === current ? "true" : undefined}
+              className="block px-4 py-2 hover:bg-wash aria-[current=true]:font-bold"
+            >
+              {t.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}

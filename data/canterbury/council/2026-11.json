@@ -1,0 +1,47 @@
+[
+  {
+    "id": "meeting:canterbury:8a08a220a2208a82028282a2089a0dcb",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-11-26",
+    "title": "Overview Committee",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=8a08a220a2208a82028282a2089a0dcb",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Overview Committee",
+      "meetingDate": "2026-11-26"
+    }
+  },
+  {
+    "id": "meeting:canterbury:88aa28022a00a08a0282a20a00b88578",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-11-25",
+    "title": "Scrutiny Committee",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=88aa28022a00a08a0282a20a00b88578",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Scrutiny Committee",
+      "meetingDate": "2026-11-25"
+    }
+  },
+  {
+    "id": "meeting:canterbury:22080a20022880880282220228844ca5",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-11-03",
+    "title": "Cabinet",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=22080a20022880880282220228844ca5",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Cabinet",
+      "meetingDate": "2026-11-03"
+    }
+  }
+]

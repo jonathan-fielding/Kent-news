@@ -29,4 +29,4 @@ export function businessSlug({ id, business }: { id: string; business: string })
   return name ? `${name}-${id}` : id;
 }
 
-export const businessPath = (b: { id: string; business: string }) => `/businesses/${businessSlug(b)}`;
+export const businessPath = (town: string, b: { id: string; business: string }) => `/${town}/businesses/${businessSlug(b)}`;

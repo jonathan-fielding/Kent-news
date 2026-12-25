@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { ArticleHead, FloodList, Provenance, RiverGauges, Section, Unavailable } from "@/components/ui";
-import { area } from "@/lib/config";
 import { getFloods, getNotices, getRiverHistory, getRivers } from "@/lib/items";
+import { areaFrom } from "@/lib/town";
 import { longDate, plural, shortDate } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Flooding" };
 
-export default async function Flooding() {
-  const [floods, rivers, notices, history] = await Promise.all([getFloods(), getRivers(), getNotices(), getRiverHistory()]);
+export default async function Flooding({ params }: PageProps<"/[town]/flooding">) {
+  const area = await areaFrom(params);
+  const [floods, rivers, notices, history] = await Promise.all([getFloods(area), getRivers(area), getNotices(area), getRiverHistory(area)]);
   const live = new Set(floods.items.map((f) => f.link));
   const recorded = notices.filter((n) => !live.has(n.link)).slice(0, 10);
   const active = floods.items.filter((f) => f.details.level <= 3).length;

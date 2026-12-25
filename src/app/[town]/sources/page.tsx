@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { ArticleHead, Section } from "@/components/ui";
-import { collisionSource, sources } from "@/lib/config";
+import { collisionSource, sourceOf } from "@/lib/config";
 import { dateTime, shortDate } from "@/lib/format";
 import { healthOf } from "@/lib/health";
 import { getAll, getCollisionYears, getNow } from "@/lib/items";
+import { areaFrom } from "@/lib/town";
 
 export const metadata: Metadata = { title: "Sources" };
 
@@ -15,11 +16,12 @@ const rules = [
   ["Automation", "Headlines come from fixed templates filled with source data. No AI writes them."],
 ];
 
-export default async function Sources() {
-  const [all, now, collisions] = await Promise.all([getAll(), getNow(), getCollisionYears()]);
+export default async function Sources({ params }: PageProps<"/[town]/sources">) {
+  const area = await areaFrom(params);
+  const [all, now, collisions] = await Promise.all([getAll(area), getNow(), getCollisionYears(area)]);
   const newest = collisions.at(-1);
-  const closures = sources["road-closures"];
-  const rows = Object.values(all).map((result) => ({ result, source: sources[result.source], health: healthOf(result, now) }));
+  const closures = sourceOf("road-closures", area);
+  const rows = Object.values(all).map((result) => ({ result, source: sourceOf(result.source, area), health: healthOf(result, now) }));
   const working = rows.filter((r) => r.health.ok).length;
   return (
     <>
@@ -59,7 +61,7 @@ export default async function Sources() {
             {newest && <div className="grid gap-x-8 gap-y-1 pt-4 md:grid-cols-[1.4fr_1fr_1fr]">
               <div>
                 <a href={collisionSource.url} className="text-lg font-semibold underline-offset-4 hover:underline">{collisionSource.name}</a>
-                <p className="text-base text-soft">{collisionSource.publisher}. {collisionSource.covers}.</p>
+                <p className="text-base text-soft">{collisionSource.publisher}. {collisionSource.covers(area)}.</p>
               </div>
               <p className="text-base text-soft">Newest figures: {newest.provisional ? `January to June ${newest.year}, provisional` : newest.year}.</p>
               <div className="text-base text-soft"><p>{collisionSource.refresh}</p><p>{collisionSource.licence}</p></div>

@@ -1,4 +1,5 @@
 import { readRows, writeRows } from "./archive";
+import type { Area } from "./config";
 import type { HygieneItem } from "./types";
 
 /** `id` is the Food Standards Agency's own number for the business. */
@@ -8,7 +9,7 @@ export type RatingChange = SavedRating & { previousRating: string; previousDate:
 const RATINGS = "hygiene/ratings.json";
 const CHANGES = "hygiene/changes.json";
 
-export const readRatings = () => readRows<SavedRating>(RATINGS);
+export const readRatings = (area: Area) => readRows<SavedRating>(area, RATINGS);
 
 export const toSaved = ({ id, date, details }: HygieneItem): SavedRating => ({
   id: id.replace("hygiene:", ""),
@@ -30,15 +31,15 @@ export function findChanges(before: SavedRating[], after: SavedRating[]): Rating
 }
 
 /** Replaces the saved ratings and logs what changed. */
-export async function saveRatings(items: HygieneItem[]) {
-  const before = await readRatings();
+export async function saveRatings(area: Area, items: HygieneItem[]) {
+  const before = await readRatings(area);
   const after = items.map(toSaved).sort((a, b) => Number(a.id) - Number(b.id));
   // A half-empty answer must not wipe the saved list.
   if (!after.length || after.length < before.length * 0.8)
     throw new Error(`Only ${after.length} ratings, but ${before.length} are saved. Not saving.`);
   const changes = findChanges(before, after);
-  if (changes.length) await writeRows(CHANGES, [...(await readRows<RatingChange>(CHANGES)), ...changes]);
-  await writeRows(RATINGS, after);
+  if (changes.length) await writeRows(area, CHANGES, [...(await readRows<RatingChange>(area, CHANGES)), ...changes]);
+  await writeRows(area, RATINGS, after);
   return { total: after.length, changed: changes.length };
 }
 
@@ -55,8 +56,8 @@ export function currentChanges(changes: RatingChange[], ratings: SavedRating[]):
 }
 
 /** Every new inspection logged, newest first, including those that kept their score. */
-export const readInspections = async () =>
-  (await readRows<RatingChange>(CHANGES)).sort((a, b) => b.date.localeCompare(a.date));
+export const readInspections = async (area: Area) =>
+  (await readRows<RatingChange>(area, CHANGES)).sort((a, b) => b.date.localeCompare(a.date));
 
-export const readRatingChanges = async () =>
-  currentChanges(await readRows<RatingChange>(CHANGES), await readRatings());
+export const readRatingChanges = async (area: Area) =>
+  currentChanges(await readRows<RatingChange>(area, CHANGES), await readRatings(area));

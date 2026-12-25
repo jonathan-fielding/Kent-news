@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { sources } from "@/lib/config";
+import { sourceOf } from "@/lib/config";
 import { dateTime, shortDate } from "@/lib/format";
 import type { CrimeItem, FloodItem, MeetingItem, RiverItem, SourceResult } from "@/lib/types";
 
@@ -8,7 +8,7 @@ import type { CrimeItem, FloodItem, MeetingItem, RiverItem, SourceResult } from 
 export function ArticleHead({ section, title, results = [], byline, children }: {
   section: string; title: string; results?: SourceResult[]; /** For pages with no live source. */ byline?: string; children?: ReactNode;
 }) {
-  const names = [...new Set(results.map((r) => sources[r.source].publisher))].join(" and ");
+  const names = [...new Set(results.map((r) => sourceOf(r.source, r.area).publisher))].join(" and ");
   return (
     <header className="gutter bg-kent py-10 text-white md:py-12">
       <p className="mb-2 font-semibold">{section}</p>
@@ -39,7 +39,7 @@ export function Section({ title, href, children }: { title: string; href?: strin
 
 /** Says where a block came from, and says so plainly when it is not real. */
 export function Provenance({ result }: { result: SourceResult }) {
-  const source = sources[result.source];
+  const source = sourceOf(result.source, result.area);
   return (
     <p className="mt-4 text-sm text-soft">
       {result.status === "sample" && <SampleTag />}
@@ -52,7 +52,7 @@ export function Provenance({ result }: { result: SourceResult }) {
 }
 
 export function Unavailable({ result }: { result: SourceResult }) {
-  const source = sources[result.source];
+  const source = sourceOf(result.source, result.area);
   return (
     <p className="bg-wash p-4">
       We could not reach {source.publisher}, so nothing is shown here.{" "}
@@ -61,18 +61,19 @@ export function Unavailable({ result }: { result: SourceResult }) {
   );
 }
 
-export function MeetingList({ items }: { items: MeetingItem[] }) {
-  if (!items.length) return <p>The council has published no papers in the past week.</p>;
+export function MeetingList({ items, empty = "The council has published no papers in the past week." }: { items: MeetingItem[]; empty?: string }) {
+  if (!items.length) return <p>{empty}</p>;
   return (
     <ul className="divide-y divide-line">
       {items.map((m) => (
         <li key={m.id} className="py-3 first:pt-0">
           <a href={m.link} className="font-serif text-lg leading-snug font-bold underline-offset-4 hover:underline">
-            {m.details.committee}: {m.details.document.toLowerCase()}
+            {m.details.document === "Meeting" ? m.title : `${m.details.committee}: ${m.details.document.toLowerCase()}`}
           </a>
           <p className="text-base text-soft">
-            {m.details.meetingDate && `Meeting of ${shortDate(m.details.meetingDate)}. `}
-            Published {shortDate(m.date)}
+            {m.details.document === "Meeting" ? `Meeting on ${shortDate(m.date)}` : (
+              <>{m.details.meetingDate && `Meeting of ${shortDate(m.details.meetingDate)}. `}Published {shortDate(m.date)}</>
+            )}
           </p>
         </li>
       ))}

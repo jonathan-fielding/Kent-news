@@ -1,6 +1,6 @@
 # Kent News
 
-Prototype of an automated local news site, starting with Ashford. Built with Next.js and Tailwind CSS.
+Prototype of an automated local news site, covering Ashford and Canterbury. Built with Next.js and Tailwind CSS.
 
 ```bash
 npm install
@@ -14,7 +14,7 @@ Each source has a collector in `src/lib/collectors`. Every collector returns the
 
 | Page | Source |
 | --- | --- |
-| Council | Ashford committee RSS |
+| Council | Ashford: committee RSS. Canterbury: the list behind the council's public meetings calendar |
 | Flooding | Environment Agency warnings and river levels |
 | Food hygiene | Food Standards Agency ratings |
 | Businesses | A directory of every rated food business, with a page for each, from the same ratings |
@@ -22,12 +22,26 @@ Each source has a collector in `src/lib/collectors`. Every collector returns the
 | Roads | National Highways planned closures, Department for Transport collision statistics |
 | Sources | Health, refresh schedule and licence for each source |
 
+Every page is under its town, such as `/canterbury/crime`, and the town's name in the header switches between them.
+`/` goes to Ashford, and so do addresses from before there was a second town.
+
+Canterbury's council uses Qualigraf, which has no feed or documented API. We read the same public list its calendar
+page does, so it could change without notice. It gives the date of each meeting but not when papers were published, so
+those pages list meetings instead.
+
+## Adding a town
+
+1. Add an entry to `areas` in `src/lib/config.ts`.
+2. Add the town to `MAPS` in `scripts/make-map.py`, make its map, and import the map in `src/lib/map.ts`.
+3. Optionally, draw a scene for its front page in `src/components/scene.tsx`.
+4. Run `npm run collect` to save its first data. For older council papers, see below.
+
 ## Saved data
 
-`.github/workflows/collect.yml` runs `npm run collect` twice a day and commits anything new to `data/ashford`.
+`.github/workflows/collect.yml` runs `npm run collect` twice a day and commits anything new to `data/<town>`.
 Each commit to `main` redeploys the site. A source that fails saves nothing, and does not stop the others.
 
-- `council/<YYYY-MM>.json`: council papers. Every run looks back 30 days, so a missed run catches up. Saved
+- `council/<YYYY-MM>.json`: council papers, or meetings for Canterbury once they have been held. Every run looks back 30 days, so a missed run catches up. Saved
   papers are never removed.
 - `hygiene/ratings.json`: the current rating of every rated business, one per line. Businesses that leave the
   register leave this file.
@@ -46,17 +60,15 @@ This repository is public and git keeps everything, so never save personal data 
 food businesses, that means the postcode district only. Business pages show no more than that either, and link to the
 agency for the address.
 
-Town-specific settings are in `src/lib/config.ts`.
-
 ## Road closures
 
 The Roads page needs a free key from the [National Highways developer portal](https://developer.data.nationalhighways.co.uk/)
 in `NATIONAL_HIGHWAYS_KEY`. Without it, that section says it is unavailable. The key allows 10 calls a minute and one
-check takes about 4, so only the Roads page makes it. Closures are never saved. The API's "unplanned" closures are left
+check takes about 4, so only the Roads page makes it, once for every town. Closures are never saved. The API's "unplanned" closures are left
 out: they come from overhead signs, give no cause, and none seen in December 2026 were near Ashford.
 
-The map behind them, `src/lib/maps/ashford.json`, is cut down from Ordnance Survey open data by `scripts/make-map.py`.
-It only needs making again for a new town or a new major road, and the site never contacts Ordnance Survey.
+The maps behind them, `src/lib/maps/<town>.json`, are cut down from Ordnance Survey open data by `scripts/make-map.py`.
+They only need making again for a new town or a new major road, and the site never contacts Ordnance Survey.
 
 ## When a source fails
 
@@ -71,4 +83,4 @@ an invented flood warning.
   messages a month for England. We found no free feed of live accidents.
 - Rail, buses and planning.
 - Alerts when a source goes quiet (the Sources page only displays it).
-- The weekly email digest and other towns.
+- The weekly email digest and more towns.

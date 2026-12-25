@@ -1,0 +1,152 @@
+[
+  {
+    "id": "meeting:canterbury:80aa8288aa00aa88028222aa00ae3696",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-02-26",
+    "title": "Decision Notices",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=80aa8288aa00aa88028222aa00ae3696",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Decision Notices",
+      "meetingDate": "2026-02-26"
+    }
+  },
+  {
+    "id": "meeting:canterbury:a80820202000208a0282a20800180849",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-02-26",
+    "title": "Companies Advisory Committee",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=a80820202000208a0282a20800180849",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Companies Advisory Committee",
+      "meetingDate": "2026-02-26"
+    }
+  },
+  {
+    "id": "meeting:canterbury:a80a22a0aa2aa8000282002aa8ba0ac8",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-02-23",
+    "title": "Council",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=a80a22a0aa2aa8000282002aa8ba0ac8",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Council",
+      "meetingDate": "2026-02-23"
+    }
+  },
+  {
+    "id": "meeting:canterbury:80a8a22882000a20028208a000863c9f",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-02-17",
+    "title": "Decision Notices",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=80a8a22882000a20028208a000863c9f",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Decision Notices",
+      "meetingDate": "2026-02-17"
+    }
+  },
+  {
+    "id": "meeting:canterbury:a82028a88a028a28028228a280b22a3d",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-02-12",
+    "title": "Overview Committee",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=a82028a88a028a28028228a280b22a3d",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Overview Committee",
+      "meetingDate": "2026-02-12"
+    }
+  },
+  {
+    "id": "meeting:canterbury:a822828888a22a00028200a88a322296",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-02-11",
+    "title": "Licensing Sub-Committee",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=a822828888a22a00028200a88a322296",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Licensing Sub-Committee",
+      "meetingDate": "2026-02-11"
+    }
+  },
+  {
+    "id": "meeting:canterbury:2282a2208282802a0282a802828649da",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-02-09",
+    "title": "Cabinet",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=2282a2208282802a0282a802828649da",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Cabinet",
+      "meetingDate": "2026-02-09"
+    }
+  },
+  {
+    "id": "meeting:canterbury:80a2aaa0a88a00a002820a00a22e1eea",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-02-06",
+    "title": "Decision Notices",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=80a2aaa0a88a00a002820a00a22e1eea",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Decision Notices",
+      "meetingDate": "2026-02-06"
+    }
+  },
+  {
+    "id": "meeting:canterbury:a828a80aa200a0200282080a009aa03b",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-02-04",
+    "title": "East Kent Services Committee",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=a828a80aa200a0200282080a009aa03b",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "East Kent Services Committee",
+      "meetingDate": "2026-02-04"
+    }
+  },
+  {
+    "id": "meeting:canterbury:80a00820aa8a80a802822a02a2ae1c61",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-02-02",
+    "title": "Decision Notices",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=80a00820aa8a80a802822a02a2ae1c61",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Decision Notices",
+      "meetingDate": "2026-02-02"
+    }
+  }
+]

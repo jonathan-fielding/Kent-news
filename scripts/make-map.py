@@ -4,7 +4,8 @@ Only needed for a new town, or to refresh the roads. Needs: pip install pyshp py
 Download "OS VectorMap District" shapefiles for the grid squares you need from
 https://osdatahub.os.uk/downloads/open/VectorMapDistrict and unzip them into one folder.
 
-Usage: python scripts/make-map.py <folder> src/lib/maps/ashford.json
+Usage: python scripts/make-map.py <folder> src/lib/maps/<town>.json
+The file name picks the settings from MAPS below.
 """
 import json, math, sys
 from pathlib import Path
@@ -15,17 +16,33 @@ from shapely import transform
 from shapely.geometry import LineString, Point, box, shape
 from shapely.ops import linemerge, unary_union
 
-# Keep the centre the same as `area` in src/lib/config.ts.
-LAT, LNG = 51.1465, 0.875
 # Kilometres shown west, south, east and north of the centre.
-VIEW = (-25, -24, 25, 21)
 # How far to move each name off its town centre, to keep it clear of roads: units of 10 m, right and down.
-TOWNS = {
-    "Ashford": (-420, 170), "Canterbury": (0, -130), "Faversham": (0, -100), "Folkestone": (-120, 230), "Hythe": (60, 420),
-    "New Romney": (-150, 170), "Rye": (-190, 0), "Tenterden": (0, 110), "Headcorn": (-100, 0), "Charing": (-60, 130),
-}
 # Where to name each road: the point on it nearest this many km east and north of the centre.
-ROADS = {"M20": (-12, 9), "M2": (-8, 19), "A28": (6, 6), "A2": (15, 11), "A2070": (3, -8), "A259": (8, -15), "A251": (1, 9), "A229": (-22, -4)}
+MAPS = {
+    "ashford": {
+        # Keep each centre the same as in src/lib/config.ts.
+        "centre": (51.1465, 0.875),
+        "view": (-25, -24, 25, 21),
+        "towns": {
+            "Ashford": (-420, 170), "Canterbury": (0, -130), "Faversham": (0, -100), "Folkestone": (-120, 230), "Hythe": (60, 420),
+            "New Romney": (-150, 170), "Rye": (-190, 0), "Tenterden": (0, 110), "Headcorn": (-100, 0), "Charing": (-60, 130),
+        },
+        "roads": {"M20": (-12, 9), "M2": (-8, 19), "A28": (6, 6), "A2": (15, 11), "A2070": (3, -8), "A259": (8, -15), "A251": (1, 9), "A229": (-22, -4)},
+    },
+    "canterbury": {
+        "centre": (51.279, 1.08),
+        "view": (-25, -24, 25, 21),
+        "towns": {
+            "Canterbury": (-420, -130), "Whitstable": (-60, -110), "Herne Bay": (0, -130), "Faversham": (0, 170), "Ashford": (-150, 170),
+            "Folkestone": (-200, -170), "Dover": (60, 190), "Deal": (-170, 0), "Sandwich": (-60, -120), "Margate": (-60, -110),
+            "Ramsgate": (-300, 130),
+        },
+        "roads": {"M2": (-18, 2), "M20": (-9, -19), "A2": (8, -8), "A28": (-7, -6), "A299": (9, 9), "A256": (16, -7), "A257": (9, 0), "A260": (7, -14)},
+    },
+}
+TOWN = MAPS[Path(sys.argv[2]).stem]
+(LAT, LNG), VIEW, TOWNS, ROADS = TOWN["centre"], TOWN["view"], TOWN["towns"], TOWN["roads"]
 
 to_latlng = Transformer.from_crs(27700, 4326, always_xy=True)
 to_grid = Transformer.from_crs(4326, 27700, always_xy=True)
