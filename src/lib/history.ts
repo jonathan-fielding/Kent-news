@@ -1,4 +1,5 @@
 import { addToArchive, readArchive, readRows, writeRows } from "./archive";
+import type { CollisionYear } from "./collectors/collisions";
 import type { CrimeMonth } from "./collectors/police";
 import type { RiverDay } from "./collectors/rivers";
 import type { FloodItem } from "./types";
@@ -15,6 +16,19 @@ export async function saveCrimeMonths(months: CrimeMonth[]) {
   for (const m of changed) rows.set(m.month, m);
   if (changed.length) await writeRows(CRIME, [...rows.values()].sort((a, b) => a.month.localeCompare(b.month)));
   return changed.length;
+}
+
+const COLLISIONS = "collisions/years.json";
+
+/** Oldest first. */
+export const readCollisionYears = () => readRows<CollisionYear>(COLLISIONS);
+
+/** Adds new years and replaces changed ones. Final figures take the place of provisional ones. */
+export async function saveCollisionYears(years: CollisionYear[]) {
+  if (!years.length) return 0;
+  const rows = new Map([...(await readCollisionYears()), ...years].map((y) => [y.year, y]));
+  await writeRows(COLLISIONS, [...rows.values()].sort((a, b) => a.year - b.year));
+  return years.length;
 }
 
 const riverFile = (month: string) => `rivers/${month}.json`;

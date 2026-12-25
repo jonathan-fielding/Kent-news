@@ -5,8 +5,8 @@ import { dateTime, shortDate } from "@/lib/format";
 import type { CrimeItem, FloodItem, MeetingItem, RiverItem, SourceResult } from "@/lib/types";
 
 /** Article-style heading: section, headline, standfirst, byline. */
-export function ArticleHead({ section, title, results, children }: {
-  section: string; title: string; results: SourceResult[]; children?: ReactNode;
+export function ArticleHead({ section, title, results = [], byline, children }: {
+  section: string; title: string; results?: SourceResult[]; /** For pages with no live source. */ byline?: string; children?: ReactNode;
 }) {
   const names = [...new Set(results.map((r) => sources[r.source].publisher))].join(" and ");
   return (
@@ -16,7 +16,7 @@ export function ArticleHead({ section, title, results, children }: {
       {children && <p className="mt-4 max-w-3xl font-serif text-xl leading-normal">{children}</p>}
       <p className="mt-5 text-sm">
         {results.some((r) => r.status === "sample") && <SampleTag />}
-        Compiled automatically from {names} data. {results[0].status === "saved" ? "Showing our last saved copy." : `Updated ${dateTime(results[0].checkedAt)}`}
+        {byline ?? `Compiled automatically from ${names} data. ${results[0]?.status === "saved" ? "Showing our last saved copy." : results[0] ? `Updated ${dateTime(results[0].checkedAt)}` : ""}`}
       </p>
     </header>
   );

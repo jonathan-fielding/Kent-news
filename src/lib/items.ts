@@ -6,7 +6,7 @@ import { collectFloods } from "./collectors/floods";
 import { collectHygiene, savedHygiene } from "./collectors/hygiene";
 import { collectCrime } from "./collectors/police";
 import { collectRivers } from "./collectors/rivers";
-import { readCrimeMonths, readNotices, summariseRivers } from "./history";
+import { readCollisionYears, readCrimeMonths, readNotices, summariseRivers } from "./history";
 import { readRatingChanges } from "./ratings";
 import { sampleCrime, sampleFloods, sampleHygiene, sampleMeetings, sampleRivers } from "./sample";
 import type { Item, MeetingItem, SourceId, SourceResult } from "./types";
@@ -65,6 +65,11 @@ export async function getCrimeMonths() {
   "use cache";
   cacheLife("max");
   return readCrimeMonths();
+}
+export async function getCollisionYears() {
+  "use cache";
+  cacheLife("max");
+  return readCollisionYears();
 }
 export async function getRiverHistory() {
   "use cache";
