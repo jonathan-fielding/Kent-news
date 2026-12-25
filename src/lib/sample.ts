@@ -40,7 +40,7 @@ export const sampleClosures = (): ClosureItem[] => [{
   title: "M99 eastbound junction 1 entry slip road closure",
   link: sources["road-closures"].url,
   licence: sources["road-closures"].licence,
-  details: { where: "", times: [2, 3].map((n) => ({ from: daysAgo(-n), to: daysAgo(-n - 0.4) })) },
+  details: { where: "", times: [2, 3].map((n) => ({ from: daysAgo(-n), to: daysAgo(-n - 0.4) })), closed: true, lines: [[[-600, -300], [-300, -150]]] },
 }];
 
 export const sampleFloods = (): FloodItem[] =>

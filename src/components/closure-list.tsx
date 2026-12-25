@@ -1,3 +1,4 @@
+import { Marker } from "@/components/closure-map";
 import { clockTime, dateTime, shortDate } from "@/lib/format";
 import type { ClosureItem } from "@/lib/types";
 
@@ -18,16 +19,20 @@ function hours(times: ClosureItem["details"]["times"]) {
   return [...lines].map(([key, days]) => (days.length ? `${key}, starting ${list.format(days)}` : key));
 }
 
+/** Numbered to match the map. */
 export function ClosureList({ items }: { items: ClosureItem[] }) {
   return (
-    <ul className="divide-y divide-line">
-      {items.map((c) => (
-        <li key={c.id} className="py-3 first:pt-0">
+    <ol className="divide-y divide-line">
+      {items.map((c, i) => (
+        <li key={c.id} className="flex gap-3 py-3 first:pt-0">
+          <Marker number={i + 1} closed={c.details.closed} />
+          <div className="min-w-0">
           <p className="font-serif text-lg leading-snug font-bold">{c.title}</p>
           {c.details.where && <p className="text-base">{c.details.where}</p>}
           {hours(c.details.times).map((line) => <p key={line} className="text-base text-soft">{line}</p>)}
+          </div>
         </li>
       ))}
-    </ul>
+    </ol>
   );
 }
