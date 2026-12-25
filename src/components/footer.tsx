@@ -15,7 +15,8 @@ export function Footer() {
             Open Government Licence v3.0
           </a>
           . Uses Environment Agency flood and river level data from the real-time data API (Beta).{" "}
-          <Link className="underline" href="/sources">All sources</Link>
+          <Link className="underline" href="/sources">All sources</Link>.{" "}
+          <Link className="underline" href="/privacy">Privacy</Link>
         </p>
       </div>
     </footer>
