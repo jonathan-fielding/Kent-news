@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { ArticleHead, Section } from "@/components/ui";
+import { ClosureList } from "@/components/closure-list";
+import { ArticleHead, Provenance, Section, Unavailable } from "@/components/ui";
 import { UNNUMBERED } from "@/lib/collectors/collisions";
 import { area, collisionSource } from "@/lib/config";
-import { getCollisionYears } from "@/lib/items";
+import { getClosures, getCollisionYears } from "@/lib/items";
 
 export const metadata: Metadata = { title: "Roads" };
 
@@ -13,12 +14,32 @@ function RightNow() {
   return (
     <Section title="Roads right now">
       <div className="grid gap-4">
-        <p>We don&apos;t have live accidents, closures or roadworks. These sites do:</p>
+        <p>We don&apos;t have accidents, emergency closures or works on local roads. These sites do:</p>
         <ul className="grid gap-3">
           <li><a className={link} href="https://nationalhighways.co.uk/roads-and-travel/live-travel-updates/">National Highways live updates</a><p className="text-soft">Motorways and major roads, such as the M20 and A2070</p></li>
           <li><a className={link} href="https://one.network/uk/kent">one.network</a><p className="text-soft">Roadworks and closures on local roads</p></li>
         </ul>
       </div>
+    </Section>
+  );
+}
+
+async function PlannedClosures() {
+  const closures = await getClosures();
+  return (
+    <Section title="Planned closures on major roads">
+      {closures.status === "unavailable" ? <Unavailable result={closures} /> : (
+        <>
+          <p className="mb-4 text-soft">
+            Motorways and major A roads within {area.roadsKm} km of {area.name}, for the next two weeks. Works can be
+            changed or cancelled at short notice, so check before you travel.
+          </p>
+          {closures.items.length ? <ClosureList items={closures.items} /> : <p>National Highways lists no planned closures here.</p>}
+        </>
+      )}
+      <Provenance result={closures} />
+      {/* Wording required by the licence. */}
+      <p className="text-sm text-soft">Powered by National Highways’ Transport Data Feeds</p>
     </Section>
   );
 }
@@ -31,7 +52,7 @@ export default async function Roads() {
     return (
       <>
         <ArticleHead section="Roads" byline={byline} title="Collision figures are unavailable right now" />
-        <div className="gutter py-12"><RightNow /></div>
+        <div className="gutter grid gap-14 py-12"><PlannedClosures /><RightNow /></div>
       </>
     );
   }
@@ -54,6 +75,7 @@ export default async function Roads() {
       </ArticleHead>
       <div className="gutter grid gap-14 py-12 lg:grid-cols-[2fr_1fr]">
         <div className="grid min-w-0 content-start gap-14">
+          <PlannedClosures />
           <Section title="Year by year">
             <p className="mb-4 text-soft">Collisions, counted by the worst injury in each.</p>
             <table className="w-full text-right">

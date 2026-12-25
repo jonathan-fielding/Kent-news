@@ -1,7 +1,7 @@
 import { area, sources } from "./config";
 import { parseTitle } from "./collectors/committees";
 import { previousMonth } from "./collectors/police";
-import type { CrimeItem, FloodItem, HygieneItem, MeetingItem, RiverItem } from "./types";
+import type { ClosureItem, CrimeItem, FloodItem, HygieneItem, MeetingItem, RiverItem } from "./types";
 
 /**
  * Invented items for development, dated relative to today. Business names are
@@ -30,6 +30,18 @@ export const sampleMeetings = (): MeetingItem[] =>
     licence: sources["ashford-committees"].licence,
     details: { ...parseTitle(title), committee: title.replace(/^(Agenda for|Minutes of|Decision:) /, "") },
   }));
+
+export const sampleClosures = (): ClosureItem[] => [{
+  id: "sample-closure-0",
+  source: "road-closures",
+  area: area.slug,
+  type: "closure",
+  date: daysAgo(-2),
+  title: "M99 eastbound junction 1 entry slip road closure",
+  link: sources["road-closures"].url,
+  licence: sources["road-closures"].licence,
+  details: { where: "", times: [2, 3].map((n) => ({ from: daysAgo(-n), to: daysAgo(-n - 0.4) })) },
+}];
 
 export const sampleFloods = (): FloodItem[] =>
   ([

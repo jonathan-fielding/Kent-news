@@ -1,4 +1,4 @@
-export type SourceId = "ashford-committees" | "ea-floods" | "ea-rivers" | "food-hygiene" | "police-data";
+export type SourceId = "ashford-committees" | "ea-floods" | "ea-rivers" | "food-hygiene" | "police-data" | "road-closures";
 
 /** Columns every item shares. This is the shape of the future `items` table. */
 type Base = {
@@ -63,7 +63,16 @@ export type CrimeItem = Base & {
   };
 };
 
-export type Item = MeetingItem | FloodItem | RiverItem | HygieneItem | CrimeItem;
+export type ClosureItem = Base & {
+  type: "closure";
+  details: {
+    /** Stretch of road, when the title doesn't give it. */
+    where: string;
+    times: { from: string; to: string }[];
+  };
+};
+
+export type Item = MeetingItem | FloodItem | RiverItem | HygieneItem | CrimeItem | ClosureItem;
 
 export type SourceResult<T extends Item = Item> = {
   source: SourceId;
