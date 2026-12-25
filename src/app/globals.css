@@ -1,30 +1,27 @@
 @import "tailwindcss";
 
-:root {
-  color-scheme: light dark;
-  --paper: #ffffff;
-  --ink: #23121a;
-  --soft: #6a5560;
-  --line: #e6dadf;
-  --wash: #fbf1f1;
-  --kent: #b5122e;
-  --kent-ink: #a50f29;
-  --water: #0d6d8c;
-  --field: #8f0d26;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #1a0f14;
-    --ink: #f6ebee;
-    --soft: #c0a9b1;
-    --line: #42303a;
-    --wash: #26161d;
-    --kent: #c21c39;
-    --kent-ink: #ff8d9d;
-    --water: #63bcd8;
-    --field: #6f0a1e;
+/* Follows the device unless the header toggle has set data-theme on <html>. */
+@custom-variant dark {
+  &:where([data-theme="dark"] *) { @slot; }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]) *) { @slot; }
   }
 }
+
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#ffffff, #1a0f14);
+  --ink: light-dark(#23121a, #f6ebee);
+  --soft: light-dark(#6a5560, #c0a9b1);
+  --line: light-dark(#e6dadf, #42303a);
+  --wash: light-dark(#fbf1f1, #26161d);
+  --kent: light-dark(#b5122e, #c21c39);
+  --kent-ink: light-dark(#a50f29, #ff8d9d);
+  --water: light-dark(#0d6d8c, #63bcd8);
+  --field: light-dark(#8f0d26, #6f0a1e);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 @theme inline {
   --color-paper: var(--paper);
   --color-ink: var(--ink);
