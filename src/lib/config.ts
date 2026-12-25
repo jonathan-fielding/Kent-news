@@ -2,9 +2,6 @@ import type { SourceId } from "./types";
 
 export const site = { name: "Kent News" };
 
-/** Shown on the Privacy page. Fill in both before publishing it: the law requires a real name and contact. */
-export const publisher = { name: "[YOUR NAME]", email: "[CONTACT EMAIL]" };
-
 /** Everything specific to one town. Add another object to cover another town. */
 export const area = {
   slug: "ashford",

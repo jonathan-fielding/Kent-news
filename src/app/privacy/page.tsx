@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ArticleHead, Section } from "@/components/ui";
-import { publisher, site, sources } from "@/lib/config";
+import { sources } from "@/lib/config";
 
 export const metadata: Metadata = { title: "Privacy" };
 
@@ -18,14 +18,7 @@ export default function Privacy() {
         information that is involved in running the site.
       </ArticleHead>
       <div className="gutter py-12">
-        <div className="grid max-w-prose gap-12 [&_p+p]:mt-4 [&_ul+p]:mt-4 [&_ul]:mt-4 [&_ul]:grid [&_ul]:list-disc [&_ul]:gap-2 [&_ul]:pl-5">
-          <Section title="Who we are">
-            <p>
-              {site.name} is run by {publisher.name}, who is responsible for the personal information described
-              here. For anything about privacy, email {publisher.email}.
-            </p>
-          </Section>
-
+        <div className="grid max-w-prose gap-12 [&_p+p]:mt-4">
           <Section title="When you visit">
             <p>
               The site is hosted by Vercel, a company in the United States. To send you a page, and to keep the
@@ -60,24 +53,15 @@ export default function Privacy() {
           </Section>
 
           <Section title="Your rights">
-            <p>You can ask us to:</p>
-            <ul>
-              <li>give you a copy of the personal information we hold about you</li>
-              <li>correct it, delete it or limit how we use it</li>
-              <li>stop using it, if you object to our reasons</li>
-            </ul>
             <p>
-              Email {publisher.email}. We will reply within one month. If a rating or business name is wrong at the
-              source, the council that carried out the inspection will also need to correct it.
+              UK law lets you ask for a copy of information about you, have it corrected or deleted, and object to its
+              use. The Information Commissioner, the UK’s data protection regulator,{" "}
+              <a className={link} href="https://ico.org.uk/for-the-public/">explains these rights</a> and{" "}
+              <a className={link} href="https://ico.org.uk/make-a-complaint/">takes complaints</a>.
             </p>
-          </Section>
-
-          <Section title="Complaints">
             <p>
-              If you are unhappy with how we have used your information, email us first. We will acknowledge your
-              complaint within 30 days, look into it and tell you the outcome. You can also{" "}
-              <a className={link} href="https://ico.org.uk/make-a-complaint/">complain to the Information Commissioner</a>,
-              the UK’s data protection regulator.
+              If a rating or business name is wrong, ask the council that carried out the inspection to correct it. Our
+              listings pick up changes to the agency’s register automatically.
             </p>
           </Section>
         </div>
