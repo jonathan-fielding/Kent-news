@@ -14,8 +14,15 @@ export type Establishments = {
     RatingValue: string;
     RatingDate: string | null;
     PostCode: string | null;
+    NewRatingPending: boolean;
+    scores: { Hygiene: number | null; Structural: number | null; ConfidenceInManagement: number | null } | null;
   }[];
 };
+
+function parseScores(s: Establishments["establishments"][number]["scores"]) {
+  if (!s || s.Hygiene === null || s.Structural === null || s.ConfidenceInManagement === null) return undefined;
+  return { hygiene: s.Hygiene, structural: s.Structural, management: s.ConfidenceInManagement };
+}
 
 export function parseHygiene(data: Establishments, now: Date): HygieneItem[] {
   return data.establishments
@@ -39,6 +46,8 @@ export function parseHygiene(data: Establishments, now: Date): HygieneItem[] {
         // Postcode district only. Some businesses are run from home.
         locality: e.PostCode?.trim().split(/\s+/)[0] ?? "",
         rating: e.RatingValue,
+        scores: parseScores(e.scores),
+        newRatingPending: e.NewRatingPending,
       },
     }))
     .sort((a, b) => b.date.localeCompare(a.date));

@@ -17,6 +17,7 @@ Each source has a collector in `src/lib/collectors`. Every collector returns the
 | Council | Ashford committee RSS |
 | Flooding | Environment Agency warnings and river levels |
 | Food hygiene | Food Standards Agency ratings |
+| Businesses | A directory of every rated food business, with a page for each, from the same ratings |
 | Crime | data.police.uk street-level crime |
 | Roads | National Highways planned closures, Department for Transport collision statistics |
 | Sources | Health, refresh schedule and licence for each source |
@@ -42,7 +43,8 @@ Each commit to `main` redeploys the site. A source that fails saves nothing, and
 To fetch older council papers, run `npm run collect -- 2025-01-01`.
 
 This repository is public and git keeps everything, so never save personal data here. For
-food businesses, that means the postcode district only.
+food businesses, that means the postcode district only. Business pages show no more than that either, and link to the
+agency for the address.
 
 Town-specific settings are in `src/lib/config.ts`.
 

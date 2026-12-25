@@ -54,5 +54,9 @@ export function currentChanges(changes: RatingChange[], ratings: SavedRating[]):
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
+/** Every new inspection logged, newest first, including those that kept their score. */
+export const readInspections = async () =>
+  (await readRows<RatingChange>(CHANGES)).sort((a, b) => b.date.localeCompare(a.date));
+
 export const readRatingChanges = async () =>
   currentChanges(await readRows<RatingChange>(CHANGES), await readRatings());
