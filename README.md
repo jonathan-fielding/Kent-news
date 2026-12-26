@@ -46,6 +46,10 @@ shown under `/news`. `npm run articles` does the same without fetching. The word
 | Flood notices | One per day and severity, leaving out places reported in the past three days |
 | Hygiene ratings | A round-up per town for each finished week. Low scorers are never named |
 
+An article is dated by when its source published the news, not when we fetched it. For crime that is the date on the
+police's monthly download, and for collisions the date GOV.UK says the final figures were added. Without a date, the
+article waits.
+
 An article is never rewritten. If the police or the Department for Transport revise a figure, it gains a correction.
 The first run goes back 90 days for council papers and flood notices, and only as far as the newest month and year
 for crime and collisions.

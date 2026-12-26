@@ -3,8 +3,8 @@ import { addToArchive } from "../src/lib/archive";
 import { writeArticles } from "../src/lib/articles";
 import { collectCommittees } from "../src/lib/collectors/committees";
 import { collectHygiene } from "../src/lib/collectors/hygiene";
-import { collectCollisionYears } from "../src/lib/collectors/collisions";
-import { collectCrimeMonths } from "../src/lib/collectors/police";
+import { collectCollisionYears, collisionReleases } from "../src/lib/collectors/collisions";
+import { collectCrimeMonths, crimeReleased } from "../src/lib/collectors/police";
 import { collectFloods } from "../src/lib/collectors/floods";
 import { collectRiverDays } from "../src/lib/collectors/rivers";
 import { areas, type Area } from "../src/lib/config";
@@ -29,10 +29,19 @@ const jobs: Record<string, (area: Area) => Promise<string>> = {
   },
   async crime(area) {
     const months = await collectCrimeMonths(area, new Set((await readCrimeMonths(area)).map((m) => m.month)));
-    return `${months.length} months checked, ${await saveCrimeMonths(area, months)} new or revised`;
+    const changed = await saveCrimeMonths(area, months);
+    const undated = (await readCrimeMonths(area)).slice(-3).filter((m) => !m.released);
+    await saveCrimeMonths(area, await Promise.all(undated.map(async (m) => ({ ...m, released: await crimeReleased(m.month) }))));
+    return `${months.length} months checked, ${changed} new or revised`;
   },
   async collisions(area) {
-    return `${await saveCollisionYears(area, await collectCollisionYears(area, await readCollisionYears(area)))} years new or revised`;
+    const changed = await saveCollisionYears(area, await collectCollisionYears(area, await readCollisionYears(area)));
+    const undated = (await readCollisionYears(area)).filter((y) => !y.provisional && !y.released);
+    if (undated.length) {
+      const releases = await collisionReleases();
+      await saveCollisionYears(area, undated.flatMap((y) => releases.has(y.year) ? [{ ...y, released: releases.get(y.year) }] : []));
+    }
+    return `${changed} years new or revised`;
   },
   async rivers(area) {
     const days = await collectRiverDays(area, await newestRiverDays(area));

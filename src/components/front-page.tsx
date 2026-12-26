@@ -16,10 +16,13 @@ function take(from: Article[], count: number, match: (a: Article) => boolean = (
   return found;
 }
 
-/** A recent flood article leads. Otherwise council papers, which are frequent and short, give way to other news. */
+/**
+ * A recent flood article leads. Otherwise council papers, which are frequent and short, give way to other news, as long
+ * as it is from the past month.
+ */
 export function arrange(articles: Article[], now: string) {
   const rest = [...articles];
-  const notCouncil = (a: Article) => a.section !== "Council";
+  const notCouncil = (a: Article) => a.section !== "Council" && Date.parse(now) - Date.parse(a.published) < 30 * DAY;
   const recentFlood = (a: Article) => a.section === "Flooding" && Date.parse(now) - Date.parse(a.published) < 2 * DAY;
   const [lead] = [recentFlood, notCouncil, () => true].reduce<Article[]>((found, match) => found.length ? found : take(rest, 1, match), []);
   const cards = take(rest, 3, notCouncil);

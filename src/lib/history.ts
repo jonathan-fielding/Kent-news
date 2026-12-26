@@ -13,7 +13,8 @@ export const readCrimeMonths = (area: Area) => readRows<CrimeMonth>(area, CRIME)
 /** Adds new months and replaces revised ones. Returns how many changed. */
 export async function saveCrimeMonths(area: Area, months: CrimeMonth[]) {
   const rows = new Map((await readCrimeMonths(area)).map((m) => [m.month, m]));
-  const changed = months.filter((m) => JSON.stringify(rows.get(m.month)) !== JSON.stringify(m));
+  // Keeps what we already know about a month, such as when it was published.
+  const changed = months.map((m) => ({ ...rows.get(m.month), ...m })).filter((m) => JSON.stringify(rows.get(m.month)) !== JSON.stringify(m));
   for (const m of changed) rows.set(m.month, m);
   if (changed.length) await writeRows(area, CRIME, [...rows.values()].sort((a, b) => a.month.localeCompare(b.month)));
   return changed.length;
@@ -27,7 +28,8 @@ export const readCollisionYears = (area: Area) => readRows<CollisionYear>(area, 
 /** Adds new years and replaces changed ones. Final figures take the place of provisional ones. */
 export async function saveCollisionYears(area: Area, years: CollisionYear[]) {
   if (!years.length) return 0;
-  const rows = new Map([...(await readCollisionYears(area)), ...years].map((y) => [y.year, y]));
+  const rows = new Map((await readCollisionYears(area)).map((y) => [y.year, y]));
+  for (const y of years) rows.set(y.year, { ...rows.get(y.year), ...y });
   await writeRows(area, COLLISIONS, [...rows.values()].sort((a, b) => a.year - b.year));
   return years.length;
 }

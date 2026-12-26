@@ -88,7 +88,7 @@ export function councilDrafts(area: Area, items: MeetingItem[], now: string): Dr
 
 const crimeKey = (area: Area, month: string) => `crime:${area.slug}:${month}`;
 
-export function crimeDraft(area: Area, months: CrimeMonth[], month: string, now: string): Draft {
+export function crimeDraft(area: Area, months: CrimeMonth[], month: string): Draft {
   const current = months.find((m) => m.month === month)!;
   const before = months.find((m) => m.month === previousMonth(month));
   const change = before ? current.total - before.total : null;
@@ -98,7 +98,7 @@ export function crimeDraft(area: Area, months: CrimeMonth[], month: string, now:
     key: crimeKey(area, month),
     section: "Crime",
     towns: [area.slug],
-    published: now,
+    published: `${current.released}T00:00:00.000Z`,
     headline: verb
       ? `Recorded crime ${verb} in central ${area.name} in ${monthName(month)}`
       : `Police record ${n(current.total)} crimes and incidents in central ${area.name}`,
@@ -120,14 +120,14 @@ export function crimeDraft(area: Area, months: CrimeMonth[], month: string, now:
 
 const collisionKey = (area: Area, year: number) => `collisions:${area.slug}:${year}`;
 
-export function collisionDraft(area: Area, years: CollisionYear[], year: number, now: string): Draft {
+export function collisionDraft(area: Area, years: CollisionYear[], year: number): Draft {
   const current = years.find((y) => y.year === year)!;
   const before = years.find((y) => y.year === year - 1 && !y.provisional);
   return {
     key: collisionKey(area, year),
     section: "Roads",
     towns: [area.slug],
-    published: now,
+    published: `${current.released}T00:00:00.000Z`,
     headline: `${n(current.total)} injury collisions recorded in ${area.name} ${area.council} in ${year}`,
     standfirst: `${plural(current.fatal, "collision was", "collisions were")} fatal and ${n(current.serious)} caused serious injury.`,
     body: [
@@ -266,13 +266,14 @@ export async function writeArticles(now = new Date().toISOString()) {
 
     const months = await readCrimeMonths(area);
     for (const m of months) revise(crimeKey(area, m.month), m.total);
+    // Figures wait for their publishing date: an article is never dated by when we fetched them.
     for (const month of unwritten(months.map((m) => m.month), (m) => crimeKey(area, m), written))
-      drafts.push(crimeDraft(area, months, month, now));
+      if (months.find((m) => m.month === month)!.released) drafts.push(crimeDraft(area, months, month));
 
     const years = (await readCollisionYears(area)).filter((y) => !y.provisional);
     for (const y of years) revise(collisionKey(area, y.year), y.total);
     for (const year of unwritten(years.map((y) => y.year), (y) => collisionKey(area, y), written))
-      drafts.push(collisionDraft(area, years, year, now));
+      if (years.find((y) => y.year === year)!.released) drafts.push(collisionDraft(area, years, year));
   }
   drafts.push(...floodDrafts(notices, saved, now));
 
