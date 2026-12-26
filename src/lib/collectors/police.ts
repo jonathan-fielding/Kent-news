@@ -1,4 +1,4 @@
-import { area, sources } from "../config";
+import { sourceOf, type Area } from "../config";
 import { getJson } from "../http";
 import type { CrimeItem } from "../types";
 
@@ -11,7 +11,7 @@ export function previousMonth(ym: string) {
 }
 
 /** Totals only. We never publish individual crimes or their locations. */
-export function summariseCrimes(month: string, crimes: Crime[], names: Map<string, string>, previousTotal: number | null): CrimeItem {
+export function summariseCrimes(area: Area, month: string, crimes: Crime[], names: Map<string, string>, previousTotal: number | null): CrimeItem {
   const counts = new Map<string, number>();
   for (const c of crimes) counts.set(c.category, (counts.get(c.category) ?? 0) + 1);
   return {
@@ -20,9 +20,9 @@ export function summariseCrimes(month: string, crimes: Crime[], names: Map<strin
     area: area.slug,
     type: "crime",
     date: `${month}-01`,
-    title: `${crimes.length.toLocaleString("en-GB")} crimes and anti-social incidents near ${area.name} town centre`,
+    title: `${crimes.length.toLocaleString("en-GB")} crimes and anti-social incidents near ${area.name} ${area.centre}`,
     link: "https://www.police.uk/pu/your-area/kent-police/",
-    licence: sources["police-data"].licence,
+    licence: sourceOf("police-data", area).licence,
     details: {
       month,
       total: crimes.length,
@@ -34,7 +34,7 @@ export function summariseCrimes(month: string, crimes: Crime[], names: Map<strin
   };
 }
 
-const crimesIn = (month: string) =>
+const crimesIn = (area: Area, month: string) =>
   getJson<Crime[]>(`${API}/crimes-street/all-crime?lat=${area.lat}&lng=${area.lng}&date=${month}`, undefined, 30_000);
 const categoryNames = async (month: string) =>
   new Map((await getJson<{ url: string; name: string }[]>(`${API}/crime-categories?date=${month}`)).map((c) => [c.url, c.name]));
@@ -42,26 +42,26 @@ const categoryNames = async (month: string) =>
 export type CrimeMonth = { month: string; total: number; categories: { name: string; count: number }[] };
 
 /** Published months we have not saved, plus the newest three, because totals can be revised. */
-export async function collectCrimeMonths(saved: Set<string>): Promise<CrimeMonth[]> {
+export async function collectCrimeMonths(area: Area, saved: Set<string>): Promise<CrimeMonth[]> {
   const published = (await getJson<{ date: string }[]>(`${API}/crimes-street-dates`)).map((d) => d.date).sort().reverse();
   if (!published.length) throw new Error("No crime months are published");
   const names = await categoryNames(published[0]);
   const months: CrimeMonth[] = [];
   for (const month of published.filter((m, i) => i < 3 || !saved.has(m))) {
-    const { total, categories } = summariseCrimes(month, await crimesIn(month), names, null).details;
+    const { total, categories } = summariseCrimes(area, month, await crimesIn(area, month), names, null).details;
     // An empty month means the force sent no figures, not that there was no crime.
     if (total) months.push({ month, total, categories });
   }
   return months;
 }
 
-export async function collectCrime(): Promise<{ items: CrimeItem[] }> {
+export async function collectCrime(area: Area): Promise<{ items: CrimeItem[] }> {
   const { date } = await getJson<{ date: string }>(`${API}/crime-last-updated`);
   const month = date.slice(0, 7);
   const [crimes, before, names] = await Promise.all([
-    crimesIn(month),
-    crimesIn(previousMonth(month)).catch(() => null),
+    crimesIn(area, month),
+    crimesIn(area, previousMonth(month)).catch(() => null),
     categoryNames(month),
   ]);
-  return { items: [summariseCrimes(month, crimes, names, before?.length ?? null)] };
+  return { items: [summariseCrimes(area, month, crimes, names, before?.length ?? null)] };
 }

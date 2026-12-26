@@ -1,0 +1,92 @@
+[
+  {
+    "id": "meeting:canterbury:880a2a228882a8a202828a2a823298e8",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-12-23",
+    "title": "Licensing Sub Committee - Open and Adjourn",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=880a2a228882a8a202828a2a823298e8",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Licensing Sub Committee - Open and Adjourn",
+      "meetingDate": "2026-12-23"
+    }
+  },
+  {
+    "id": "meeting:canterbury:8a02a8a8a2820aa802822aa0829a2f6e",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-12-15",
+    "title": "General Purposes Committee (Special meeting)",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=8a02a8a8a2820aa802822aa0829a2f6e",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "General Purposes Committee (Special meeting)",
+      "meetingDate": "2026-12-15"
+    }
+  },
+  {
+    "id": "meeting:canterbury:88828aa0002020aa0282aa0808101aa6",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-12-08",
+    "title": "Planning Committee",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=88828aa0002020aa0282aa0808101aa6",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Planning Committee",
+      "meetingDate": "2026-12-08"
+    }
+  },
+  {
+    "id": "meeting:canterbury:882208aa228aa8a802822a2aa298ba34",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-12-07",
+    "title": "Cabinet",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=882208aa228aa8a802822a2aa298ba34",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Cabinet",
+      "meetingDate": "2026-12-07"
+    }
+  },
+  {
+    "id": "meeting:canterbury:8880002a0a882aaa0282aaa822b0b805",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-12-02",
+    "title": "Licensing Sub-Committee",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=8880002a0a882aaa0282aaa822b0b805",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Licensing Sub-Committee",
+      "meetingDate": "2026-12-02"
+    }
+  },
+  {
+    "id": "meeting:canterbury:888a2aaa020822a002820a882090baa8",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-12-02",
+    "title": "Audit Committee",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=888a2aaa020822a002820a882090baa8",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Audit Committee",
+      "meetingDate": "2026-12-02"
+    }
+  }
+]

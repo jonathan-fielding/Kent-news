@@ -7,6 +7,7 @@ import { linkOuts } from "@/lib/config";
 import { longDate, monthName, shortDate } from "@/lib/format";
 import { getAll, getNow } from "@/lib/items";
 import { toSaved } from "@/lib/ratings";
+import { areaFrom } from "@/lib/town";
 import { buildStories, latestUpdates, type Story } from "@/lib/stories";
 
 function Meta({ story }: { story: Story }) {
@@ -33,11 +34,13 @@ function StoryCard({ story }: { story: Story }) {
   );
 }
 
-export default async function Home() {
-  const [feeds, now] = await Promise.all([getAll(), getNow()]);
+export default async function Home({ params }: PageProps<"/[town]">) {
+  const area = await areaFrom(params);
+  const [feeds, now] = await Promise.all([getAll(area), getNow()]);
+  const stories = { area, ...feeds };
   const { meetings, rivers, hygiene, crime, floods } = feeds;
-  const [lead, ...others] = buildStories(feeds);
-  const updates = latestUpdates(feeds, 8);
+  const [lead, ...others] = buildStories(stories);
+  const updates = latestUpdates(stories, 8);
   const month = crime.items[0];
   const updatesAreSample = [meetings, floods, hygiene].some((r) => r.status === "sample");
 
@@ -64,17 +67,17 @@ export default async function Home() {
             </>
           )}
         </div>
-        <Scene className="block h-48 w-full md:h-72" />
+        <Scene area={area} className="block h-48 w-full md:h-72" />
       </div>
 
       <div className="gutter grid gap-x-10 gap-y-12 py-10 lg:grid-cols-[3fr_1fr]">
         <div className="grid content-start gap-x-8 gap-y-10 sm:grid-cols-3">
           {others.map((s) => <StoryCard key={s.id} story={s} />)}
-          <Section title="Council" href="/council">
-            {meetings.status === "unavailable" ? <Unavailable result={meetings} /> : <MeetingList items={meetings.items.slice(0, 4)} />}
+          <Section title="Council" href={`/${area.slug}/council`}>
+            {meetings.status === "unavailable" ? <Unavailable result={meetings} /> : <MeetingList empty="The council lists no recent papers." items={meetings.items.slice(0, 4)} />}
             <Provenance result={meetings} />
           </Section>
-          <Section title="Crime" href="/crime">
+          <Section title="Crime" href={`/${area.slug}/crime`}>
             {month ? (
               <>
                 <p className="mb-4 text-soft">Largest categories, {monthName(month.details.month)}</p>
@@ -83,8 +86,8 @@ export default async function Home() {
             ) : <Unavailable result={crime} />}
             <Provenance result={crime} />
           </Section>
-          <Section title="Food hygiene" href="/food-hygiene">
-            {hygiene.status === "unavailable" ? <Unavailable result={hygiene} /> : <HygieneRows items={hygiene.items.slice(0, 4).map(toSaved)} />}
+          <Section title="Food hygiene" href={`/${area.slug}/food-hygiene`}>
+            {hygiene.status === "unavailable" ? <Unavailable result={hygiene} /> : <HygieneRows town={area.slug} items={hygiene.items.slice(0, 4).map(toSaved)} />}
             <Provenance result={hygiene} />
           </Section>
         </div>
@@ -103,7 +106,7 @@ export default async function Home() {
               </ol>
             ) : <p>No recent updates.</p>}
           </aside>
-          <Section title="River levels" href="/flooding">
+          <Section title="River levels" href={`/${area.slug}/flooding`}>
             {rivers.status === "unavailable" ? <Unavailable result={rivers} /> : (
               <>
                 <p className="mb-4 text-soft">Shaded band shows the usual range</p>
@@ -119,7 +122,7 @@ export default async function Home() {
         <div className="gutter py-10">
           <h2 className="mb-4 font-serif text-2xl font-bold">From other publishers</h2>
           <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
-            {linkOuts.map((l) => (
+            {linkOuts(area).map((l) => (
               <li key={l.url}>
                 <a href={l.url} className="font-serif text-lg leading-snug font-bold hover:underline">{l.name}</a>
                 <p className="text-soft">{l.note}</p>

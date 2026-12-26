@@ -1,4 +1,4 @@
-import { area } from "../config";
+import type { Area } from "../config";
 import { request } from "../http";
 
 const FILES = "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-";
@@ -24,7 +24,7 @@ const ROAD: Record<string, (n: string) => string> = { "1": (n) => `M${n}`, "2": 
 export const UNNUMBERED = "Unnumbered roads";
 
 /** Totals only. We never save individual collisions, their locations or the people in them. */
-export function summariseCollisions(csv: string, year: number, provisional: boolean, bytes: number): CollisionYear {
+export function summariseCollisions(area: Area, csv: string, year: number, provisional: boolean, bytes: number): CollisionYear {
   const [head, ...lines] = csv.replace(/^\uFEFF/, "").trimEnd().split(/\r?\n/);
   const columns = head.split(",");
   const at = (name: string) => {
@@ -42,10 +42,10 @@ export function summariseCollisions(csv: string, year: number, provisional: bool
   let total = 0;
   let firstHalf = 0;
   for (const line of lines) {
-    if (!line.includes(area.district)) continue;
+    if (!line.includes(area.onsCode)) continue;
     const row = line.split(",");
     if (row.length !== columns.length) throw new Error(`Collision file for ${year} has a row we cannot read`);
-    if (row[district] !== area.district) continue;
+    if (row[district] !== area.onsCode) continue;
     const [, month, rowYear] = row[date].split("/").map(Number);
     const level = SEVERITY[row[severity] as keyof typeof SEVERITY];
     if (rowYear !== year || !level) throw new Error(`Collision file for ${year} has an unexpected date or severity`);
@@ -65,24 +65,24 @@ export function summariseCollisions(csv: string, year: number, provisional: bool
 }
 
 /** Returns null when the file is not published, and "same" when it has not changed. */
-async function fetchYear(year: number, provisional: boolean, saved?: CollisionYear) {
+async function fetchYear(area: Area, year: number, provisional: boolean, saved?: CollisionYear) {
   const res = await request(`${FILES}${provisional ? "provisional-" : ""}${year}.csv`, {}, 120_000);
   const bytes = Number(res.headers.get("content-length"));
   const same = saved && saved.provisional === provisional && bytes > 0 && saved.bytes === bytes;
   if (!res.ok || same) await res.body?.cancel();
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`Collision file for ${year} answered ${res.status}`);
-  return same ? "same" : summariseCollisions(await res.text(), year, provisional, bytes);
+  return same ? "same" : summariseCollisions(area, await res.text(), year, provisional, bytes);
 }
 
 /** The last five years and the current one, leaving out files that have not changed. */
-export async function collectCollisionYears(saved: CollisionYear[], now = new Date()): Promise<CollisionYear[]> {
+export async function collectCollisionYears(area: Area, saved: CollisionYear[], now = new Date()): Promise<CollisionYear[]> {
   const current = now.getUTCFullYear();
   let found = 0;
   const changed: CollisionYear[] = [];
   for (let year = current - YEARS; year <= current; year++) {
     const before = saved.find((y) => y.year === year);
-    const result = await fetchYear(year, false, before) ?? (year >= current - 1 ? await fetchYear(year, true, before) : null);
+    const result = await fetchYear(area, year, false, before) ?? (year >= current - 1 ? await fetchYear(area, year, true, before) : null);
     if (result) found++;
     if (result && result !== "same") changed.push(result);
   }

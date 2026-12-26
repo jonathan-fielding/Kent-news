@@ -16,14 +16,14 @@ const filters = [
 /** Rows shown at first, and added by each "Show more". */
 const BATCH = 50;
 
-export function HygieneRows({ items }: { items: SavedRating[] }) {
+export function HygieneRows({ town, items }: { town: string; items: SavedRating[] }) {
   return (
     <ul className="divide-y divide-line">
       {items.map((h) => (
         <li key={h.id} className="flex gap-4 py-3 first:pt-0">
           <Rating value={h.rating} />
           <div className="min-w-0">
-            <Link href={businessPath(h)} className="leading-snug font-semibold underline-offset-4 hover:underline">{h.business}</Link>
+            <Link href={businessPath(town, h)} className="leading-snug font-semibold underline-offset-4 hover:underline">{h.business}</Link>
             <p className="text-base text-soft">
               {[kindName(h.kind), h.locality, `inspected ${shortDateYear(h.date)}`].filter(Boolean).join(" · ")}
             </p>
@@ -34,14 +34,14 @@ export function HygieneRows({ items }: { items: SavedRating[] }) {
   );
 }
 
-export function RatingChanges({ changes }: { changes: RatingChange[] }) {
+export function RatingChanges({ town, changes }: { town: string; changes: RatingChange[] }) {
   return (
     <ul className="divide-y divide-line">
       {changes.map((c) => (
         <li key={c.id} className="flex gap-4 py-3 first:pt-0">
           <Rating value={c.rating} />
           <div className="min-w-0">
-            <Link href={businessPath(c)} className="leading-snug font-semibold underline-offset-4 hover:underline">{c.business}</Link>
+            <Link href={businessPath(town, c)} className="leading-snug font-semibold underline-offset-4 hover:underline">{c.business}</Link>
             <p className="text-base text-soft">
               {[`${Number(c.rating) > Number(c.previousRating) ? "Up" : "Down"} from ${c.previousRating}`, c.locality, `inspected ${shortDateYear(c.date)}`].filter(Boolean).join(" · ")}
             </p>
@@ -52,7 +52,7 @@ export function RatingChanges({ changes }: { changes: RatingChange[] }) {
   );
 }
 
-export function HygieneExplorer({ items }: { items: SavedRating[] }) {
+export function HygieneExplorer({ town, items }: { town: string; items: SavedRating[] }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<(typeof filters)[number][0]>("all");
   const [limit, setLimit] = useState(BATCH);
@@ -88,7 +88,7 @@ export function HygieneExplorer({ items }: { items: SavedRating[] }) {
         </div>
       </div>
       <p role="status" className="mb-4 text-base text-soft">Showing {shown.length.toLocaleString("en-GB")} of {plural(matches.length, "business", "businesses")}, most recently inspected first</p>
-      {shown.length ? <HygieneRows items={shown} /> : <p>No businesses match. Try a shorter search or all ratings.</p>}
+      {shown.length ? <HygieneRows town={town} items={shown} /> : <p>No businesses match. Try a shorter search or all ratings.</p>}
       {shown.length < matches.length && (
         <button
           type="button" onClick={() => setLimit(limit + BATCH)}

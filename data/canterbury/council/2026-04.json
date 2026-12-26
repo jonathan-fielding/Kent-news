@@ -1,0 +1,122 @@
+[
+  {
+    "id": "meeting:canterbury:a208080088a20a82028282a08a320161",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-04-30",
+    "title": "Council",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=a208080088a20a82028282a08a320161",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Council",
+      "meetingDate": "2026-04-30"
+    }
+  },
+  {
+    "id": "meeting:canterbury:a20aa282a0088a2a0282a8a2201a83ca",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-04-28",
+    "title": "Planning Committee",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=a20aa282a0088a2a0282a8a2201a83ca",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Planning Committee",
+      "meetingDate": "2026-04-28"
+    }
+  },
+  {
+    "id": "meeting:canterbury:a2202022a0008a02028280a2001a891d",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-04-23",
+    "title": "Cabinet Advisory Committee (Housing)",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=a2202022a0008a02028280a2001a891d",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Cabinet Advisory Committee (Housing)",
+      "meetingDate": "2026-04-23"
+    }
+  },
+  {
+    "id": "meeting:canterbury:a22288a80820aa02028280aa08302b36",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-04-22",
+    "title": "General Purposes Committee",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=a22288a80820aa02028280aa08302b36",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "General Purposes Committee",
+      "meetingDate": "2026-04-22"
+    }
+  },
+  {
+    "id": "meeting:canterbury:2228a80a2020282202828828080ce17f",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-04-20",
+    "title": "Cabinet",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=2228a80a2020282202828828080ce17f",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Cabinet",
+      "meetingDate": "2026-04-20"
+    }
+  },
+  {
+    "id": "meeting:canterbury:a2280080a002800802822002801a0311",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-04-20",
+    "title": "Licensing Committee",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=a2280080a002800802822002801a0311",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Licensing Committee",
+      "meetingDate": "2026-04-20"
+    }
+  },
+  {
+    "id": "meeting:canterbury:a22aaa2a28a80080028202002a38a9ba",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-04-01",
+    "title": "Audit Committee",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=a22aaa2a28a80080028202002a38a9ba",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Audit Committee",
+      "meetingDate": "2026-04-01"
+    }
+  },
+  {
+    "id": "meeting:canterbury:a280880202a2a28a0282a28a8a908127",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-04-01",
+    "title": "Appointments Committee",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=a280880202a2a28a0282a28a8a908127",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Appointments Committee",
+      "meetingDate": "2026-04-01"
+    }
+  }
+]

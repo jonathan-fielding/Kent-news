@@ -9,14 +9,15 @@ const links = [
   ["/businesses", "Businesses"],
   ["/crime", "Crime"],
   ["/roads", "Roads"],
-  ["/sources", "Sources"],
 ] as const;
 
-export function NavLinks() {
+export function NavLinks({ town }: { town: string }) {
   const path = usePathname();
   return (
     <nav aria-label="Sections" className="-mx-3 flex flex-wrap max-lg:basis-full">
-      {links.map(([href, label]) => (
+      {links.map(([section, label]) => {
+        const href = `/${town}${section}`;
+        return (
         <Link
           key={href}
           href={href}
@@ -25,7 +26,8 @@ export function NavLinks() {
         >
           {label}
         </Link>
-      ))}
+        );
+      })}
     </nav>
   );
 }

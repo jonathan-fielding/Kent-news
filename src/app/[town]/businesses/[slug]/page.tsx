@@ -4,13 +4,12 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { HygieneRows } from "@/components/hygiene-list";
 import { ArticleHead, Provenance, Rating, Section, Unavailable } from "@/components/ui";
 import { businessPath, businessSlug, kindName, ratingWords, scoreWords } from "@/lib/business";
-import { area } from "@/lib/config";
+import { findArea, type Area } from "@/lib/config";
 import { shortDateYear } from "@/lib/format";
 import { getHygiene, getInspections } from "@/lib/items";
 import { toSaved } from "@/lib/ratings";
+import { areaFrom } from "@/lib/town";
 
-/** Pages not made at build time are finished before they are sent, so a missing business is a real 404. */
-export const ensureStatic = "navigation";
 export const instant = false;
 
 const parts = [
@@ -19,22 +18,23 @@ const parts = [
   ["management", "Management of food safety", "Systems and checks that keep food safe to eat"],
 ] as const;
 
-export async function generateStaticParams() {
-  const { items } = await getHygiene();
+export async function generateStaticParams({ params }: { params: { town: string } }) {
+  const area = findArea(params.town);
+  const items = area ? (await getHygiene(area)).items : [];
   // The build needs at least one, even if the source is down.
   return items.length ? items.map((i) => ({ slug: businessSlug(toSaved(i)) })) : [{ slug: "none" }];
 }
 
-async function find(slug: string) {
-  const hygiene = await getHygiene();
+async function find(area: Area, slug: string) {
+  const hygiene = await getHygiene(area);
   const id = slug.match(/\d+$/)?.[0];
   const item = hygiene.items.find((i) => businessSlug(toSaved(i)) === slug)
     ?? hygiene.items.find((i) => toSaved(i).id === id);
   return { hygiene, item };
 }
 
-export async function generateMetadata({ params }: PageProps<"/businesses/[slug]">): Promise<Metadata> {
-  const { item } = await find((await params).slug);
+export async function generateMetadata({ params }: PageProps<"/[town]/businesses/[slug]">): Promise<Metadata> {
+  const { item } = await find(await areaFrom(params), (await params).slug);
   if (!item) return { title: "Business" };
   const b = toSaved(item);
   return {
@@ -43,9 +43,10 @@ export async function generateMetadata({ params }: PageProps<"/businesses/[slug]
   };
 }
 
-export default async function Business({ params }: PageProps<"/businesses/[slug]">) {
+export default async function Business({ params }: PageProps<"/[town]/businesses/[slug]">) {
+  const area = await areaFrom(params);
   const { slug } = await params;
-  const { hygiene, item } = await find(slug);
+  const { hygiene, item } = await find(area, slug);
   if (!item) {
     if (hygiene.status !== "unavailable") notFound();
     return (
@@ -57,10 +58,10 @@ export default async function Business({ params }: PageProps<"/businesses/[slug]
   }
   const b = toSaved(item);
   // An old link, from before the business changed its name.
-  if (businessSlug(b) !== slug) permanentRedirect(businessPath(b));
+  if (businessSlug(b) !== slug) permanentRedirect(businessPath(area.slug, b));
 
   const { scores, newRatingPending } = item.details;
-  const earlier = (await getInspections()).filter((c) => c.id === b.id);
+  const earlier = (await getInspections(area)).filter((c) => c.id === b.id);
   const similar = b.locality
     ? hygiene.items.filter((i) => i !== item && i.details.kind === b.kind && i.details.locality === b.locality).slice(0, 6).map(toSaved)
     : [];
@@ -108,20 +109,20 @@ export default async function Business({ params }: PageProps<"/businesses/[slug]
           )}
           {similar.length > 0 && (
             <Section title={`Same type in ${b.locality}`}>
-              <HygieneRows items={similar} />
+              <HygieneRows town={area.slug} items={similar} />
             </Section>
           )}
         </div>
         <Section title="Details">
           <dl className="grid gap-4">
             <div><dt className="font-semibold">Type</dt><dd>{kind}</dd></div>
-            <div><dt className="font-semibold">Area</dt><dd>{b.locality ? `${b.locality}, ${area.name} borough` : `${area.name} borough`}</dd></div>
+            <div><dt className="font-semibold">Area</dt><dd>{b.locality ? `${b.locality}, ${area.name} ${area.council}` : `${area.name} ${area.council}`}</dd></div>
           </dl>
           <p className="mt-6">
             <a className="underline" href={item.link}>See the full record at the Food Standards Agency</a>, which gives
             the address where the agency publishes one.
           </p>
-          <p className="mt-6"><Link className="underline" href="/businesses">All businesses</Link></p>
+          <p className="mt-6"><Link className="underline" href={`/${area.slug}/businesses`}>All businesses</Link></p>
         </Section>
       </div>
     </>

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "meeting:canterbury:a2002002a822222202828888883a814d",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-05-18",
+    "title": "Licensing Committee",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=a2002002a822222202828888883a814d",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Licensing Committee",
+      "meetingDate": "2026-05-18"
+    }
+  },
+  {
+    "id": "meeting:canterbury:a2022a08208282a802822a82821821ec",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-05-13",
+    "title": "Council",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=a2022a08208282a802822a82821821ec",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Council",
+      "meetingDate": "2026-05-13"
+    }
+  }
+]

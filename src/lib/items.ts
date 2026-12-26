@@ -7,6 +7,7 @@ import { collectFloods } from "./collectors/floods";
 import { collectHygiene, savedHygiene } from "./collectors/hygiene";
 import { collectCrime } from "./collectors/police";
 import { collectRivers } from "./collectors/rivers";
+import { areas, type Area } from "./config";
 import { readCollisionYears, readCrimeMonths, readNotices, summariseRivers } from "./history";
 import { readInspections, readRatingChanges } from "./ratings";
 import { sampleClosures, sampleCrime, sampleFloods, sampleHygiene, sampleMeetings, sampleRivers } from "./sample";
@@ -18,94 +19,98 @@ type Collected<T extends Item> = { items: T[]; counts?: Record<string, number> }
 
 /** Call only inside a "use cache" function: it sets that function's lifetime. */
 async function load<T extends Item>(
-  source: SourceId, revalidate: number, collect: () => Promise<Collected<T>>, sample: () => T[],
+  area: Area, source: SourceId, revalidate: number, collect: (area: Area) => Promise<Collected<T>>, sample: (area: Area) => T[],
   /** Real items saved earlier, preferred to showing nothing. */
-  saved?: () => Promise<Collected<T> | null>,
+  saved?: (area: Area) => Promise<Collected<T> | null>,
 ): Promise<SourceResult<T>> {
   const checkedAt = new Date().toISOString();
   try {
-    const collected = await collect();
+    const collected = await collect(area);
     cacheLife({ stale: 300, revalidate, expire: Math.max(revalidate * 4, HOUR) });
-    return { source, status: "live", checkedAt, ...collected };
+    return { source, area, status: "live", checkedAt, ...collected };
   } catch (error) {
     console.warn(`[${source}] ${error instanceof Error ? error.message : error}`);
     // Try a failed source again soon, whatever its usual schedule.
     cacheLife({ stale: 300, revalidate: 300, expire: HOUR });
-    const fallback = await saved?.();
-    if (fallback) return { source, status: "saved", checkedAt, ...fallback };
+    const fallback = await saved?.(area);
+    if (fallback) return { source, area, status: "saved", checkedAt, ...fallback };
     return process.env.SAMPLE_DATA === "fallback"
-      ? { source, status: "sample", checkedAt, items: sample() }
-      : { source, status: "unavailable", checkedAt, items: [] };
+      ? { source, area, status: "sample", checkedAt, items: sample(area) }
+      : { source, area, status: "unavailable", checkedAt, items: [] };
   }
 }
 
-export async function getMeetings() {
+export async function getMeetings(area: Area) {
   "use cache";
-  return load("ashford-committees", HOUR, () => collectCommittees(), sampleMeetings);
+  return load(area, area.committees.source, HOUR, (a) => collectCommittees(a), sampleMeetings);
 }
 /** Saved papers. They only change when a new commit deploys. */
-export async function getMeetingArchive() {
+export async function getMeetingArchive(area: Area) {
   "use cache";
   cacheLife("max");
-  return readArchive<MeetingItem>("council");
+  return readArchive<MeetingItem>(area, "council");
 }
-export async function getFloods() {
+export async function getFloods(area: Area) {
   "use cache";
-  return load("ea-floods", 900, collectFloods, sampleFloods);
+  return load(area, "ea-floods", 900, collectFloods, sampleFloods);
 }
-export async function getRivers() {
+export async function getRivers(area: Area) {
   "use cache";
-  return load("ea-rivers", 900, collectRivers, sampleRivers);
+  return load(area, "ea-rivers", 900, collectRivers, sampleRivers);
 }
-export async function getHygiene() {
+export async function getHygiene(area: Area) {
   "use cache";
-  return load("food-hygiene", 24 * HOUR, collectHygiene, sampleHygiene, savedHygiene);
+  return load(area, "food-hygiene", 24 * HOUR, collectHygiene, sampleHygiene, savedHygiene);
 }
 /** Saved history. It only changes when a new commit deploys. */
-export async function getCrimeMonths() {
+export async function getCrimeMonths(area: Area) {
   "use cache";
   cacheLife("max");
-  return readCrimeMonths();
+  return readCrimeMonths(area);
 }
-export async function getCollisionYears() {
+export async function getCollisionYears(area: Area) {
   "use cache";
   cacheLife("max");
-  return readCollisionYears();
+  return readCollisionYears(area);
 }
-export async function getRiverHistory() {
+export async function getRiverHistory(area: Area) {
   "use cache";
   cacheLife("max");
-  return summariseRivers();
+  return summariseRivers(area);
 }
-export async function getNotices() {
+export async function getNotices(area: Area) {
   "use cache";
   cacheLife("max");
-  return readNotices();
+  return readNotices(area);
 }
 /** Saved rating changes. They only change when a new commit deploys. */
-export async function getRatingChanges() {
+export async function getRatingChanges(area: Area) {
   "use cache";
   cacheLife("max");
-  return readRatingChanges();
+  return readRatingChanges(area);
 }
-export async function getInspections() {
+export async function getInspections(area: Area) {
   "use cache";
   cacheLife("max");
-  return readInspections();
+  return readInspections(area);
 }
-export async function getCrime() {
+export async function getCrime(area: Area) {
   "use cache";
-  return load("police-data", 24 * HOUR, collectCrime, sampleCrime);
+  return load(area, "police-data", 24 * HOUR, collectCrime, sampleCrime);
 }
 
-/** Not in getAll: each check is about 14 MB and 4 of the 10 calls allowed a minute, so only the Roads page makes it. */
-export async function getClosures() {
+/** One check covers every town: it is about 14 MB and 4 of the 10 calls allowed a minute. */
+async function getAllClosures() {
   "use cache";
-  return load("road-closures", HOUR, () => collectClosures(), sampleClosures);
+  const all = collectClosures(areas);
+  return Promise.all(areas.map((area) =>
+    load(area, "road-closures", HOUR, async () => ({ items: (await all).get(area.slug) ?? [] }), sampleClosures)));
 }
+/** Not in getAll, so only the Roads page makes the check. */
+export const getClosures = async (area: Area) => (await getAllClosures()).find((r) => r.area.slug === area.slug)!;
 
-export async function getAll() {
-  const [meetings, floods, rivers, hygiene, crime] = await Promise.all([getMeetings(), getFloods(), getRivers(), getHygiene(), getCrime()]);
+export async function getAll(area: Area) {
+  const [meetings, floods, rivers, hygiene, crime] = await Promise.all([getMeetings(area), getFloods(area), getRivers(area), getHygiene(area), getCrime(area)]);
   return { meetings, floods, rivers, hygiene, crime };
 }
 
