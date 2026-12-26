@@ -1,4 +1,4 @@
-# Kent News
+# Kent Pulse
 
 Prototype of an automated local news site, starting with Ashford. Built with Next.js and Tailwind CSS.
 
