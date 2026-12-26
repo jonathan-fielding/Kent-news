@@ -60,9 +60,9 @@ const scenes: Record<string, { label: string; drawing: React.ReactNode }> = {
   },
 };
 
-/** The town at dusk, in front of the Downs. */
-export function Scene({ area, className }: { area: Area; className?: string }) {
-  const { label, drawing } = scenes[area.slug] ?? { label: "Illustration of the Downs and a river at dusk", drawing: null };
+/** The town at dusk, in front of the Downs. Without a town, just the Downs. */
+export function Scene({ area, className }: { area?: Area; className?: string }) {
+  const { label, drawing } = (area && scenes[area.slug]) ?? { label: "Illustration of the Downs and a river at dusk", drawing: null };
   return (
     <svg viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" className={className} role="img"
       aria-label={label}>

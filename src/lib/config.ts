@@ -1,6 +1,6 @@
 import type { SourceId } from "./types";
 
-export const site = { name: "Kent Pulse" };
+export const site = { name: "Kent Pulse", county: "Kent" };
 
 type Link = { name: string; url: string };
 
@@ -206,8 +206,8 @@ export const collisionSource = {
 };
 
 /** Publishers whose words we may not reuse, so we only send readers to them. */
-export const linkOuts = (area: Area) => [
-  { name: `${area.committees.publisher} news`, note: "Council announcements", url: area.councilNews },
+export const linkOuts = (towns: Area[]) => [
+  ...towns.map((t) => ({ name: `${t.committees.publisher} news`, note: "Council announcements", url: t.councilNews })),
   { name: "Kent Police news", note: "Appeals and updates from the force", url: "https://www.kent.police.uk/news/kent/latest/" },
   { name: "Kent Fire and Rescue", note: "Latest incidents and call-outs", url: "https://www.kent.fire-uk.org/news-and-incidents" },
   { name: "Kent County Council news", note: "Highways, schools and social care", url: "https://news.kent.gov.uk/" },

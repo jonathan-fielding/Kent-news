@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const links = [
+  ["", "Overview"],
   ["/council", "Council"],
   ["/flooding", "Flooding"],
   ["/food-hygiene", "Food hygiene"],
@@ -14,7 +15,7 @@ const links = [
 export function NavLinks({ town }: { town: string }) {
   const path = usePathname();
   return (
-    <nav aria-label="Sections" className="-mx-3 flex flex-wrap max-lg:basis-full">
+    <nav aria-label="Sections" className="-mx-3 flex flex-wrap max-xl:basis-full">
       {links.map(([section, label]) => {
         const href = `/${town}${section}`;
         return (
