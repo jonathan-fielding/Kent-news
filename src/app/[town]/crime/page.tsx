@@ -12,10 +12,15 @@ export default async function Crime({ params }: PageProps<"/[town]/crime">) {
   const area = await areaFrom(params);
   const [crime, months] = await Promise.all([getCrime(area), getCrimeMonths(area)]);
   const item = crime.items[0];
+  const head = (
+    <ArticleHead section="Crime" results={[crime]} title={`Crime in central ${area.name}`}>
+      Crimes and anti-social behaviour recorded by police within a mile of the {area.centre}, by type and by month.
+    </ArticleHead>
+  );
   if (!item) {
     return (
       <>
-        <ArticleHead section="Crime" results={[crime]} title="Crime figures are unavailable right now" />
+        {head}
         <div className="gutter grid gap-14 py-12"><Unavailable result={crime} /><CrimeMonths area={area} months={months} /></div>
       </>
     );
@@ -24,14 +29,19 @@ export default async function Crime({ params }: PageProps<"/[town]/crime">) {
   const change = previousTotal === null ? null : total - previousTotal;
   return (
     <>
-      <ArticleHead section="Crime" results={[crime]} title={`Police record ${total.toLocaleString("en-GB")} crimes and incidents in central ${area.name}`}>
-        {change === null ? `These are the figures for ${monthName(month)}. ` : change === 0 ? `The ${monthName(month)} total is the same as in ${monthName(previousMonth(month))}. ` :
-          `The ${monthName(month)} total is ${Math.abs(change)} ${change > 0 ? "more" : "fewer"} than in ${monthName(previousMonth(month))} (${previousTotal}). `}
-        Single months go up and down, so one change is not a trend.
-      </ArticleHead>
+      {head}
       <div className="gutter grid gap-14 py-12 lg:grid-cols-[2fr_1fr]">
         <div className="grid min-w-0 content-start gap-14">
-          <Section title="By type"><CrimeBars item={item} /><Provenance result={crime} /></Section>
+          <Section title="By type">
+            <p className="mb-4">
+              Police recorded {total.toLocaleString("en-GB")} crimes and incidents in {monthName(month)}
+              {change === null ? "." : change === 0 ? `, the same number as in ${monthName(previousMonth(month))}.` :
+                `, ${Math.abs(change)} ${change > 0 ? "more" : "fewer"} than in ${monthName(previousMonth(month))} (${previousTotal}).`}
+              {change !== null && " Single months go up and down, so one change is not a trend."}
+            </p>
+            <CrimeBars item={item} />
+            <Provenance result={crime} />
+          </Section>
           <CrimeMonths area={area} months={months} />
         </div>
         <Section title="About these figures">

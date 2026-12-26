@@ -51,16 +51,19 @@ export default async function Roads({ params }: PageProps<"/[town]/roads">) {
   const all = await getCollisionYears(area);
   const years = all.filter((y) => !y.provisional).slice(-5);
   const latest = years.at(-1);
+  const head = (
+    <ArticleHead section="Roads" byline={byline} title={`Roads in and around ${area.name}`}>
+      Planned closures on major roads, and collisions that have injured people in the {area.council}.
+    </ArticleHead>
+  );
   if (!latest) {
     return (
       <>
-        <ArticleHead section="Roads" byline={byline} title="Collision figures are unavailable right now" />
-        <div className="gutter grid gap-14 py-12"><PlannedClosures area={area} /><RightNow area={area} /></div>
+        {head}
+        <div className="gutter grid gap-14 py-12"><PlannedClosures area={area} /><p className="bg-wash p-4">Collision figures are unavailable right now.</p><RightNow area={area} /></div>
       </>
     );
   }
-  const before = years.find((y) => y.year === latest.year - 1);
-  const change = before ? latest.total - before.total : null;
   const early = all.find((y) => y.provisional && y.year > latest.year);
   const span = `${years[0].year} to ${latest.year}`;
 
@@ -72,10 +75,7 @@ export default async function Roads({ params }: PageProps<"/[town]/roads">) {
 
   return (
     <>
-      <ArticleHead section="Roads" byline={byline} title={`${latest.total.toLocaleString("en-GB")} collisions injured people in ${area.name} ${area.council} in ${latest.year}`}>
-        {latest.fatal} were fatal and {latest.serious} caused serious injuries.
-        {change !== null && (change === 0 ? ` The total is the same as in ${latest.year - 1}.` : ` The total is ${Math.abs(change)} ${change > 0 ? "more" : "fewer"} than in ${latest.year - 1}.`)}
-      </ArticleHead>
+      {head}
       <div className="gutter grid gap-14 py-12 lg:grid-cols-[2fr_1fr]">
         <div className="grid min-w-0 content-start gap-14">
           <PlannedClosures area={area} />
