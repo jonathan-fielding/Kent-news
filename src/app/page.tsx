@@ -1,12 +1,12 @@
 import { Shell } from "@/components/shell";
 import { Latest, Lead, OtherPublishers, StoryCard } from "@/components/story";
 import { areas, linkOuts } from "@/lib/config";
-import { getAll, getNow } from "@/lib/items";
+import { getAll, getNow, getPlanning } from "@/lib/items";
 import { buildCountyStories, latestCountyUpdates } from "@/lib/stories";
 
 /** Every town's news together. */
 export default async function Home() {
-  const [feeds, now] = await Promise.all([Promise.all(areas.map(async (area) => ({ area, ...await getAll(area) }))), getNow()]);
+  const [feeds, now] = await Promise.all([Promise.all(areas.map(async (area) => ({ area, ...await getAll(area), planning: await getPlanning(area) }))), getNow()]);
   const [lead, ...others] = buildCountyStories(feeds, now);
   const updates = latestCountyUpdates(feeds, 12);
   const updatesAreSample = feeds.some((f) => [f.meetings, f.floods, f.hygiene].some((r) => r.status === "sample"));

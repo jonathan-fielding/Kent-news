@@ -3,17 +3,17 @@ import { Latest, Lead, OtherPublishers, StoryCard } from "@/components/story";
 import { CrimeBars, MeetingList, Provenance, RiverGauges, Section, Unavailable } from "@/components/ui";
 import { linkOuts } from "@/lib/config";
 import { monthName } from "@/lib/format";
-import { getAll, getNow } from "@/lib/items";
+import { getAll, getNow, getPlanning } from "@/lib/items";
 import { toSaved } from "@/lib/ratings";
 import { areaFrom } from "@/lib/town";
 import { buildStories, latestUpdates } from "@/lib/stories";
 
 export default async function TownHome({ params }: PageProps<"/[town]">) {
   const area = await areaFrom(params);
-  const [feeds, now] = await Promise.all([getAll(area), getNow()]);
-  const stories = { area, ...feeds };
+  const [feeds, planning, now] = await Promise.all([getAll(area), getPlanning(area), getNow()]);
+  const stories = { area, ...feeds, planning };
   const { meetings, rivers, hygiene, crime, floods } = feeds;
-  const [lead, ...others] = buildStories(stories);
+  const [lead, ...others] = buildStories(stories, now);
   const updates = latestUpdates(stories, 8);
   const month = crime.items[0];
   const updatesAreSample = [meetings, floods, hygiene].some((r) => r.status === "sample");

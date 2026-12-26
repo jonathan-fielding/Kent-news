@@ -15,6 +15,7 @@ Each source has a collector in `src/lib/collectors`. Every collector returns the
 | Page | Source |
 | --- | --- |
 | Council | Ashford: committee RSS. Canterbury: the list behind the council's public meetings calendar |
+| Planning | Medium and Large applications from [PlanIt](https://www.planit.org.uk/api/), with street maps from OpenStreetMap |
 | Flooding | Environment Agency warnings and river levels |
 | Food hygiene | Food Standards Agency ratings |
 | Businesses | A directory of every rated food business, with a page for each, from the same ratings |
@@ -44,6 +45,9 @@ those pages list meetings instead.
 `.github/workflows/collect.yml` runs `npm run collect` twice a day and commits anything new to `data/<town>`.
 Each commit to `main` redeploys the site. A source that fails saves nothing, and does not stop the others.
 
+- `planning/applications.json`: each larger planning application, updated as it is decided. A run looks back 180 days.
+- `planning/maps/<reference>.json`: the streets around each site, drawn from OpenStreetMap data (Open Database
+  Licence). A run draws up to 6 per town; `MAPS=100 npm run collect` draws them all.
 - `council/<YYYY-MM>.json`: council papers, or meetings for Canterbury once they have been held. Every run looks back 30 days, so a missed run catches up. Saved
   papers are never removed.
 - `hygiene/ratings.json`: the current rating of every rated business, one per line. Businesses that leave the
@@ -60,8 +64,18 @@ Each commit to `main` redeploys the site. A source that fails saves nothing, and
 To fetch older council papers, run `npm run collect -- 2025-01-01`.
 
 This repository is public and git keeps everything, so never save personal data here. For
-food businesses, that means the postcode district only. Business pages show no more than that either, and link to the
-agency for the address.
+food businesses and planning applications, that means the postcode district only. Business pages show no more than that
+either, and link to the agency for the address. Planning is the exception for place: larger schemes are saved with a
+map point.
+
+## Planning
+
+`src/lib/collectors/planning.ts` decides what is written about: full or outline applications that PlanIt rates Medium
+or Large, leaving out works to a single home and requests about earlier permissions. Single homes that the council
+does not mark as householder applications are picked out by their wording, so check the list now and then.
+
+PlanIt asks for no more than one search a minute, and for a way to contact you: set the repository variable
+`PLANIT_CONTACT` to an address you are happy to send it. Some applications have no location, so they get no map.
 
 ## Road closures
 
@@ -84,6 +98,6 @@ an invented flood warning.
 
 - Accidents, and roadworks on local roads. Local works need Street Manager, which pushes about a million
   messages a month for England. We found no free feed of live accidents.
-- Rail, buses and planning.
+- Rail and buses.
 - Alerts when a source goes quiet (the Sources page only displays it).
 - The weekly email digest and more towns.

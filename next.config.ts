@@ -8,18 +8,20 @@ const nextConfig: NextConfig = {
   // Keys are globs, so each * stands for a [part] of the address.
   outputFileTracingIncludes: {
     // The front pages and Sources fall back to saved ratings too.
-    "/": ["./data/*/hygiene/*.json"],
-    "/*": ["./data/*/hygiene/*.json"],
+    "/": ["./data/*/hygiene/*.json", "./data/*/planning/*.json"],
+    "/*": ["./data/*/hygiene/*.json", "./data/*/planning/*.json"],
     "/*/council": ["./data/*/council/*.json"],
     "/*/sources": ["./data/*/collisions/*.json"],
     "/*/businesses/*": ["./data/*/hygiene/*.json"],
+    "/*/planning": ["./data/*/planning/*.json"],
+    "/*/planning/*": ["./data/*/planning/**/*.json"],
     "/*/roads": ["./data/*/collisions/*.json"],
     "/*/crime": ["./data/*/crime/*.json"],
     "/*/flooding": ["./data/*/{rivers,floods}/*.json"],
   },
   // Ashford was the only town at first, so its pages had no town in their addresses.
   redirects: () => [
-    { source: "/:section(council|flooding|food-hygiene|businesses|crime|roads|sources)/:rest*", destination: "/ashford/:section/:rest*", permanent: true },
+    { source: "/:section(council|planning|flooding|food-hygiene|businesses|crime|roads|sources)/:rest*", destination: "/ashford/:section/:rest*", permanent: true },
   ],
   turbopack: {
     rules: {

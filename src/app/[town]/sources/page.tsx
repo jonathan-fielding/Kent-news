@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { ArticleHead, Section } from "@/components/ui";
-import { collisionSource, sourceOf } from "@/lib/config";
+import { collisionSource, planningSource, sourceOf } from "@/lib/config";
 import { dateTime, shortDate } from "@/lib/format";
 import { healthOf } from "@/lib/health";
-import { getAll, getCollisionYears, getNow } from "@/lib/items";
+import { getAll, getCollisionYears, getNow, getPlanning } from "@/lib/items";
 import { areaFrom } from "@/lib/town";
 
 export const metadata: Metadata = { title: "Sources" };
@@ -12,13 +12,13 @@ const rules = [
   ["Open data", "Where a source uses the Open Government Licence, we republish it with attribution."],
   ["Council and police news", "We link to it. We don't copy text or images without permission."],
   ["Crime and collisions", "Totals only. Nothing is generated about identifiable people."],
-  ["Personal data", "We leave out full addresses, and names of planning applicants and objectors."],
+  ["Personal data", "We leave out full addresses, and names of planning applicants and objectors. We don't write about works to a single home."],
   ["Automation", "Headlines come from fixed templates filled with source data. No AI writes them."],
 ];
 
 export default async function Sources({ params }: PageProps<"/[town]/sources">) {
   const area = await areaFrom(params);
-  const [all, now, collisions] = await Promise.all([getAll(area), getNow(), getCollisionYears(area)]);
+  const [all, now, collisions, planning] = await Promise.all([getAll(area), getNow(), getCollisionYears(area), getPlanning(area)]);
   const newest = collisions.at(-1);
   const closures = sourceOf("road-closures", area);
   const rows = Object.values(all).map((result) => ({ result, source: sourceOf(result.source, area), health: healthOf(result, now) }));
@@ -66,6 +66,16 @@ export default async function Sources({ params }: PageProps<"/[town]/sources">) 
               <p className="text-base text-soft">Newest figures: {newest.provisional ? `January to June ${newest.year}, provisional` : newest.year}.</p>
               <div className="text-base text-soft"><p>{collisionSource.refresh}</p><p>{collisionSource.licence}</p></div>
             </div>}
+          </div>
+        </Section>
+        <Section title="Also used on the Planning page">
+          <div className="grid gap-x-8 gap-y-1 md:grid-cols-[1.4fr_1fr_1fr]">
+            <div>
+              <a href={planningSource.url} className="text-lg font-semibold underline-offset-4 hover:underline">{planningSource.name}</a>
+              <p className="text-base text-soft">{planningSource.publisher}. {planningSource.covers(area)}.</p>
+            </div>
+            <p className="text-base text-soft">{planning.length ? `Newest application received ${shortDate(planning[0].received)}.` : "Nothing saved yet."}</p>
+            <div className="text-base text-soft"><p>{planningSource.refresh}</p><p>{planningSource.licence}</p></div>
           </div>
         </Section>
         <Section title="How we use them">

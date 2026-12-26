@@ -1,5 +1,6 @@
 import { businessPath } from "./business";
 import { site, type Area } from "./config";
+import { applicationPath, headlineOf, newsDate, stateName, summaryOf, type Application } from "./planning";
 import { monthName, plural, shortDate } from "./format";
 import { previousMonth } from "./collectors/police";
 import { toSaved } from "./ratings";
@@ -7,7 +8,7 @@ import type { CrimeItem, FloodItem, HygieneItem, MeetingItem, RiverItem, SourceR
 
 export type Story = {
   id: string;
-  section: "Council" | "Flooding" | "Food hygiene" | "Crime";
+  section: "Council" | "Flooding" | "Food hygiene" | "Crime" | "Planning";
   href: string;
   /** The towns it is about. None means the whole county. */
   towns: Area[];
@@ -27,6 +28,7 @@ type Feeds = {
   rivers: SourceResult<RiverItem>;
   hygiene: SourceResult<HygieneItem>;
   crime: SourceResult<CrimeItem>;
+  planning: Application[];
 };
 
 /** What a flood story is about, and where to read more. */
@@ -186,26 +188,50 @@ function councilStory({ area, meetings }: Feeds): Story | null {
   };
 }
 
+/** How long an application or decision stays on a front page. */
+const NEWS_DAYS = 21;
+const isNews = (a: Application, now: string) => Date.parse(now) - Date.parse(newsDate(a)) < NEWS_DAYS * 86_400_000;
+/** Large schemes first, then the newest. */
+const planningNews = ({ planning }: Feeds, now: string) => planning.filter((a) => isNews(a, now))
+  .sort((a, b) => Number(b.size === "Large") - Number(a.size === "Large") || newsDate(b).localeCompare(newsDate(a)));
+
+const planningStories = (feeds: Feeds, now: string): Story[] => planningNews(feeds, now).slice(0, 2).map((a) => ({
+  id: `planning:${feeds.area.slug}:${a.id}`,
+  section: "Planning",
+  href: applicationPath(feeds.area.slug, a),
+  towns: [feeds.area],
+  headline: headlineOf(a),
+  standfirst: [
+    `${stateName(a.state)}.`,
+    a.district ? `The site is in ${a.district}.` : "",
+    a.location ? "See it on a map." : "",
+  ].filter(Boolean).join(" "),
+  dateline: a.decided ? `Decided ${shortDate(a.decided)}` : `Received ${shortDate(a.received)}`,
+  weight: a.size === "Large" ? 70 : 45,
+  sample: false,
+}));
+
 /** Stories about one town only. */
-const townStories = (feeds: Feeds) => [crimeStory(feeds), hygieneStory(feeds), councilStory(feeds)];
+const townStories = (feeds: Feeds, now: string) => [crimeStory(feeds), hygieneStory(feeds), councilStory(feeds), ...planningStories(feeds, now)];
 
 const byWeight = (stories: (Story | null)[]) =>
   stories.filter((s): s is Story => s !== null).sort((a, b) => b.weight - a.weight);
 
-export const buildStories = (feeds: Feeds): Story[] => byWeight([townFloodStory(feeds), ...townStories(feeds)]);
+export const buildStories = (feeds: Feeds, now: string): Story[] => byWeight([townFloodStory(feeds), ...townStories(feeds, now)]);
 
 /** Every town's stories together. Towns take turns by day to come first among stories of equal weight. */
 export function buildCountyStories(feeds: Feeds[], now: string): Story[] {
   const first = Math.floor(Date.parse(now) / 86_400_000) % feeds.length;
   const turns = [...feeds.slice(first), ...feeds.slice(0, first)];
-  return byWeight([countyFloodStory(feeds), ...turns.flatMap(townStories)]);
+  return byWeight([countyFloodStory(feeds), ...turns.flatMap((f) => townStories(f, now))]);
 }
 
 export type Update = { id: string; date: string; section: string; text: string; link: string; /** As for a story. */ towns: Area[] };
 
-function updatesOf({ area, meetings, floods, hygiene }: Feeds, ratings: number): Update[] {
+function updatesOf({ area, meetings, floods, hygiene, planning }: Feeds, ratings: number): Update[] {
   const towns = [area];
   return [
+    ...[...planning].sort((a, b) => newsDate(b).localeCompare(newsDate(a))).slice(0, 3).map((a) => ({ id: `${area.slug}:planning:${a.id}`, date: newsDate(a), section: "Planning", text: `${stateName(a.state)}: ${summaryOf(a, 60)}`, link: applicationPath(area.slug, a), towns })),
     ...floods.items.map((f) => ({ id: f.id, date: f.date, section: "Flooding", text: `${f.title}: ${f.details.severity.toLowerCase()}`, link: f.link, towns: f.details.local ? towns : [] })),
     ...meetings.items.filter((m) => !isUpcoming(m, meetings.checkedAt)).map((m) => ({ id: `${area.slug}:${m.id}`, date: m.date, section: "Council", text: `${m.details.committee}: ${m.details.document === "Meeting" ? "agenda and papers" : `${m.details.document.toLowerCase()} published`}`, link: m.link, towns })),
     ...hygiene.items.slice(0, ratings).map((h) => ({ id: `${area.slug}:${h.id}`, date: h.date, section: "Food hygiene", text: h.title, link: businessPath(area.slug, toSaved(h)), towns })),

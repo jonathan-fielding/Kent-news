@@ -8,6 +8,8 @@ import { collectHygiene, savedHygiene } from "./collectors/hygiene";
 import { collectCrime } from "./collectors/police";
 import { collectRivers } from "./collectors/rivers";
 import { areas, type Area } from "./config";
+import type { Application } from "./planning";
+import { readApplications, readSiteMap } from "./planning-store";
 import { readCollisionYears, readCrimeMonths, readNotices, summariseRivers } from "./history";
 import { readInspections, readRatingChanges } from "./ratings";
 import { sampleClosures, sampleCrime, sampleFloods, sampleHygiene, sampleMeetings, sampleRivers } from "./sample";
@@ -93,6 +95,16 @@ export async function getInspections(area: Area) {
   "use cache";
   cacheLife("max");
   return readInspections(area);
+}
+export async function getPlanning(area: Area) {
+  "use cache";
+  cacheLife("max");
+  return readApplications(area);
+}
+export async function getSiteMap(area: Area, application: Application) {
+  "use cache";
+  cacheLife("max");
+  return readSiteMap(area, application);
 }
 export async function getCrime(area: Area) {
   "use cache";
