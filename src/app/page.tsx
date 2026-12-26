@@ -1,7 +1,9 @@
 import { Shell } from "@/components/shell";
+import { ArticleList } from "@/components/article-list";
 import { Latest, Lead, OtherPublishers, StoryCard } from "@/components/story";
+import { Section } from "@/components/ui";
 import { areas, linkOuts } from "@/lib/config";
-import { getAll, getNow } from "@/lib/items";
+import { getAll, getArticles, getNow } from "@/lib/items";
 import { buildCountyStories, latestCountyUpdates } from "@/lib/stories";
 
 /** Every town's news together. */
@@ -19,6 +21,12 @@ export default async function Home() {
         </div>
         <Latest updates={updates} sample={updatesAreSample} tags />
       </div>
+      <div className="gutter pb-10">
+        <Section title="Latest news" href="/news">
+          <div className="max-w-3xl"><ArticleList articles={(await getArticles()).slice(0, 6)} /></div>
+        </Section>
+      </div>
+
       <OtherPublishers links={linkOuts(areas)} />
     </Shell>
   );

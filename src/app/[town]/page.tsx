@@ -1,9 +1,10 @@
 import { HygieneRows } from "@/components/hygiene-list";
+import { ArticleList, forTown } from "@/components/article-list";
 import { Latest, Lead, OtherPublishers, StoryCard } from "@/components/story";
 import { CrimeBars, MeetingList, Provenance, RiverGauges, Section, Unavailable } from "@/components/ui";
 import { linkOuts } from "@/lib/config";
 import { monthName } from "@/lib/format";
-import { getAll, getNow } from "@/lib/items";
+import { getAll, getArticles, getNow } from "@/lib/items";
 import { toSaved } from "@/lib/ratings";
 import { areaFrom } from "@/lib/town";
 import { buildStories, latestUpdates } from "@/lib/stories";
@@ -55,6 +56,12 @@ export default async function TownHome({ params }: PageProps<"/[town]">) {
             <Provenance result={rivers} />
           </Section>
         </div>
+      </div>
+
+      <div className="gutter pb-10">
+        <Section title="Latest news" href={`/${area.slug}/news`}>
+          <div className="max-w-3xl"><ArticleList articles={(forTown(await getArticles(), area.slug)).slice(0, 6)} /></div>
+        </Section>
       </div>
 
       <OtherPublishers links={linkOuts([area])} />

@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 
 const links = [
   ["", "Overview"],
+  ["/news", "News"],
   ["/council", "Council"],
   ["/flooding", "Flooding"],
   ["/food-hygiene", "Food hygiene"],

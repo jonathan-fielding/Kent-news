@@ -32,6 +32,24 @@ Canterbury's council uses Qualigraf, which has no feed or documented API. We rea
 page does, so it could change without notice. It gives the date of each meeting but not when papers were published, so
 those pages list meetings instead.
 
+## Articles
+
+`npm run collect` also writes a news article for anything new in `data/`, saved in `data/articles/<YYYY-MM>.json` and
+shown under `/news`. `npm run articles` does the same without fetching. The wording is fixed sentences in
+`src/lib/articles.ts`, with no AI-written text.
+
+| New data | Article |
+| --- | --- |
+| Council paper, or a meeting that has been held | One each. A Modern.gov "issue" published with its decision is left out |
+| Month of crime figures | One per town |
+| Year of collision figures | One per town, final figures only |
+| Flood notices | One per day and severity, leaving out places reported in the past three days |
+| Hygiene ratings | A round-up per town for each finished week. Low scorers are never named |
+
+An article is never rewritten. If the police or the Department for Transport revise a figure, it gains a correction.
+The first run goes back 90 days for council papers and flood notices, and only as far as the newest month and year
+for crime and collisions.
+
 ## Adding a town
 
 1. Add an entry to `areas` in `src/lib/config.ts`.

@@ -13,7 +13,11 @@ export function Header({ area }: { area?: Area }) {
           <TownPicker towns={areas.map(({ slug, name }) => ({ slug, name }))} county={site.county} current={area?.slug} />
         </div>
         <ThemeToggle className="xl:order-last" />
-        {area ? <NavLinks town={area.slug} /> : <div className="pb-3 max-xl:basis-full" />}
+        {area ? <NavLinks town={area.slug} /> : (
+          <nav aria-label="Sections" className="-mx-3 flex max-xl:basis-full">
+            <Link href="/news" className="px-3 py-2.5 text-base font-medium underline-offset-8 hover:underline">News</Link>
+          </nav>
+        )}
       </div>
     </header>
   );

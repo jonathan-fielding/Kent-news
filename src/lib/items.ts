@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife } from "next/cache";
 import { readArchive } from "./archive";
+import { readArticles } from "./articles";
 import { collectClosures } from "./collectors/closures";
 import { collectCommittees } from "./collectors/committees";
 import { collectFloods } from "./collectors/floods";
@@ -93,6 +94,12 @@ export async function getInspections(area: Area) {
   "use cache";
   cacheLife("max");
   return readInspections(area);
+}
+/** Written when data is collected, so they only change when a new commit deploys. */
+export async function getArticles() {
+  "use cache";
+  cacheLife("max");
+  return readArticles();
 }
 export async function getCrime(area: Area) {
   "use cache";

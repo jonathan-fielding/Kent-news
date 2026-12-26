@@ -1,5 +1,6 @@
 /** Saves new data to data/. Usage: npm run collect -- [council papers since, as YYYY-MM-DD] */
 import { addToArchive } from "../src/lib/archive";
+import { writeArticles } from "../src/lib/articles";
 import { collectCommittees } from "../src/lib/collectors/committees";
 import { collectHygiene } from "../src/lib/collectors/hygiene";
 import { collectCollisionYears } from "../src/lib/collectors/collisions";
@@ -57,6 +58,9 @@ async function main() {
       }
     }));
   }
+  // After every source, so the articles report all that was saved.
+  const { added, corrected } = await writeArticles();
+  console.log(`articles: ${added} new, ${corrected} corrected`);
 }
 
 main().catch((error) => {

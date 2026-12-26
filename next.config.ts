@@ -8,8 +8,11 @@ const nextConfig: NextConfig = {
   // Keys are globs, so each * stands for a [part] of the address.
   outputFileTracingIncludes: {
     // The front pages and Sources fall back to saved ratings too.
-    "/": ["./data/*/hygiene/*.json"],
-    "/*": ["./data/*/hygiene/*.json"],
+    "/": ["./data/*/hygiene/*.json", "./data/articles/*.json"],
+    "/news": ["./data/articles/*.json"],
+    "/news/*": ["./data/articles/*.json"],
+    "/*/news": ["./data/articles/*.json"],
+    "/*": ["./data/*/hygiene/*.json", "./data/articles/*.json"],
     "/*/council": ["./data/*/council/*.json"],
     "/*/sources": ["./data/*/collisions/*.json"],
     "/*/businesses/*": ["./data/*/hygiene/*.json"],
