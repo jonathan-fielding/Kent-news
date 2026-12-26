@@ -1,6 +1,6 @@
 import type { SourceId } from "./types";
 
-export const site = { name: "Kent News" };
+export const site = { name: "Kent Pulse" };
 
 /** Everything specific to one town. Add another object to cover another town. */
 export const area = {
