@@ -23,7 +23,7 @@ Each source has a collector in `src/lib/collectors`. Every collector returns the
 | Sources | Health, refresh schedule and licence for each source |
 
 The site is arranged by section and place. Each section has a page for the whole county, such as `/crime`, and one for
-each town, such as `/canterbury/crime`, with its stories above its data. The header switches between places. The front
+each town, such as `/canterbury/crime`, with its stories above its data. The place's name in the header switches between places. The front
 pages, `/` and `/<town>`, are built from the articles, newest first. Flood notices in force show above it, from the live source. Addresses from before there was a second town,
 such as `/sources`, go to Ashford.
 
