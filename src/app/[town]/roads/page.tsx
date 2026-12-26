@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SectionStories } from "@/components/section-stories";
 import { ClosureList } from "@/components/closure-list";
 import { ClosureMap } from "@/components/closure-map";
 import { ArticleHead, Provenance, Section, Unavailable } from "@/components/ui";
@@ -60,6 +61,7 @@ export default async function Roads({ params }: PageProps<"/[town]/roads">) {
     return (
       <>
         {head}
+        <SectionStories section="Roads" area={area} />
         <div className="gutter grid gap-14 py-12"><PlannedClosures area={area} /><p className="bg-wash p-4">Collision figures are unavailable right now.</p><RightNow area={area} /></div>
       </>
     );
@@ -76,6 +78,7 @@ export default async function Roads({ params }: PageProps<"/[town]/roads">) {
   return (
     <>
       {head}
+      <SectionStories section="Roads" area={area} />
       <div className="gutter grid gap-14 py-12 lg:grid-cols-[2fr_1fr]">
         <div className="grid min-w-0 content-start gap-14">
           <PlannedClosures area={area} />

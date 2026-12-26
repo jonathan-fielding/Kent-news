@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SectionStories } from "@/components/section-stories";
 import { ArticleHead, FloodList, Provenance, RiverGauges, Section, Unavailable } from "@/components/ui";
 import { getFloods, getNotices, getRiverHistory, getRivers } from "@/lib/items";
 import { areaFrom } from "@/lib/town";
@@ -78,6 +79,7 @@ export default async function Flooding({ params }: PageProps<"/[town]/flooding">
           </Section>
         )}
       </div>
+      <div className="pb-12"><SectionStories section="Flooding" area={area} /></div>
     </>
   );
 }

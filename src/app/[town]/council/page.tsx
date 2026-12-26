@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { SectionStories } from "@/components/section-stories";
 import { ArticleHead, MeetingList, Provenance, Section, Unavailable } from "@/components/ui";
 import { monthName } from "@/lib/format";
 import { getMeetingArchive, getMeetings } from "@/lib/items";
-import { isUpcoming } from "@/lib/stories";
+import { isUpcoming } from "@/lib/meetings";
 import { areaFrom } from "@/lib/town";
 
 export const metadata: Metadata = { title: "Council" };
@@ -22,6 +23,7 @@ export default async function Council({ params }: PageProps<"/[town]/council">) 
         {dated ? <>Agendas, minutes and decisions from {publisher}&apos;s committees. Links open the council&apos;s own papers.</>
           : <>Meetings of {publisher}&apos;s committees. Links open the council&apos;s own agenda and papers for each one.</>}
       </ArticleHead>
+      <SectionStories section="Council" area={area} />
       <div className="gutter grid gap-14 py-12 lg:grid-cols-[2fr_1fr]">
         <div className="grid content-start gap-14">
           {!dated && meetings.status !== "unavailable" && (

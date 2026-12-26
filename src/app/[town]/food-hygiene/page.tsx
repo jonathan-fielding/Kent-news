@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { SectionStories } from "@/components/section-stories";
 import { HygieneExplorer, RatingChanges } from "@/components/hygiene-list";
 import { ArticleHead, Provenance, Section, Unavailable } from "@/components/ui";
 import { getHygiene, getRatingChanges } from "@/lib/items";
@@ -18,10 +20,12 @@ export default async function FoodHygiene({ params }: PageProps<"/[town]/food-hy
         Inspection scores for places serving or selling food in the {area.council}. Ratings run from 0 (urgent improvement needed) to 5 (very good). They describe the day of the inspection, and a
         business may have improved since.
       </ArticleHead>
+      <SectionStories section="Food hygiene" area={area} />
       <div className="gutter grid gap-14 py-12 lg:grid-cols-[2fr_1fr]">
         <Section title="Find a business">
           {hygiene.status === "unavailable" ? <Unavailable result={hygiene} /> : <HygieneExplorer town={area.slug} items={hygiene.items.map(toSaved)} />}
           <Provenance result={hygiene} />
+          <p className="mt-4"><Link className="font-semibold text-kent-ink underline underline-offset-4" href={`/${area.slug}/businesses`}>Business directory</Link></p>
         </Section>
         <div className="grid content-start gap-14">
           {counts && total > 0 && (

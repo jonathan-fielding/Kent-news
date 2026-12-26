@@ -22,11 +22,11 @@ Each source has a collector in `src/lib/collectors`. Every collector returns the
 | Roads | National Highways planned closures, Department for Transport collision statistics |
 | Sources | Health, refresh schedule and licence for each source |
 
-Every page is under its town, such as `/canterbury/crime`, and the town's name in the header switches between them.
-`/` mixes the news from every town, with tags showing which towns each story is about. Flood stories cover the whole
-county, so they appear once, tagged with the towns they affect, or "Kent" if they affect none of ours. When stories
-matter equally, the towns take turns by day to come first. Addresses from before there was a second town, such as
-`/crime`, go to Ashford.
+The site is arranged by section and place. Each section has a page for the whole county, such as `/crime`, and one for
+each town, such as `/canterbury/crime`, with its stories above its data. The header switches between places. The front
+pages, `/` and `/<town>`, are built from the articles: a recent flood story leads, or else the newest story that isn't a
+council paper. Flood notices in force show above it, from the live source. Addresses from before there was a second town,
+such as `/sources`, go to Ashford.
 
 Canterbury's council uses Qualigraf, which has no feed or documented API. We read the same public list its calendar
 page does, so it could change without notice. It gives the date of each meeting but not when papers were published, so

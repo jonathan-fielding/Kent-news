@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SectionStories } from "@/components/section-stories";
 import { CrimeMonths } from "@/components/crime-months";
 import { ArticleHead, CrimeBars, Provenance, Section, Unavailable } from "@/components/ui";
 import { previousMonth } from "@/lib/collectors/police";
@@ -21,6 +22,7 @@ export default async function Crime({ params }: PageProps<"/[town]/crime">) {
     return (
       <>
         {head}
+        <SectionStories section="Crime" area={area} />
         <div className="gutter grid gap-14 py-12"><Unavailable result={crime} /><CrimeMonths area={area} months={months} /></div>
       </>
     );
@@ -30,6 +32,7 @@ export default async function Crime({ params }: PageProps<"/[town]/crime">) {
   return (
     <>
       {head}
+      <SectionStories section="Crime" area={area} />
       <div className="gutter grid gap-14 py-12 lg:grid-cols-[2fr_1fr]">
         <div className="grid min-w-0 content-start gap-14">
           <Section title="By type">
