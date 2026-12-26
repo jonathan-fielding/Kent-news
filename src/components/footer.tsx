@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { Fragment } from "react";
 import { areas, site, type Area } from "@/lib/config";
 
-export function Footer({ area = areas[0] }: { area?: Area }) {
+export function Footer({ area }: { area?: Area }) {
   return (
     <footer className="gutter bg-field py-10 text-base text-white">
       <div className="grid gap-6 md:grid-cols-2">
@@ -15,7 +16,11 @@ export function Footer({ area = areas[0] }: { area?: Area }) {
             Open Government Licence v3.0
           </a>
           . Uses Environment Agency flood and river level data from the real-time data API (Beta).{" "}
-          <Link className="underline" href={`/${area.slug}/sources`}>All sources</Link>.{" "}
+          {(area ? [area] : areas).map((a) => (
+            <Fragment key={a.slug}>
+              <Link className="underline" href={`/${a.slug}/sources`}>{area ? "All sources" : `Sources for ${a.name}`}</Link>.{" "}
+            </Fragment>
+          ))}
           <Link className="underline" href="/privacy">Privacy</Link>
         </p>
       </div>

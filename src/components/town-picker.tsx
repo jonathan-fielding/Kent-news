@@ -3,13 +3,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
 
-/** The town's name, which opens a list of the others. Built on <details>, so it works before scripts load. */
-export function TownPicker({ towns, current }: { towns: { slug: string; name: string }[]; current?: string }) {
+const item = "block px-4 py-2 hover:bg-wash aria-[current=true]:font-bold";
+
+/** The town's name, which opens a list of the others and the whole county. Built on <details>, so it works before scripts load. */
+export function TownPicker({ towns, county, current }: { towns: { slug: string; name: string }[]; county: string; current?: string }) {
   const menu = useRef<HTMLDetailsElement>(null);
   // Stay in the same section. A business belongs to one town, so its page leads to the directory.
-  const section = usePathname().split("/")[2];
+  const path = usePathname();
+  const section = path.split("/")[2];
+  const home = path === "/";
+  const all = `All ${county}`;
   const close = () => { if (menu.current) menu.current.open = false; };
-  const name = towns.find((t) => t.slug === current)?.name;
+  const name = towns.find((t) => t.slug === current)?.name ?? (home ? all : undefined);
   return (
     <details
       ref={menu} className="group relative"
@@ -26,11 +31,14 @@ export function TownPicker({ towns, current }: { towns: { slug: string; name: st
       </summary>
       {/* Focusable, so a press inside it does not count as leaving. */}
       <ul tabIndex={-1} className="absolute top-full left-0 z-20 min-w-48 border border-line bg-paper py-1 text-lg tracking-normal text-ink shadow-lg">
+        <li>
+          <Link href="/" onClick={close} aria-current={home ? "true" : undefined} className={item}>{all}</Link>
+        </li>
         {towns.map((t) => (
           <li key={t.slug}>
             <Link
               href={`/${t.slug}${current && section ? `/${section}` : ""}`} onClick={close} aria-current={t.slug === current ? "true" : undefined}
-              className="block px-4 py-2 hover:bg-wash aria-[current=true]:font-bold"
+              className={item}
             >
               {t.name}
             </Link>

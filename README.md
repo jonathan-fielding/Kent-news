@@ -23,7 +23,10 @@ Each source has a collector in `src/lib/collectors`. Every collector returns the
 | Sources | Health, refresh schedule and licence for each source |
 
 Every page is under its town, such as `/canterbury/crime`, and the town's name in the header switches between them.
-`/` goes to Ashford, and so do addresses from before there was a second town.
+`/` mixes the news from every town, with tags showing which towns each story is about. Flood stories cover the whole
+county, so they appear once, tagged with the towns they affect, or "Kent" if they affect none of ours. When stories
+matter equally, the towns take turns by day to come first. Addresses from before there was a second town, such as
+`/crime`, go to Ashford.
 
 Canterbury's council uses Qualigraf, which has no feed or documented API. We read the same public list its calendar
 page does, so it could change without notice. It gives the date of each meeting but not when papers were published, so
