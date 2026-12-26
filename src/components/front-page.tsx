@@ -7,8 +7,6 @@ import type { FloodItem, SourceResult } from "@/lib/types";
 import { ArticleCard, ArticleList, LeadArticle } from "./article-list";
 import { Section, SampleTag } from "./ui";
 
-const DAY = 86_400_000;
-
 /** Removes and returns the first few that match. */
 function take(from: Article[], count: number, match: (a: Article) => boolean = () => true) {
   const found = from.filter(match).slice(0, count);
@@ -16,17 +14,11 @@ function take(from: Article[], count: number, match: (a: Article) => boolean = (
   return found;
 }
 
-/**
- * A recent flood article leads. Otherwise council papers, which are frequent and short, give way to other news, as long
- * as it is from the past month.
- */
-export function arrange(articles: Article[], now: string) {
+/** Newest first: the lead, then the cards, then "Latest". Each section's block carries on from there. */
+export function arrange(articles: Article[]) {
   const rest = [...articles];
-  const notCouncil = (a: Article) => a.section !== "Council" && Date.parse(now) - Date.parse(a.published) < 30 * DAY;
-  const recentFlood = (a: Article) => a.section === "Flooding" && Date.parse(now) - Date.parse(a.published) < 2 * DAY;
-  const [lead] = [recentFlood, notCouncil, () => true].reduce<Article[]>((found, match) => found.length ? found : take(rest, 1, match), []);
-  const cards = take(rest, 3, notCouncil);
-  cards.push(...take(rest, 3 - cards.length));
+  const [lead] = take(rest, 1);
+  const cards = take(rest, 3);
   const latest = take(rest, 5);
   const blocks = sections.map((s) => ({ ...s, articles: take(rest, 4, (a) => a.section === s.section) })).filter((b) => b.articles.length);
   return { lead, cards, latest, blocks };
@@ -48,11 +40,11 @@ function FloodBanner({ floods, county, href }: { floods: SourceResult<FloodItem>
 }
 
 /** The news for a town, or for the whole county without `area`. */
-export function FrontPage({ articles, now, floods, county, area }: {
-  articles: Article[]; now: string; floods: SourceResult<FloodItem>; county: string; area?: Area;
+export function FrontPage({ articles, floods, county, area }: {
+  articles: Article[]; floods: SourceResult<FloodItem>; county: string; area?: Area;
 }) {
   const base = area ? `/${area.slug}` : "";
-  const { lead, cards, latest, blocks } = arrange(articles, now);
+  const { lead, cards, latest, blocks } = arrange(articles);
   return (
     <>
       <FloodBanner floods={floods} county={county} href={`${base}/flooding`} />
