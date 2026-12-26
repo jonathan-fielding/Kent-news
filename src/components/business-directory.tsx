@@ -9,7 +9,7 @@ import { HygieneRows } from "./hygiene-list";
 const BATCH = 50;
 
 /** Expects items in the order to list them. */
-export function BusinessDirectory({ town, items }: { town: string; items: SavedRating[] }) {
+export function BusinessDirectory({ town, items }: { town?: string; items: SavedRating[] }) {
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState("");
   const [limit, setLimit] = useState(BATCH);

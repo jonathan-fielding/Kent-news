@@ -3,7 +3,11 @@ import type { Area } from "./config";
 import type { HygieneItem } from "./types";
 
 /** `id` is the Food Standards Agency's own number for the business. */
-export type SavedRating = { id: string; business: string; kind: string; locality: string; date: string; rating: string };
+export type SavedRating = {
+  id: string; business: string; kind: string; locality: string; date: string; rating: string;
+  /** The town's slug, set on pages that list several. Not saved. */
+  town?: string;
+};
 export type RatingChange = SavedRating & {
   previousRating: string;
   previousDate: string;

@@ -21,7 +21,7 @@ export function Footer({ area }: { area?: Area }) {
         <Column title="Sections" links={[{ href: base || "/", name: "News" }, ...sections.map((s) => ({ href: `${base}/${s.path}`, name: s.label }))]} />
         <Column title="Places" links={[{ href: "/", name: `All ${site.county}` }, ...areas.map((a) => ({ href: `/${a.slug}`, name: a.name }))]} />
         <Column title="About" links={[
-          ...(area ? [area] : areas).map((a) => ({ href: `/${a.slug}/sources`, name: area ? "All sources" : `Sources for ${a.name}` })),
+          { href: `${base}/sources`, name: "All sources" },
           { href: "/privacy", name: "Privacy" },
         ]} />
       </div>
