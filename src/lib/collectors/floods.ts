@@ -1,4 +1,4 @@
-import { area, sources } from "../config";
+import { sourceOf, type Area } from "../config";
 import { getJson } from "../http";
 import type { FloodItem } from "../types";
 
@@ -15,7 +15,8 @@ export type FloodResponse = {
   }[];
 };
 
-export function parseFloods(data: FloodResponse): FloodItem[] {
+export function parseFloods(area: Area, data: FloodResponse): FloodItem[] {
+  const { licence } = sourceOf("ea-floods", area);
   return data.items.map((f) => {
     const water = f.floodArea?.riverOrSea ?? "";
     const text = `${f.description} ${water}`.toLowerCase();
@@ -29,7 +30,7 @@ export function parseFloods(data: FloodResponse): FloodItem[] {
       link: f.floodAreaID
         ? `https://check-for-flooding.service.gov.uk/target-area/${encodeURIComponent(f.floodAreaID)}`
         : "https://check-for-flooding.service.gov.uk/",
-      licence: sources["ea-floods"].licence,
+      licence,
       details: {
         level: f.severityLevel,
         severity: f.severity,
@@ -43,8 +44,8 @@ export function parseFloods(data: FloodResponse): FloodItem[] {
     b.date.localeCompare(a.date));
 }
 
-export const collectFloods = async () => ({
-  items: parseFloods(await getJson<FloodResponse>(
+export const collectFloods = async (area: Area) => ({
+  items: parseFloods(area, await getJson<FloodResponse>(
     `https://environment.data.gov.uk/flood-monitoring/id/floods?county=${encodeURIComponent(area.county)}`,
   )),
 });

@@ -1,4 +1,4 @@
-import { area, sources } from "../config";
+import { sourceOf, type Area } from "../config";
 import { getJson } from "../http";
 import type { RiverItem } from "../types";
 
@@ -13,13 +13,14 @@ type Station = {
 };
 type Reading = { dateTime: string; value: number; measure: string };
 
-export function toRiver(station: Station, reading: Reading | undefined): RiverItem[] {
+export function toRiver(area: Area, station: Station, reading: Reading | undefined): RiverItem[] {
   const low = station.stageScale?.typicalRangeLow;
   const high = station.stageScale?.typicalRangeHigh;
   if (!reading || !station.riverName || low === undefined || high === undefined) return [];
   const river = station.riverName.replace(/\s+Trib\b.*$/i, "");
-  const place = station.label.replace(/\s+Upstream$/i, "");
+  const place = station.label.replace(/\s+(Upstream|River Level)$/i, "").replace(/([a-z])([A-Z])/g, "$1 $2");
   const level = reading.value;
+  const source = sourceOf("ea-rivers", area);
   return [{
     id: `river:${station.stationReference}`,
     source: "ea-rivers",
@@ -29,8 +30,8 @@ export function toRiver(station: Station, reading: Reading | undefined): RiverIt
     title: river === place ? river : `${river} at ${place}`,
     link: station.RLOIid
       ? `https://check-for-flooding.service.gov.uk/station/${station.RLOIid}`
-      : sources["ea-rivers"].url,
-    licence: sources["ea-rivers"].licence,
+      : source.url,
+    licence: source.licence,
     details: {
       river, place, level, typicalLow: low, typicalHigh: high,
       state: level > high ? "Above usual" : level < low ? "Below usual" : "Usual",
@@ -38,20 +39,21 @@ export function toRiver(station: Station, reading: Reading | undefined): RiverIt
   }];
 }
 
-async function gauges() {
+async function gauges(area: Area) {
   const { items } = await getJson<{ items: Station[] }>(
     `${API}/id/stations?lat=${area.lat}&long=${area.lng}&dist=10&parameter=level&_view=full`);
-  return items.filter((s) => s.riverName && s.stageScale?.typicalRangeHigh !== undefined);
+  // Boreholes are listed too, under a "river" called Groundwater Level.
+  return items.filter((s) => s.riverName && !/^groundwater/i.test(s.riverName) && s.stageScale?.typicalRangeHigh !== undefined);
 }
 
 export type RiverDay = { gauge: string; name: string; date: string; low: number; average: number; high: number; readings: number };
 
 /** One row per finished day (UTC). Today is left out until it is over. */
-export function summariseDays(station: Station, readings: Reading[], today: string): RiverDay[] {
+export function summariseDays(area: Area, station: Station, readings: Reading[], today: string): RiverDay[] {
   const days = new Map<string, number[]>();
   let name = station.label;
   for (const r of readings) {
-    const [river] = toRiver(station, r);
+    const [river] = toRiver(area, station, r);
     const date = r.dateTime.slice(0, 10);
     if (!river || !Number.isFinite(r.value) || date >= today) continue;
     name = river.title;
@@ -67,9 +69,9 @@ export function summariseDays(station: Station, readings: Reading[], today: stri
 }
 
 /** The API keeps about a month of readings, so a gauge with nothing saved starts from there. */
-export async function collectRiverDays(newestSaved: Map<string, string>): Promise<RiverDay[]> {
+export async function collectRiverDays(area: Area, newestSaved: Map<string, string>): Promise<RiverDay[]> {
   const today = new Date().toISOString().slice(0, 10);
-  const usable = await gauges();
+  const usable = await gauges(area);
   const results = await Promise.allSettled(usable.map(async (s) => {
     const newest = newestSaved.get(s.stationReference);
     // Go back over the last two saved days, in case readings arrived late.
@@ -77,7 +79,7 @@ export async function collectRiverDays(newestSaved: Map<string, string>): Promis
     const { items } = await getJson<{ items: Reading[] }>(
       `${API}/id/stations/${encodeURIComponent(s.stationReference)}/readings?parameter=level&since=${since}T00:00:00Z&_limit=10000`,
       undefined, 90_000);
-    return summariseDays(s, items.filter((r) => r.measure.endsWith("mASD")), today);
+    return summariseDays(area, s, items.filter((r) => r.measure.endsWith("mASD")), today);
   }));
   results.forEach((r, i) => {
     if (r.status === "rejected") console.warn(`[rivers] ${usable[i].stationReference}: ${r.reason}`);
@@ -86,14 +88,14 @@ export async function collectRiverDays(newestSaved: Map<string, string>): Promis
   return results.flatMap((r) => (r.status === "fulfilled" ? r.value : []));
 }
 
-export async function collectRivers() {
-  const usable = await gauges();
+export async function collectRivers(area: Area) {
+  const usable = await gauges(area);
   const rivers = await Promise.all(usable.map(async (s) => {
     try {
       const { items } = await getJson<{ items: Reading[] }>(
         `${API}/data/readings?latest&parameter=level&stationReference=${encodeURIComponent(s.stationReference)}`);
       // Typical ranges are on the gauge's own scale (mASD), not above sea level.
-      return toRiver(s, items.find((r) => r.measure.endsWith("mASD")));
+      return toRiver(area, s, items.find((r) => r.measure.endsWith("mASD")));
     } catch {
       return []; // One broken gauge should not hide the others.
     }

@@ -1,5 +1,5 @@
-import { area } from "@/lib/config";
-import { background, placeMarkers, position } from "@/lib/map";
+import type { Area } from "@/lib/config";
+import { backgroundOf, placeMarkers, position } from "@/lib/map";
 import type { ClosureItem } from "@/lib/types";
 
 /** Solid for a closed road, outlined for closed lanes, so they differ by more than colour. */
@@ -17,8 +17,9 @@ const line = { fill: "none", strokeLinejoin: "round", strokeLinecap: "round", ve
 const halo = Array(4).fill("0 0 3px var(--wash)").join(", ");
 
 /** The list below it holds the same facts, so the map is one image to a screen reader. */
-export function ClosureMap({ items }: { items: ClosureItem[] }) {
-  const markers = placeMarkers(items);
+export function ClosureMap({ area, items }: { area: Area; items: ClosureItem[] }) {
+  const background = backgroundOf(area);
+  const markers = placeMarkers(background, items);
   const { view, sea, a, primary, motorway, towns, roads } = background;
   return (
     <figure className="mb-6">
@@ -38,15 +39,15 @@ export function ClosureMap({ items }: { items: ClosureItem[] }) {
           ))}
         </svg>
         {roads.map((r) => (
-          <span key={r.name} aria-hidden style={position([r.x, r.y])}
+          <span key={r.name} aria-hidden style={position(background, [r.x, r.y])}
             className="absolute -translate-1/2 bg-paper px-1 text-[0.6875rem] leading-tight font-semibold text-soft">{r.name}</span>
         ))}
         {towns.map((t) => (
-          <span key={t.name} aria-hidden style={{ ...position([t.x, t.y]), textShadow: halo }}
+          <span key={t.name} aria-hidden style={{ ...position(background, [t.x, t.y]), textShadow: halo }}
             className={`absolute -translate-1/2 whitespace-nowrap ${t.name === area.name ? "text-base font-bold" : "text-xs sm:text-sm"}`}>{t.name}</span>
         ))}
         {markers.map(({ at }, i) => (
-          <span key={items[i].id} className="absolute -translate-1/2" style={position(at)}><Marker number={i + 1} closed={items[i].details.closed} /></span>
+          <span key={items[i].id} className="absolute -translate-1/2" style={position(background, at)}><Marker number={i + 1} closed={items[i].details.closed} /></span>
         ))}
       </div>
       <figcaption className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-soft">

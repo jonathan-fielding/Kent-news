@@ -1,4 +1,4 @@
-import { area, sources } from "../config";
+import { sourceOf, type Area } from "../config";
 import { request } from "../http";
 import { toMap } from "../map";
 import type { ClosureItem, Point } from "../types";
@@ -28,11 +28,11 @@ function valuesOf(node: unknown, key: string): string[] {
 }
 
 /** Turns "lat lng lat lng …" into points on the map. */
-function pointsOf(line: string): Point[] {
+function pointsOf(area: Area, line: string): Point[] {
   const n = line.split(/[\s,]+/).map(Number);
   const points: Point[] = [];
   for (let i = 0; i + 1 < n.length; i += 2) {
-    const [x, y] = toMap(n[i], n[i + 1]);
+    const [x, y] = toMap(area, n[i], n[i + 1]);
     const last = points.at(-1);
     if (!last || last[0] !== x || last[1] !== y) points.push([x, y]);
   }
@@ -40,15 +40,16 @@ function pointsOf(line: string): Point[] {
 }
 
 /** Whether any point of the works is within the distance we cover. */
-const isNear = (lines: Point[][]) => lines.some((line) => line.some(([x, y]) => Math.hypot(x, y) <= area.roadsKm * 100));
+const isNear = (area: Area, lines: Point[][]) => lines.some((line) => line.some(([x, y]) => Math.hypot(x, y) <= area.roadsKm * 100));
 
 /** Spells out road-worker shorthand, and drops marker posts such as "(86/7a to 90/9a)". */
 export const plainTitle = (comment: string) =>
   comment.replace(/\(\s*\d+\/\d+[^)]*\)/g, "").replace(/\bJct\b/g, "junction").replace(/\bRBT\b/g, "roundabout")
     .replace(/\s+/g, " ").trim();
 
-export function parseClosures(pages: ClosureResponse[], now = new Date()): ClosureItem[] {
+export function parseClosures(area: Area, pages: ClosureResponse[], now = new Date()): ClosureItem[] {
   const until = now.getTime() + DAYS * DAY;
+  const { url, licence } = sourceOf("road-closures", area);
   const found = new Map<string, ClosureItem>();
   for (const works of pages.flatMap((p) => p.D2Payload.situation).flatMap((s) => s.situationRecord).flatMap((r) => Object.values(r))) {
     const { validityStatus: status, validityTimeSpecification: time } = works.validity;
@@ -57,8 +58,8 @@ export function parseClosures(pages: ClosureResponse[], now = new Date()): Closu
     const from = new Date(time.overallStartTime);
     const to = new Date(time.overallEndTime);
     if (to <= now || from.getTime() > until) continue;
-    const lines = valuesOf(works.locationReference, "posList").map(pointsOf);
-    if (!isNear(lines)) continue;
+    const lines = valuesOf(works.locationReference, "posList").map((line) => pointsOf(area, line));
+    if (!isNear(area, lines)) continue;
 
     const places = [...new Set(valuesOf(works.locationReference, "locationDescription"))];
     const comment = works.generalPublicComment?.[0]?.comment ?? places[0] ?? "Road closure";
@@ -72,8 +73,8 @@ export function parseClosures(pages: ClosureResponse[], now = new Date()): Closu
       type: "closure" as const,
       date: from.toISOString(),
       title,
-      link: sources["road-closures"].url,
-      licence: sources["road-closures"].licence,
+      link: url,
+      licence,
       details: { where, times: [], closed: false, lines: [] },
     };
     const slot = { from: from.toISOString(), to: to.toISOString() };
@@ -92,7 +93,8 @@ export function parseClosures(pages: ClosureResponse[], now = new Date()): Closu
   return [...found.values()].sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
 }
 
-export async function collectClosures(now = new Date()) {
+/** One check covers the whole country, so it does every town at once. */
+export async function collectClosures(areas: Area[], now = new Date()) {
   const key = process.env.NATIONAL_HIGHWAYS_KEY;
   if (!key) throw new Error("NATIONAL_HIGHWAYS_KEY is not set");
   const stamp = (ms: number) => new Date(ms).toISOString().slice(0, 19);
@@ -109,5 +111,5 @@ export async function collectClosures(now = new Date()) {
     pages.push((await res.json()) as ClosureResponse);
     url = res.headers.get("x-next");
   }
-  return { items: parseClosures(pages, now) };
+  return new Map(areas.map((area) => [area.slug, parseClosures(area, pages, now)]));
 }

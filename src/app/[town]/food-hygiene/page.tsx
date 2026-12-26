@@ -3,16 +3,18 @@ import { HygieneExplorer, RatingChanges } from "@/components/hygiene-list";
 import { ArticleHead, Provenance, Section, Unavailable } from "@/components/ui";
 import { getHygiene, getRatingChanges } from "@/lib/items";
 import { toSaved } from "@/lib/ratings";
+import { areaFrom } from "@/lib/town";
 
 export const metadata: Metadata = { title: "Food hygiene" };
 
-export default async function FoodHygiene() {
-  const [hygiene, changes] = await Promise.all([getHygiene(), getRatingChanges()]);
+export default async function FoodHygiene({ params }: PageProps<"/[town]/food-hygiene">) {
+  const area = await areaFrom(params);
+  const [hygiene, changes] = await Promise.all([getHygiene(area), getRatingChanges(area)]);
   const counts = hygiene.counts;
   const total = counts ? Object.values(counts).reduce((a, b) => a + b, 0) : 0;
   const title = counts && total
-    ? `${Math.round(((counts["5"] ?? 0) / total) * 100)}% of Ashford's rated food businesses have the top score`
-    : "Food hygiene ratings in Ashford";
+    ? `${Math.round(((counts["5"] ?? 0) / total) * 100)}% of ${area.name}'s rated food businesses have the top score`
+    : `Food hygiene ratings in ${area.name}`;
   return (
     <>
       <ArticleHead section="Food hygiene" results={[hygiene]} title={title}>
@@ -21,12 +23,12 @@ export default async function FoodHygiene() {
       </ArticleHead>
       <div className="gutter grid gap-14 py-12 lg:grid-cols-[2fr_1fr]">
         <Section title="Find a business">
-          {hygiene.status === "unavailable" ? <Unavailable result={hygiene} /> : <HygieneExplorer items={hygiene.items.map(toSaved)} />}
+          {hygiene.status === "unavailable" ? <Unavailable result={hygiene} /> : <HygieneExplorer town={area.slug} items={hygiene.items.map(toSaved)} />}
           <Provenance result={hygiene} />
         </Section>
         <div className="grid content-start gap-14">
           {counts && total > 0 && (
-            <Section title="Ratings across the borough">
+            <Section title={`Ratings across the ${area.council}`}>
               <ul className="grid gap-3">
                 {["5", "4", "3", "2", "1", "0"].map((r) => (
                   <li key={r}>
@@ -40,7 +42,7 @@ export default async function FoodHygiene() {
           {changes.length > 0 && (
             <Section title="Changed ratings">
               <p className="mb-4 text-soft">Businesses whose score changed at their latest inspection, since we began keeping records.</p>
-              <RatingChanges changes={changes.slice(0, 20)} />
+              <RatingChanges town={area.slug} changes={changes.slice(0, 20)} />
             </Section>
           )}
         </div>

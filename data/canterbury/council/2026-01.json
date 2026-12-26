@@ -1,0 +1,107 @@
+[
+  {
+    "id": "meeting:canterbury:a82aa2a2802228a202828a2888128a9a",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-01-22",
+    "title": "Overview Committee",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=a82aa2a2802228a202828a2888128a9a",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Overview Committee",
+      "meetingDate": "2026-01-22"
+    }
+  },
+  {
+    "id": "meeting:canterbury:a880208082a82208028220882a92020d",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-01-21",
+    "title": "Audit Committee",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=a880208082a82208028220882a92020d",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Audit Committee",
+      "meetingDate": "2026-01-21"
+    }
+  },
+  {
+    "id": "meeting:canterbury:22880a8222008a02028280a2008cc3e5",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-01-19",
+    "title": "Cabinet",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=22880a8222008a02028280a2008cc3e5",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Cabinet",
+      "meetingDate": "2026-01-19"
+    }
+  },
+  {
+    "id": "meeting:canterbury:a882028020020a2a0282a8a080180284",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-01-16",
+    "title": "Whitstable Harbour Board",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=a882028020020a2a0282a8a080180284",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Whitstable Harbour Board",
+      "meetingDate": "2026-01-16"
+    }
+  },
+  {
+    "id": "meeting:canterbury:8002a820a2a0282a0282a8280a8e1d3a",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-01-15",
+    "title": "Scrutiny Committee",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=8002a820a2a0282a0282a8280a8e1d3a",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Scrutiny Committee",
+      "meetingDate": "2026-01-15"
+    }
+  },
+  {
+    "id": "meeting:canterbury:a88880808a8202a202828a8082b20203",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-01-08",
+    "title": "Council",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=a88880808a8202a202828a8082b20203",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Council",
+      "meetingDate": "2026-01-08"
+    }
+  },
+  {
+    "id": "meeting:canterbury:a88a008080a2a2820282828a8a120200",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-01-06",
+    "title": "Planning Committee",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=a88a008080a2a2820282828a8a120200",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Planning Committee",
+      "meetingDate": "2026-01-06"
+    }
+  }
+]

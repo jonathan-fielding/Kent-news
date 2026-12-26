@@ -1,0 +1,62 @@
+[
+  {
+    "id": "meeting:canterbury:820a0200082808280282282028241484",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-08-25",
+    "title": "Decision Notices",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=820a0200082808280282282028241484",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Decision Notices",
+      "meetingDate": "2026-08-25"
+    }
+  },
+  {
+    "id": "meeting:canterbury:82202008a822002802822800882e3409",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-08-25",
+    "title": "Decision Notices",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=82202008a822002802822800882e3409",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Decision Notices",
+      "meetingDate": "2026-08-25"
+    }
+  },
+  {
+    "id": "meeting:canterbury:82220aa282882a08028220a822869ea0",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-08-25",
+    "title": "Decision Notices",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=82220aa282882a08028220a822869ea0",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Decision Notices",
+      "meetingDate": "2026-08-25"
+    }
+  },
+  {
+    "id": "meeting:canterbury:82088aaa0a8228820282822882a4bea7",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-08-20",
+    "title": "Decision Notices",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=82088aaa0a8228820282822882a4bea7",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Decision Notices",
+      "meetingDate": "2026-08-20"
+    }
+  }
+]

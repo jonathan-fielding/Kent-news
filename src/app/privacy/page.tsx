@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { Shell } from "@/components/shell";
 import { ArticleHead, Section } from "@/components/ui";
-import { sources } from "@/lib/config";
+import { hygieneSource } from "@/lib/config";
 
 export const metadata: Metadata = { title: "Privacy" };
 
@@ -10,9 +11,9 @@ const UPDATED = "25 December 2026";
 const link = "underline underline-offset-4";
 
 export default function Privacy() {
-  const ratings = sources["food-hygiene"];
+  const ratings = hygieneSource;
   return (
-    <>
+    <Shell>
       <ArticleHead section="Privacy" title="We don’t track you" byline={`Last updated ${UPDATED}`}>
         There are no accounts, cookies, adverts or analytics here. This page covers the little personal
         information that is involved in running the site.
@@ -66,6 +67,6 @@ export default function Privacy() {
           </Section>
         </div>
       </div>
-    </>
+    </Shell>
   );
 }

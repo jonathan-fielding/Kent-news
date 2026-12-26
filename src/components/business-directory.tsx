@@ -9,7 +9,7 @@ import { HygieneRows } from "./hygiene-list";
 const BATCH = 50;
 
 /** Expects items in the order to list them. */
-export function BusinessDirectory({ items }: { items: SavedRating[] }) {
+export function BusinessDirectory({ town, items }: { town: string; items: SavedRating[] }) {
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState("");
   const [limit, setLimit] = useState(BATCH);
@@ -43,7 +43,7 @@ export function BusinessDirectory({ items }: { items: SavedRating[] }) {
         </label>
       </div>
       <p role="status" className="mb-4 text-base text-soft">Showing {shown.length.toLocaleString("en-GB")} of {plural(matches.length, "business", "businesses")}, A to Z</p>
-      {shown.length ? <HygieneRows items={shown} /> : <p>No businesses match. Try a shorter search or all types.</p>}
+      {shown.length ? <HygieneRows town={town} items={shown} /> : <p>No businesses match. Try a shorter search or all types.</p>}
       {shown.length < matches.length && (
         <button
           type="button" onClick={() => setLimit(limit + BATCH)}

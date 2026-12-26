@@ -1,0 +1,107 @@
+[
+  {
+    "id": "meeting:canterbury:88a22a0a08280aa802822aa02830a5fc",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-10-22",
+    "title": "Council",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=88a22a0a08280aa802822aa02830a5fc",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Council",
+      "meetingDate": "2026-10-22"
+    }
+  },
+  {
+    "id": "meeting:canterbury:8a28a08a22282228028228882898a71b",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-10-20",
+    "title": "Joint Transportation Board",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=8a28a08a22282228028228882898a71b",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Joint Transportation Board",
+      "meetingDate": "2026-10-20"
+    }
+  },
+  {
+    "id": "meeting:canterbury:aa20822028222a2a0282a8a8882808c7",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-10-15",
+    "title": "Companies Advisory Committee",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=aa20822028222a2a0282a8a8882808c7",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Companies Advisory Committee",
+      "meetingDate": "2026-10-15"
+    }
+  },
+  {
+    "id": "meeting:canterbury:8a2a28a82202a00a0282a00a80982f38",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-10-13",
+    "title": "Planning Committee",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=8a2a28a82202a00a0282a00a80982f38",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Planning Committee",
+      "meetingDate": "2026-10-13"
+    }
+  },
+  {
+    "id": "meeting:canterbury:800000080808a82a0282a82a20243511",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-10-09",
+    "title": "Whitstable Harbour Board",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=800000080808a82a0282a82a20243511",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Whitstable Harbour Board",
+      "meetingDate": "2026-10-09"
+    }
+  },
+  {
+    "id": "meeting:canterbury:8a8022a00a2aa8220282882aa8b00f8d",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-10-08",
+    "title": "Overview Committee",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=8a8022a00a2aa8220282882aa8b00f8d",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Overview Committee",
+      "meetingDate": "2026-10-08"
+    }
+  },
+  {
+    "id": "meeting:canterbury:220a00a820a088a802822a220a0c6e04",
+    "source": "canterbury-committees",
+    "area": "canterbury",
+    "type": "meeting",
+    "date": "2026-10-05",
+    "title": "Cabinet",
+    "link": "https://canterbury.qualigraf.co.uk/user/agenda/action=view/ag=220a00a820a088a802822a220a0c6e04",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Meeting",
+      "committee": "Cabinet",
+      "meetingDate": "2026-10-05"
+    }
+  }
+]

@@ -1,12 +1,15 @@
-export type SourceId = "ashford-committees" | "ea-floods" | "ea-rivers" | "food-hygiene" | "police-data" | "road-closures";
+import type { Area } from "./config";
 
-/** East and south of the town centre, in units of 10 m. */
+export type SourceId = "ashford-committees" | "canterbury-committees" | "ea-floods" | "ea-rivers" | "food-hygiene" | "police-data" | "road-closures";
+
+/** East and south of the centre, in units of 10 m. */
 export type Point = [x: number, y: number];
 
 /** Columns every item shares. This is the shape of the future `items` table. */
 type Base = {
   id: string;
   source: SourceId;
+  /** The slug of the town. */
   area: string;
   /** ISO date or date-time. */
   date: string;
@@ -18,7 +21,8 @@ type Base = {
 export type MeetingItem = Base & {
   type: "meeting";
   details: {
-    document: "Agenda" | "Minutes" | "Decision" | "Update";
+    /** "Meeting" is the meeting itself, dated by when it is held. The rest are papers, dated by when they were published. */
+    document: "Agenda" | "Minutes" | "Decision" | "Update" | "Meeting";
     committee: string;
     /** YYYY-MM-DD, when the title gives it. */
     meetingDate: string | null;
@@ -92,6 +96,8 @@ export type Item = MeetingItem | FloodItem | RiverItem | HygieneItem | CrimeItem
 
 export type SourceResult<T extends Item = Item> = {
   source: SourceId;
+  /** The town it covers. */
+  area: Area;
   /** "saved" means the check failed and these are the last items saved in data/. */
   status: "live" | "saved" | "sample" | "unavailable";
   checkedAt: string;
