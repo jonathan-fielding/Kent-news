@@ -58,8 +58,7 @@ for crime and collisions.
 
 1. Add an entry to `areas` in `src/lib/config.ts`.
 2. Add the town to `MAPS` in `scripts/make-map.py`, make its map, and import the map in `src/lib/map.ts`.
-3. Optionally, draw a scene for its front page in `src/components/scene.tsx`.
-4. Run `npm run collect` to save its first data. For older council papers, see below.
+3. Run `npm run collect` to save its first data. For older council papers, see below.
 
 ## Saved data
 
