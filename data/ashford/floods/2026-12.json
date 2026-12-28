@@ -1,5 +1,69 @@
 [
   {
+    "id": "flood:http://environment.data.gov.uk/flood-monitoring/id/floods/064WAT1MedEst@2026-12-28T16:47:00.000Z@4",
+    "source": "ea-floods",
+    "area": "ashford",
+    "type": "flood",
+    "date": "2026-12-28T16:47:00.000Z",
+    "title": "Tidal Medway, Medway estuary and Isle of Grain",
+    "link": "https://check-for-flooding.service.gov.uk/target-area/064WAT1MedEst",
+    "licence": "Open Government Licence v3.0",
+    "details": {
+      "level": 4,
+      "severity": "Warning no longer in force",
+      "water": "River Medway",
+      "local": false
+    }
+  },
+  {
+    "id": "flood:http://environment.data.gov.uk/flood-monitoring/id/floods/064WAT1ThamesEst@2026-12-28T16:47:00.000Z@4",
+    "source": "ea-floods",
+    "area": "ashford",
+    "type": "flood",
+    "date": "2026-12-28T16:47:00.000Z",
+    "title": "Coast from Dartford to Allhallows",
+    "link": "https://check-for-flooding.service.gov.uk/target-area/064WAT1ThamesEst",
+    "licence": "Open Government Licence v3.0",
+    "details": {
+      "level": 4,
+      "severity": "Warning no longer in force",
+      "water": "River Thames",
+      "local": false
+    }
+  },
+  {
+    "id": "flood:http://environment.data.gov.uk/flood-monitoring/id/floods/064WAC1ShepSwale@2026-12-28T16:46:00.000Z@4",
+    "source": "ea-floods",
+    "area": "ashford",
+    "type": "flood",
+    "date": "2026-12-28T16:46:00.000Z",
+    "title": "Isle of Sheppey and coast from Kemsley to Seasalter",
+    "link": "https://check-for-flooding.service.gov.uk/target-area/064WAC1ShepSwale",
+    "licence": "Open Government Licence v3.0",
+    "details": {
+      "level": 4,
+      "severity": "Warning no longer in force",
+      "water": "English Channel, The Swale",
+      "local": false
+    }
+  },
+  {
+    "id": "flood:http://environment.data.gov.uk/flood-monitoring/id/floods/064WAC1WhitMar@2026-12-28T16:46:00.000Z@4",
+    "source": "ea-floods",
+    "area": "ashford",
+    "type": "flood",
+    "date": "2026-12-28T16:46:00.000Z",
+    "title": "Coast from Whitstable to Margate",
+    "link": "https://check-for-flooding.service.gov.uk/target-area/064WAC1WhitMar",
+    "licence": "Open Government Licence v3.0",
+    "details": {
+      "level": 4,
+      "severity": "Warning no longer in force",
+      "water": "North Sea",
+      "local": false
+    }
+  },
+  {
     "id": "flood:http://environment.data.gov.uk/flood-monitoring/id/floods/064WAT1MedEst@2026-12-27T16:48:00.000Z@3",
     "source": "ea-floods",
     "area": "ashford",
