@@ -6,7 +6,7 @@ import { hygieneSource } from "@/lib/config";
 export const metadata: Metadata = { title: "Privacy" };
 
 /** Change this whenever the wording below changes. */
-const UPDATED = "25 December 2026";
+const UPDATED = "28 December 2026";
 
 const link = "underline underline-offset-4";
 
@@ -46,10 +46,29 @@ export default function Privacy() {
             </p>
           </Section>
 
+          <Section title="Planning applications">
+            <p>
+              We write about larger planning applications, using public records gathered by{" "}
+              <a className={link} href="https://www.planit.org.uk/">PlanIt</a>. We show the council&apos;s description,
+              the site&apos;s address without its postcode, and a map. These can sometimes identify a person. We leave out
+              names, and don&apos;t write about works to a single home.
+            </p>
+            <p>We keep saved copies in a public archive on GitHub, and its older versions remain there.</p>
+          </Section>
+
+          <Section title="Maps on planning stories">
+            <p>
+              The street map on a planning story is loaded from the{" "}
+              <a className={link} href="https://osmfoundation.org/">OpenStreetMap Foundation</a>. When you open such a
+              page, it receives your IP address, details of your browser and which part of the map you look at, as set out
+              in <a className={link} href="https://osmfoundation.org/wiki/Privacy_Policy">its privacy policy</a>.
+            </p>
+          </Section>
+
           <Section title="Our legal reason">
             <p>
               We rely on legitimate interests: running a secure, working website, and making public information about
-              local food businesses easier to find.
+              local food businesses and building plans easier to find.
             </p>
           </Section>
 
@@ -61,7 +80,7 @@ export default function Privacy() {
               <a className={link} href="https://ico.org.uk/make-a-complaint/">takes complaints</a>.
             </p>
             <p>
-              If a rating or business name is wrong, ask the council that carried out the inspection to correct it. Our
+              If a planning record is wrong, ask the council to correct it. If a rating or business name is wrong, ask the council that carried out the inspection to correct it. Our
               listings pick up changes to the agency’s register automatically.
             </p>
           </Section>

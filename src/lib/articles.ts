@@ -11,6 +11,8 @@ import { previousMonth } from "./collectors/police";
 import { areas, collisionSource, hygieneSource, site, type Area } from "./config";
 import { monthName, plural, shortDateYear } from "./format";
 import { readCollisionYears, readCrimeMonths } from "./history";
+import { decisionWord, summaryOf, type Application } from "./planning";
+import { readApplications } from "./planning-store";
 import { readInspections, type RatingChange } from "./ratings";
 import type { FloodItem, MeetingItem } from "./types";
 
@@ -19,7 +21,7 @@ export type Article = {
   slug: string;
   /** The event it reports, so it is only written once. */
   key: string;
-  section: "Council" | "Crime" | "Flooding" | "Food hygiene" | "Roads";
+  section: "Council" | "Crime" | "Flooding" | "Food hygiene" | "Roads" | "Planning";
   /** Town slugs. None means the whole county. */
   towns: string[];
   /** ISO date-time. */
@@ -28,6 +30,8 @@ export type Article = {
   standfirst: string;
   body: string[];
   source: { name: string; url: string };
+  /** Planning only: the reference of the application, whose map and status the page shows. */
+  application?: string;
   /** The number a revision would change. */
   figure?: number;
   /** Flood notices only: the places covered and how serious (1 is worst). */
@@ -81,6 +85,37 @@ export function councilDrafts(area: Area, items: MeetingItem[], now: string): Dr
       Minutes: [`${area.name} council publishes minutes: ${committee}`, `${council} has published minutes of ${committee}${meeting}.`],
     }[document];
     return [{ ...base, headline: meetingDate ? `${headline}, ${shortDateYear(meetingDate)}` : headline, standfirst, body: [readIt] }];
+  });
+}
+
+/* Planning */
+
+/** One article when an application arrives, and another when it is decided or withdrawn. */
+export function planningDrafts(area: Area, applications: Application[]): Draft[] {
+  const council = area.committees.publisher;
+  return applications.flatMap((a): Draft[] => {
+    const base = { section: "Planning" as const, towns: [area.slug], application: a.id, source: { name: council, url: a.link } };
+    const at = a.address ? ` at ${a.address}` : ` in the ${area.council}`;
+    const key = `planning:${area.slug}:${a.id}`;
+    const received: Draft = {
+      ...base,
+      key,
+      published: new Date(a.received).toISOString(),
+      headline: `Plans submitted: ${summaryOf(a)}`,
+      standfirst: `${council} has received an application for a site${at}.`,
+      body: [`The application says: “${a.description.replace(/\.$/, "")}.”`],
+    };
+    const word = decisionWord(a);
+    if (!word || !a.decided) return [received];
+    const outcome = word === "Withdrawn" ? "has been withdrawn" : `was ${word.toLowerCase()}`;
+    return [received, {
+      ...base,
+      key: `${key}:decision`,
+      published: new Date(a.decided).toISOString(),
+      headline: `${word}: ${summaryOf(a)}`,
+      standfirst: `An application for a site${at} ${outcome}, ${council}'s records show.`,
+      body: [`The application said: “${a.description.replace(/\.$/, "")}.”`],
+    }];
   });
 }
 
@@ -261,6 +296,7 @@ export async function writeArticles(now = new Date().toISOString()) {
 
   for (const area of areas) {
     drafts.push(...councilDrafts(area, await readArchive<MeetingItem>(area, "council"), now));
+    drafts.push(...planningDrafts(area, await readApplications(area)));
     drafts.push(...hygieneDrafts(area, await readInspections(area), now));
     notices.push(...await readArchive<FloodItem>(area, "floods"));
 

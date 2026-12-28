@@ -41,6 +41,16 @@ const art: Record<Article["section"], React.ReactNode> = {
       <path d="M40 140h60m30 18h50m80-20h34" stroke="#ffe3d2" strokeWidth="3" strokeLinecap="round" />
     </>
   ),
+  Planning: (
+    <>
+      <rect width="320" height="180" fill="#f7b79a" /><path d="M0 140h320v40H0Z" fill="#8a2239" />
+      <path d="M52 140V92l44-30 44 30v48Z" fill="#a33145" /><path d="M84 140v-30h24v30Z" fill="#4e0c20" />
+      <path d="M214 140V30h9v110Zm-40-102h116v8H174Z" fill="#4e0c20" /><path d="M188 46h4v34h-4Z" fill="#4e0c20" />
+      <path d="M176 80h28v18h-28Z" fill="#0d6d8c" />
+      <path d="M150 140v-24h50v24Zm58 0v-12h60v12Z" fill="#d3645a" />
+      <path d="M0 150h320v5H0Z" fill="#ffd08f" />
+    </>
+  ),
   "Food hygiene": (
     <>
       <rect width="320" height="180" fill="#f3a48b" />

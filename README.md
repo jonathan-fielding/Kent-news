@@ -15,6 +15,7 @@ Each source has a collector in `src/lib/collectors`. Every collector returns the
 | Page | Source |
 | --- | --- |
 | Council | Ashford: committee RSS. Canterbury: the list behind the council's public meetings calendar |
+| Planning | Medium and Large applications from [PlanIt](https://www.planit.org.uk/api/), with what is nearby from OpenStreetMap |
 | Flooding | Environment Agency warnings and river levels |
 | Food hygiene | Food Standards Agency ratings |
 | Businesses | A directory of every rated food business, with a page for each, from the same ratings |
@@ -44,6 +45,7 @@ shown under `/news`. `npm run articles` does the same without fetching. The word
 | Month of crime figures | One per town |
 | Year of collision figures | One per town, final figures only |
 | Flood notices | One per day and severity, leaving out places reported in the past three days |
+| Planning application | One when it arrives, and one when it is decided or withdrawn |
 | Hygiene ratings | A round-up per town for each finished week. Low scorers are never named |
 
 An article is dated by when its source published the news, not when we fetched it. For crime that is the date on the
@@ -65,6 +67,9 @@ for crime and collisions.
 `.github/workflows/collect.yml` runs `npm run collect` twice a day and commits anything new to `data/<town>`.
 Each commit to `main` redeploys the site. A source that fails saves nothing, and does not stop the others.
 
+- `planning/applications.json`: each larger planning application, updated as it is decided. A run looks back 180 days.
+- `planning/nearby/<reference>.json`: streets, schools, surgeries and parks around a site, from OpenStreetMap data
+  (Open Database Licence). A run looks up 6 per town; `NEARBY=100 npm run collect` does them all.
 - `council/<YYYY-MM>.json`: council papers, or meetings for Canterbury once they have been held. Every run looks back 30 days, so a missed run catches up. Saved
   papers are never removed.
 - `hygiene/ratings.json`: the current rating of every rated business, one per line. Businesses that leave the
@@ -81,8 +86,26 @@ Each commit to `main` redeploys the site. A source that fails saves nothing, and
 To fetch older council papers, run `npm run collect -- 2025-01-01`.
 
 This repository is public and git keeps everything, so never save personal data here. For
-food businesses, that means the postcode district only. Business pages show no more than that either, and link to the
-agency for the address.
+food businesses and planning applications, that means the postcode district only. Business pages show no more than that
+either, and link to the agency for the address. Planning is the exception for place: larger schemes are saved with
+their site address, without the postcode, and a map point.
+
+## Planning
+
+`src/lib/collectors/planning.ts` decides what is written about: full or outline applications that PlanIt rates Medium
+or Large, leaving out works to a single home and requests about earlier permissions. Single homes that the council
+does not mark as householder applications are picked out by their wording, so check the list now and then.
+
+PlanIt asks for no more than one search a minute, and for a way to contact you: set the repository variable
+`PLANIT_CONTACT` to an address you are happy to send it.
+
+How good a site's position is depends on the council. Canterbury gives its own grid reference, so its maps have a
+marker. PlanIt has at best the postcode for Ashford, so its maps shade an area and say they are approximate, and some
+have no map at all. Ashford's [own planning map](https://www.ashford.gov.uk/planning-and-development/planning-datarecords/planning-interactive-maps/)
+has site outlines, but we have found no licence to reuse them.
+
+The street maps are [OpenStreetMap tiles](https://operations.osmfoundation.org/policies/tiles/), loaded by the
+reader's browser. That service is for light use, so a busier site would need another tile provider.
 
 ## Road closures
 
@@ -105,6 +128,6 @@ an invented flood warning.
 
 - Accidents, and roadworks on local roads. Local works need Street Manager, which pushes about a million
   messages a month for England. We found no free feed of live accidents.
-- Rail, buses and planning.
+- Rail and buses.
 - Alerts when a source goes quiet (the Sources page only displays it).
 - The weekly email digest and more towns.

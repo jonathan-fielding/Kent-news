@@ -6,12 +6,17 @@ import { collectHygiene } from "../src/lib/collectors/hygiene";
 import { collectCollisionYears, collisionReleases } from "../src/lib/collectors/collisions";
 import { collectCrimeMonths, crimeReleased } from "../src/lib/collectors/police";
 import { collectFloods } from "../src/lib/collectors/floods";
+import { collectNearby } from "../src/lib/collectors/nearby";
+import { collectPlanning } from "../src/lib/collectors/planning";
 import { collectRiverDays } from "../src/lib/collectors/rivers";
 import { areas, type Area } from "../src/lib/config";
 import { newestRiverDays, readCollisionYears, readCrimeMonths, saveCollisionYears, saveCrimeMonths, saveNotices, saveRiverDays } from "../src/lib/history";
+import { readApplications, readNearby, saveApplications, saveNearby } from "../src/lib/planning-store";
 import { saveRatings } from "../src/lib/ratings";
 
 const DAYS = 30;
+/** Map servers are slow to answer, so a run looks up a few sites and the next carries on. NEARBY=100 does them all. */
+const NEARBY_PER_RUN = Number(process.env.NEARBY) || 6;
 const arg = process.argv[2];
 const since = arg ? new Date(arg) : new Date(Date.now() - DAYS * 86_400_000);
 
@@ -46,6 +51,18 @@ const jobs: Record<string, (area: Area) => Promise<string>> = {
   async rivers(area) {
     const days = await collectRiverDays(area, await newestRiverDays(area));
     return `${days.length} gauge days checked, ${await saveRiverDays(area, days)} new or updated`;
+  },
+  async planning(area) {
+    const changed = await saveApplications(area, await collectPlanning(area));
+    let done = 0;
+    let waiting = 0;
+    for (const a of await readApplications(area)) {
+      if (!a.location?.exact || await readNearby(area, a)) continue;
+      if (done === NEARBY_PER_RUN) { waiting++; continue; }
+      await saveNearby(area, a, await collectNearby(a.location.lat, a.location.lng));
+      done++;
+    }
+    return `${changed} applications new or changed, ${done} sites looked up, ${waiting} still to do`;
   },
   async floods(area) {
     const { items } = await collectFloods(area);

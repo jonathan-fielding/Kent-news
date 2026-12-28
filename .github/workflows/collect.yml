@@ -15,7 +15,7 @@ jobs:
   collect:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -24,6 +24,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run collect
+        env:
+          # Sent to PlanIt, which asks for a way to get in touch. Set it under Settings, Variables.
+          PLANIT_CONTACT: ${{ vars.PLANIT_CONTACT }}
       - name: Commit new data
         # Keep what worked, even if another source failed.
         if: ${{ !cancelled() }}

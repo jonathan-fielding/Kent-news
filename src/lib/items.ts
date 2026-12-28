@@ -9,6 +9,8 @@ import { collectHygiene, savedHygiene } from "./collectors/hygiene";
 import { collectCrime } from "./collectors/police";
 import { collectRivers } from "./collectors/rivers";
 import { areas, type Area } from "./config";
+import type { Application } from "./planning";
+import { readApplications, readNearby } from "./planning-store";
 import { readCollisionYears, readCrimeMonths, readNotices, summariseRivers } from "./history";
 import { readInspections, readRatingChanges } from "./ratings";
 import { sampleClosures, sampleCrime, sampleFloods, sampleHygiene, sampleMeetings, sampleRivers } from "./sample";
@@ -94,6 +96,17 @@ export async function getInspections(area: Area) {
   "use cache";
   cacheLife("max");
   return readInspections(area);
+}
+/** Saved applications. They only change when a new commit deploys. */
+export async function getPlanning(area: Area) {
+  "use cache";
+  cacheLife("max");
+  return readApplications(area);
+}
+export async function getNearby(area: Area, application: Application) {
+  "use cache";
+  cacheLife("max");
+  return readNearby(area, application);
 }
 /** Written when data is collected, so they only change when a new commit deploys. */
 export async function getArticles() {

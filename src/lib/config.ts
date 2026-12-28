@@ -205,6 +205,15 @@ export const collisionSource = {
   refresh: "Every year, with early figures in November",
 };
 
+/** Collected twice a day and read from data/, as PlanIt limits how often it can be asked. */
+export const planningSource = {
+  name: "Planning applications",
+  publisher: "PlanIt",
+  url: "https://www.planit.org.uk/",
+  licence: "Free to reuse. Maps © OpenStreetMap contributors, Open Database Licence",
+  refresh: "Twice a day",
+};
+
 /** Publishers whose words we may not reuse, so we only send readers to them. */
 export const linkOuts = (towns: Area[]) => [
   ...towns.map((t) => ({ name: `${t.committees.publisher} news`, note: "Council announcements", url: t.councilNews })),

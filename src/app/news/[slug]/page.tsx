@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleList, placeNames } from "@/components/article-list";
+import { PlanningDetails } from "@/components/planning-details";
 import { SectionArt } from "@/components/section-art";
 import { Shell } from "@/components/shell";
 import { Section } from "@/components/ui";
@@ -50,8 +51,10 @@ export default async function ArticlePage({ params }: PageProps<"/news/[slug]">)
               <strong>Correction, {longDate(c.date)}:</strong> {c.note}
             </p>
           ))}
-          <SectionArt section={article.section} className="mt-6 block aspect-video w-full" />
+          {/* A planning story has a map, which says more than a picture would. */}
+          {!article.application && <SectionArt section={article.section} className="mt-6 block aspect-video w-full" />}
           {article.body.map((p) => <p key={p} className="mt-5 font-serif text-xl leading-relaxed">{p}</p>)}
+          {article.application && area && <PlanningDetails area={area} id={article.application} />}
           <p className="mt-8">
             <a href={article.source.url} className="font-semibold text-kent-ink underline underline-offset-4">
               See the source at {article.source.name}

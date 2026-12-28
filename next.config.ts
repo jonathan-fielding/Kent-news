@@ -10,7 +10,8 @@ const nextConfig: NextConfig = {
     // Town and county pages read the same files, and the front pages and Sources fall back to saved ratings too.
     "/": ["./data/*/hygiene/*.json", "./data/articles/*.json"],
     "/*": ["./data/*/hygiene/*.json", "./data/articles/*.json", "./data/*/collisions/*.json"],
-    "/news/*": ["./data/articles/*.json"],
+    "/news/*": ["./data/articles/*.json", "./data/*/planning/**/*.json"],
+    "{/*,}/planning": ["./data/*/planning/*.json", "./data/articles/*.json"],
     "/*/news": ["./data/articles/*.json"],
     "{/*,}/council": ["./data/*/council/*.json", "./data/articles/*.json"],
     "{/*,}/sources": ["./data/*/collisions/*.json", "./data/*/hygiene/*.json"],

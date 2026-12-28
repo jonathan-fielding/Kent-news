@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { ArticleHead, Section } from "@/components/ui";
-import { collisionSource, sourceOf, type Area } from "@/lib/config";
+import { collisionSource, planningSource, sourceOf, type Area } from "@/lib/config";
 import { dateTime, shortDate } from "@/lib/format";
 import { healthOf } from "@/lib/health";
 import { getAll, getCollisionYears, getNow } from "@/lib/items";
@@ -10,7 +10,7 @@ const rules = [
   ["Open data", "Where a source uses the Open Government Licence, we republish it with attribution."],
   ["Council and police news", "We link to it. We don't copy text or images without permission."],
   ["Crime and collisions", "Totals only. Nothing is generated about identifiable people."],
-  ["Personal data", "We leave out full addresses, and names of planning applicants and objectors."],
+  ["Personal data", "We leave out names of planning applicants and objectors. We give the site address of larger schemes, without its postcode, and don't write about works to a single home."],
   ["Automation", "Headlines come from fixed templates filled with source data. No AI writes them."],
 ];
 
@@ -71,6 +71,16 @@ export async function SourcesView({ area }: { area?: Area }) {
                 </div>}
               </Fragment>
             ))}
+          </div>
+        </Section>
+        <Section title="Also used on the Planning page">
+          <div className="grid gap-x-8 gap-y-1 md:grid-cols-[1.4fr_1fr_1fr]">
+            <div>
+              <a href={planningSource.url} className="text-lg font-semibold underline-offset-4 hover:underline">{planningSource.name}</a>
+              <p className="text-base text-soft">{planningSource.publisher}. Larger schemes put to {new Intl.ListFormat("en-GB").format(towns.map((t) => t.committees.publisher))}.</p>
+            </div>
+            <p className="text-base text-soft">Street maps are loaded from OpenStreetMap.</p>
+            <div className="text-base text-soft"><p>{planningSource.refresh}</p><p>{planningSource.licence}</p></div>
           </div>
         </Section>
         <Section title="How we use them">
