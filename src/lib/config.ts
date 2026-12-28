@@ -209,7 +209,6 @@ export const collisionSource = {
 export const planningSource = {
   name: "Planning applications",
   publisher: "PlanIt",
-  covers: (area: Area) => `Larger schemes put to ${area.committees.publisher}`,
   url: "https://www.planit.org.uk/",
   licence: "Free to reuse. Maps © OpenStreetMap contributors, Open Database Licence",
   refresh: "Twice a day",

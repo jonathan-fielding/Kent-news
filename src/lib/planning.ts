@@ -16,37 +16,29 @@ export type Application = {
   /** The last day for comments, when the council gives one. */
   commentsBy: string | null;
   homes: number | null;
+  /** The site's address as the council writes it, without the postcode. */
+  address: string;
   /** Postcode district only. */
   district: string;
-  /** A single point, not the site's boundary. */
-  location: { lat: number; lng: number } | null;
+  /**
+   * A single point, not the site's boundary. `exact` is the council's own grid reference. Otherwise it is only the
+   * middle of the site's postcode, which can be some way off.
+   */
+  location: { lat: number; lng: number; exact: boolean } | null;
   /** The council's page, or PlanIt's if it has none. */
   link: string;
 };
 
-/** What is drawn around a site, in metres east and south of it. */
-export type SiteMap = {
+/** What is around a site, only looked up where the position is the council's own. */
+export type Nearby = {
   lat: number;
   lng: number;
-  /** SVG paths. */
-  green: string;
-  water: string;
-  streams: string;
-  buildings: string;
-  lanes: string;
-  roads: string;
-  rail: string;
-  streets: { name: string; x: number; y: number }[];
-  /** Schools, surgeries and parks, nearest first. */
+  streets: string[];
+  /** Schools, surgeries and parks, nearest first. x and y are metres east and south of the site. */
   places: { name: string; kind: string; x: number; y: number; metres: number }[];
 };
 
-/** Half the width and height of a site map, in metres. */
-export const HALF_WIDTH = 500;
-export const HALF_HEIGHT = 375;
-
 export const applicationSlug = ({ id }: Pick<Application, "id">) => id.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-export const applicationPath = (town: string, a: Pick<Application, "id">) => `/${town}/planning/${applicationSlug(a)}`;
 
 const states: Record<string, string> = {
   Undecided: "Waiting for a decision",
@@ -70,10 +62,6 @@ export function summaryOf({ description }: Application, max = 80) {
   return `${text.slice(0, text.lastIndexOf(" ", max)).replace(/[,;:(]+$/, "")}…`;
 }
 
-export function headlineOf(a: Application) {
-  const lead = a.state === "Permitted" || a.state === "Conditions" ? "Approved" : a.state === "Rejected" ? "Refused" : a.state === "Withdrawn" ? "Withdrawn" : "Plans submitted";
-  return `${lead}: ${summaryOf(a)}`;
+export function decisionWord({ state }: Application) {
+  return state === "Permitted" || state === "Conditions" ? "Approved" : state === "Rejected" ? "Refused" : state === "Withdrawn" ? "Withdrawn" : null;
 }
-
-/** The day of the latest thing that happened to it. */
-export const newsDate = (a: Application) => a.decided ?? a.received;

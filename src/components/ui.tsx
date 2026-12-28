@@ -61,7 +61,9 @@ export function Unavailable({ result }: { result: SourceResult }) {
   );
 }
 
-export function MeetingList({ items, empty = "The council has published no papers in the past week." }: { items: MeetingItem[]; empty?: string }) {
+export function MeetingList({ items, empty = "The council has published no papers in the past week.", whose }: {
+  items: MeetingItem[]; empty?: string; /** Each town's council, to name it, on pages covering several. */ whose?: Record<string, string>;
+}) {
   if (!items.length) return <p>{empty}</p>;
   return (
     <ul className="divide-y divide-line">
@@ -71,6 +73,7 @@ export function MeetingList({ items, empty = "The council has published no paper
             {m.details.document === "Meeting" ? m.title : `${m.details.committee}: ${m.details.document.toLowerCase()}`}
           </a>
           <p className="text-base text-soft">
+            {whose && `${whose[m.area]}. `}
             {m.details.document === "Meeting" ? `Meeting on ${shortDate(m.date)}` : (
               <>{m.details.meetingDate && `Meeting of ${shortDate(m.details.meetingDate)}. `}Published {shortDate(m.date)}</>
             )}

@@ -1,7 +1,15 @@
-import type { Story } from "@/lib/stories";
+import type { Article } from "@/lib/articles";
 
 /** Simple stand-ins for photographs. Decorative: the headline carries the meaning. */
-const art: Record<Story["section"], React.ReactNode> = {
+const art: Record<Article["section"], React.ReactNode> = {
+  Roads: (
+    <>
+      <rect width="320" height="180" fill="#f0927a" /><circle cx="250" cy="56" r="24" fill="#ffd9b8" />
+      <path d="M0 108c80-22 190-28 320-4v76H0Z" fill="#b63c48" />
+      <path d="M128 98h40l92 82H40Z" fill="#4e0c20" />
+      <path d="M147 110h5l1 14h-7Zm-2 26h11l2 20h-15Zm-3 34h18l1 10h-20Z" fill="#ffe3d2" />
+    </>
+  ),
   Council: (
     <>
       <rect width="320" height="180" fill="#f0927a" /><circle cx="262" cy="62" r="26" fill="#ffd9b8" />
@@ -54,7 +62,7 @@ const art: Record<Story["section"], React.ReactNode> = {
   ),
 };
 
-export function SectionArt({ section, className }: { section: Story["section"]; className?: string }) {
+export function SectionArt({ section, className }: { section: Article["section"]; className?: string }) {
   return (
     <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" className={className} aria-hidden>{art[section]}</svg>
   );

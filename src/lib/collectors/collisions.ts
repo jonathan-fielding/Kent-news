@@ -17,7 +17,22 @@ export type CollisionYear = {
   serious: number;
   slight: number;
   roads: { name: string; count: number }[];
+  /** The day the final figures were published, as YYYY-MM-DD. */
+  released?: string;
 };
+
+type Page = { details?: { change_history?: { public_timestamp: string; note: string }[] } };
+
+/** When the publisher's page says each year's final figures were added. */
+export async function collisionReleases(): Promise<Map<number, string>> {
+  const response = await request("https://www.gov.uk/api/content/government/statistical-data-sets/road-safety-open-data");
+  return parseReleases(await response.json() as Page);
+}
+
+export const parseReleases = (page: Page) => new Map((page.details?.change_history ?? []).flatMap(({ note, public_timestamp }) => {
+  const year = /\b(\d{4}) final data/i.exec(note)?.[1];
+  return year ? [[Number(year), public_timestamp.slice(0, 10)] as const] : [];
+}));
 
 const SEVERITY = { "1": "fatal", "2": "serious", "3": "slight" } as const;
 const ROAD: Record<string, (n: string) => string> = { "1": (n) => `M${n}`, "2": (n) => `A${n}(M)`, "3": (n) => `A${n}`, "4": (n) => `B${n}` };

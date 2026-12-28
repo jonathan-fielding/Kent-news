@@ -16,7 +16,10 @@ type Row = {
   start_date: string | null;
   decided_date: string | null;
   consulted_date: string | null;
+  address: string | null;
   postcode: string | null;
+  /** Only there when the council gives its own grid reference. */
+  easting?: number | string | null;
   url: string | null;
   link: string;
   location: { coordinates: [lng: number, lat: number] } | null;
@@ -26,7 +29,11 @@ type Row = {
 export type PlanningResponse = { records: Row[]; total: number | null; error?: string };
 
 /** Only what we save. The full records hold addresses of applicants and agents. */
-const FIELDS = "uid,description,app_size,app_state,start_date,decided_date,consulted_date,postcode,url,link,location,kind:other_fields->application_type,homes:other_fields->n_dwellings";
+const FIELDS = "uid,description,app_size,app_state,start_date,decided_date,consulted_date,address,postcode,url,link,location,kind:other_fields->application_type,homes:other_fields->n_dwellings,easting:other_fields->easting";
+
+/** The district is saved on its own, and the full postcode not at all. */
+export const withoutPostcode = (address: string) =>
+  address.replace(/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/gi, "").replace(/\s+/g, " ").replace(/\s+,/g, ",").replace(/,(\s*,)+/g, ",").replace(/[\s,]+$/, "").trim();
 
 /** Questions about whether permission is needed, not requests for it. */
 const NOT_A_REQUEST = /screening|scoping|lawful|non[- ]material|variation|discharge/i;
@@ -70,8 +77,9 @@ export function parsePlanning({ records }: PlanningResponse): Application[] {
       decided: r.decided_date,
       commentsBy: r.consulted_date,
       homes,
+      address: withoutPostcode(r.address ?? ""),
       district: r.postcode?.trim().split(/\s+/)[0] ?? "",
-      location: r.location ? { lat: r.location.coordinates[1], lng: r.location.coordinates[0] } : null,
+      location: r.location ? { lat: r.location.coordinates[1], lng: r.location.coordinates[0], exact: Boolean(r.easting) } : null,
       link: r.url ?? r.link,
     }];
   });

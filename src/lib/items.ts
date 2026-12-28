@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife } from "next/cache";
 import { readArchive } from "./archive";
+import { readArticles } from "./articles";
 import { collectClosures } from "./collectors/closures";
 import { collectCommittees } from "./collectors/committees";
 import { collectFloods } from "./collectors/floods";
@@ -9,7 +10,7 @@ import { collectCrime } from "./collectors/police";
 import { collectRivers } from "./collectors/rivers";
 import { areas, type Area } from "./config";
 import type { Application } from "./planning";
-import { readApplications, readSiteMap } from "./planning-store";
+import { readApplications, readNearby } from "./planning-store";
 import { readCollisionYears, readCrimeMonths, readNotices, summariseRivers } from "./history";
 import { readInspections, readRatingChanges } from "./ratings";
 import { sampleClosures, sampleCrime, sampleFloods, sampleHygiene, sampleMeetings, sampleRivers } from "./sample";
@@ -96,15 +97,22 @@ export async function getInspections(area: Area) {
   cacheLife("max");
   return readInspections(area);
 }
+/** Saved applications. They only change when a new commit deploys. */
 export async function getPlanning(area: Area) {
   "use cache";
   cacheLife("max");
   return readApplications(area);
 }
-export async function getSiteMap(area: Area, application: Application) {
+export async function getNearby(area: Area, application: Application) {
   "use cache";
   cacheLife("max");
-  return readSiteMap(area, application);
+  return readNearby(area, application);
+}
+/** Written when data is collected, so they only change when a new commit deploys. */
+export async function getArticles() {
+  "use cache";
+  cacheLife("max");
+  return readArticles();
 }
 export async function getCrime(area: Area) {
   "use cache";

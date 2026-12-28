@@ -2,10 +2,10 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { readRows, writeRows } from "./archive";
 import type { Area } from "./config";
-import { applicationSlug, type Application, type SiteMap } from "./planning";
+import { applicationSlug, type Application, type Nearby } from "./planning";
 
 const FILE = "planning/applications.json";
-const mapFile = (area: Area, a: Application) => path.join(process.cwd(), "data", area.slug, "planning", "maps", `${applicationSlug(a)}.json`);
+const nearbyFile = (area: Area, a: Application) => path.join(process.cwd(), "data", area.slug, "planning", "nearby", `${applicationSlug(a)}.json`);
 
 /** Newest received first. */
 export const readApplications = (area: Area) => readRows<Application>(area, FILE);
@@ -19,18 +19,18 @@ export async function saveApplications(area: Area, found: Application[]) {
   return changed.length;
 }
 
-export async function readSiteMap(area: Area, a: Application): Promise<SiteMap | null> {
+export async function readNearby(area: Area, a: Application): Promise<Nearby | null> {
   try {
-    const map = JSON.parse(await readFile(mapFile(area, a), "utf8")) as SiteMap;
-    // A map drawn before the location was corrected would point at the wrong place.
-    return map.lat === a.location?.lat && map.lng === a.location?.lng ? map : null;
+    const nearby = JSON.parse(await readFile(nearbyFile(area, a), "utf8")) as Nearby;
+    // Anything looked up before the position was corrected is about the wrong place.
+    return a.location?.exact && nearby.lat === a.location.lat && nearby.lng === a.location.lng ? nearby : null;
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
     throw error;
   }
 }
 
-export async function saveSiteMap(area: Area, a: Application, map: SiteMap) {
-  await mkdir(path.dirname(mapFile(area, a)), { recursive: true });
-  await writeFile(mapFile(area, a), `${JSON.stringify(map)}\n`);
+export async function saveNearby(area: Area, a: Application, nearby: Nearby) {
+  await mkdir(path.dirname(nearbyFile(area, a)), { recursive: true });
+  await writeFile(nearbyFile(area, a), `${JSON.stringify(nearby)}\n`);
 }

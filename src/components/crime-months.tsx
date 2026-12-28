@@ -1,10 +1,9 @@
 import type { CrimeMonth } from "@/lib/collectors/police";
-import type { Area } from "@/lib/config";
 import { monthName } from "@/lib/format";
 import { Section } from "./ui";
 
 /** Monthly totals as columns from zero, with the same figures in a table. */
-export function CrimeMonths({ area, months }: { area: Area; months: CrimeMonth[] }) {
+export function CrimeMonths({ where, months }: { /** Such as "the town centre". */ where: string; months: CrimeMonth[] }) {
   const shown = months.slice(-36);
   if (shown.length < 2) return null;
   const step = 100;
@@ -12,7 +11,7 @@ export function CrimeMonths({ area, months }: { area: Area; months: CrimeMonth[]
   const ticks = [top, top / 2, 0];
   return (
     <Section title="Month by month">
-      <p className="mb-10 text-soft">Crimes and incidents recorded each month within a mile of the {area.centre}.</p>
+      <p className="mb-10 text-soft">Crimes and incidents recorded each month within a mile of {where}.</p>
       <div aria-hidden className="grid grid-cols-[auto_1fr] gap-x-2 text-sm text-soft">
         <div className="relative w-8 text-right tabular-nums">
           {ticks.map((t) => <span key={t} className="absolute right-0 translate-y-1/2" style={{ bottom: `${(t / top) * 100}%` }}>{t}</span>)}
