@@ -22,22 +22,43 @@ Each source has a collector in `src/lib/collectors`. Every collector returns the
 | Roads | National Highways planned closures, Department for Transport collision statistics |
 | Sources | Health, refresh schedule and licence for each source |
 
-Every page is under its town, such as `/canterbury/crime`, and the town's name in the header switches between them.
-`/` mixes the news from every town, with tags showing which towns each story is about. Flood stories cover the whole
-county, so they appear once, tagged with the towns they affect, or "Kent" if they affect none of ours. When stories
-matter equally, the towns take turns by day to come first. Addresses from before there was a second town, such as
-`/crime`, go to Ashford.
+The site is arranged by section and place. Every page for a town, such as `/canterbury/crime`, has one for the whole
+county, such as `/crime`, drawn by the same view in `src/views` with every town's data together. Figures are added up,
+leaving out any month or year that a town lacks. The place's name in the header switches between places. The front
+pages, `/` and `/<town>`, are built from the articles, newest first. Flood notices in force show above it, from the live source. Addresses below a section from before there was a
+second town, such as `/businesses/<name>`, go to Ashford.
 
 Canterbury's council uses Qualigraf, which has no feed or documented API. We read the same public list its calendar
 page does, so it could change without notice. It gives the date of each meeting but not when papers were published, so
 those pages list meetings instead.
 
+## Articles
+
+`npm run collect` also writes a news article for anything new in `data/`, saved in `data/articles/<YYYY-MM>.json` and
+shown under `/news`. `npm run articles` does the same without fetching. The wording is fixed sentences in
+`src/lib/articles.ts`, with no AI-written text.
+
+| New data | Article |
+| --- | --- |
+| Council paper, or a meeting that has been held | One each. A Modern.gov "issue" published with its decision is left out |
+| Month of crime figures | One per town |
+| Year of collision figures | One per town, final figures only |
+| Flood notices | One per day and severity, leaving out places reported in the past three days |
+| Hygiene ratings | A round-up per town for each finished week. Low scorers are never named |
+
+An article is dated by when its source published the news, not when we fetched it. For crime that is the date on the
+police's monthly download, and for collisions the date GOV.UK says the final figures were added. Without a date, the
+article waits.
+
+An article is never rewritten. If the police or the Department for Transport revise a figure, it gains a correction.
+The first run goes back 90 days for council papers and flood notices, and only as far as the newest month and year
+for crime and collisions.
+
 ## Adding a town
 
 1. Add an entry to `areas` in `src/lib/config.ts`.
 2. Add the town to `MAPS` in `scripts/make-map.py`, make its map, and import the map in `src/lib/map.ts`.
-3. Optionally, draw a scene for its front page in `src/components/scene.tsx`.
-4. Run `npm run collect` to save its first data. For older council papers, see below.
+3. Run `npm run collect` to save its first data. For older council papers, see below.
 
 ## Saved data
 

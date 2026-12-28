@@ -1,32 +1,25 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { sections } from "@/lib/sections";
 
-const links = [
-  ["", "Overview"],
-  ["/council", "Council"],
-  ["/flooding", "Flooding"],
-  ["/food-hygiene", "Food hygiene"],
-  ["/businesses", "Businesses"],
-  ["/crime", "Crime"],
-  ["/roads", "Roads"],
-] as const;
+const link = "px-3 py-2.5 text-base font-medium underline-offset-8 hover:underline aria-[current]:underline aria-[current]:decoration-2";
 
-export function NavLinks({ town }: { town: string }) {
+/** `section` is the path of the section an article belongs to, as its address doesn't say. */
+export function NavLinks({ town, section }: { town?: string; section?: string }) {
   const path = usePathname();
+  const home = town ? `/${town}` : "/";
+  const at = path.split("/")[town ? 2 : 1] ?? "";
+  const current = section ?? (at === "businesses" ? "food-hygiene" : at);
   return (
     <nav aria-label="Sections" className="-mx-3 flex flex-wrap max-xl:basis-full">
-      {links.map(([section, label]) => {
-        const href = `/${town}${section}`;
+      <Link href={home} aria-current={path === home ? "page" : undefined} className={link}>News</Link>
+      {sections.map((s) => {
+        const href = `${town ? `/${town}` : ""}/${s.path}`;
         return (
-        <Link
-          key={href}
-          href={href}
-          aria-current={path === href ? "page" : undefined}
-          className="px-3 py-2.5 text-base font-medium underline-offset-8 hover:underline aria-[current=page]:underline aria-[current=page]:decoration-2"
-        >
-          {label}
-        </Link>
+          <Link key={s.path} href={href} aria-current={path === href ? "page" : current === s.path ? "true" : undefined} className={link}>
+            {s.label}
+          </Link>
         );
       })}
     </nav>

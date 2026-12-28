@@ -3,8 +3,17 @@ import type { Area } from "./config";
 import type { HygieneItem } from "./types";
 
 /** `id` is the Food Standards Agency's own number for the business. */
-export type SavedRating = { id: string; business: string; kind: string; locality: string; date: string; rating: string };
-export type RatingChange = SavedRating & { previousRating: string; previousDate: string };
+export type SavedRating = {
+  id: string; business: string; kind: string; locality: string; date: string; rating: string;
+  /** The town's slug, set on pages that list several. Not saved. */
+  town?: string;
+};
+export type RatingChange = SavedRating & {
+  previousRating: string;
+  previousDate: string;
+  /** The day we first saw it. */
+  seen?: string;
+};
 
 const RATINGS = "hygiene/ratings.json";
 const CHANGES = "hygiene/changes.json";
@@ -38,7 +47,8 @@ export async function saveRatings(area: Area, items: HygieneItem[]) {
   if (!after.length || after.length < before.length * 0.8)
     throw new Error(`Only ${after.length} ratings, but ${before.length} are saved. Not saving.`);
   const changes = findChanges(before, after);
-  if (changes.length) await writeRows(area, CHANGES, [...(await readRows<RatingChange>(area, CHANGES)), ...changes]);
+  const seen = new Date().toISOString().slice(0, 10);
+  if (changes.length) await writeRows(area, CHANGES, [...(await readRows<RatingChange>(area, CHANGES)), ...changes.map((c) => ({ ...c, seen }))]);
   await writeRows(area, RATINGS, after);
   return { total: after.length, changed: changes.length };
 }

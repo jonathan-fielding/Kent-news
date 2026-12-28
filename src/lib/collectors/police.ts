@@ -39,7 +39,20 @@ const crimesIn = (area: Area, month: string) =>
 const categoryNames = async (month: string) =>
   new Map((await getJson<{ url: string; name: string }[]>(`${API}/crime-categories?date=${month}`)).map((c) => [c.url, c.name]));
 
-export type CrimeMonth = { month: string; total: number; categories: { name: string; count: number }[] };
+export type CrimeMonth = {
+  month: string;
+  total: number;
+  categories: { name: string; count: number }[];
+  /** The day the police published the figures, as YYYY-MM-DD. */
+  released?: string;
+};
+
+/** The API gives no publishing date, but each month's download is stamped with the day it was made. */
+export async function crimeReleased(month: string): Promise<string | undefined> {
+  const response = await fetch(`https://data.police.uk/data/archive/${month}.zip`, { method: "HEAD", signal: AbortSignal.timeout(30_000) });
+  const stamp = new Date(response.headers.get("last-modified") ?? "");
+  return response.ok && !Number.isNaN(stamp.getTime()) ? stamp.toISOString().slice(0, 10) : undefined;
+}
 
 /** Published months we have not saved, plus the newest three, because totals can be revised. */
 export async function collectCrimeMonths(area: Area, saved: Set<string>): Promise<CrimeMonth[]> {
