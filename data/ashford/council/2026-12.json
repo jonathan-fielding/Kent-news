@@ -1,5 +1,35 @@
 [
   {
+    "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5116&EVT=101&DT=A:Agenda published: Meeting of Tuesday, 12th January, 2027 10.30 am, Regulatory Committee",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-12-31T09:43:00.000Z",
+    "title": "Agenda published: Meeting of Tuesday, 12th January, 2027 10.30 am, Regulatory Committee",
+    "link": "https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5116&EVT=101&DT=A",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Agenda",
+      "committee": "Regulatory Committee",
+      "meetingDate": "2027-01-12"
+    }
+  },
+  {
+    "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5115&EVT=101&DT=A:Agenda published: Meeting of Tuesday, 12th January, 2027 10.00 am, Licensing Committee",
+    "source": "ashford-committees",
+    "area": "ashford",
+    "type": "meeting",
+    "date": "2026-12-31T09:36:00.000Z",
+    "title": "Agenda published: Meeting of Tuesday, 12th January, 2027 10.00 am, Licensing Committee",
+    "link": "https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5115&EVT=101&DT=A",
+    "licence": "Title and link only",
+    "details": {
+      "document": "Agenda",
+      "committee": "Licensing Committee",
+      "meetingDate": "2027-01-12"
+    }
+  },
+  {
     "id": "committee:https://ashford.moderngov.co.uk/ieListDocuments.aspx?MId=5103&EVT=101&DT=M:Minutes published: Meeting of Thursday, 17th December, 2026 7.00 pm, Council",
     "source": "ashford-committees",
     "area": "ashford",
