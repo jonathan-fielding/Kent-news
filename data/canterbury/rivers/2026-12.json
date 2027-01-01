@@ -148,5 +148,10 @@
 {"gauge":"E3401","name":"Little Stour at Littlebourne","date":"2026-12-30","low":-0.015,"average":-0.013,"high":-0.011,"readings":96},
 {"gauge":"E3951","name":"Great Stour at Horton weir","date":"2026-12-30","low":0.248,"average":0.271,"high":0.325,"readings":96},
 {"gauge":"E3966","name":"Great Stour at Vauxhall Bridge","date":"2026-12-30","low":0.17,"average":0.199,"high":0.254,"readings":96},
-{"gauge":"E4060","name":"Nailbourne at Bekesbourne","date":"2026-12-30","low":0.763,"average":0.765,"high":0.769,"readings":96}
+{"gauge":"E4060","name":"Nailbourne at Bekesbourne","date":"2026-12-30","low":0.763,"average":0.765,"high":0.769,"readings":96},
+{"gauge":"1003SO","name":"Great Stour at West Gate Gardens","date":"2026-12-31","low":0.36,"average":0.387,"high":0.418,"readings":96},
+{"gauge":"E3401","name":"Little Stour at Littlebourne","date":"2026-12-31","low":-0.014,"average":-0.012,"high":-0.01,"readings":96},
+{"gauge":"E3951","name":"Great Stour at Horton weir","date":"2026-12-31","low":0.326,"average":0.359,"high":0.4,"readings":96},
+{"gauge":"E3966","name":"Great Stour at Vauxhall Bridge","date":"2026-12-31","low":0.256,"average":0.313,"high":0.354,"readings":96},
+{"gauge":"E4060","name":"Nailbourne at Bekesbourne","date":"2026-12-31","low":0.762,"average":0.764,"high":0.766,"readings":96}
 ]
