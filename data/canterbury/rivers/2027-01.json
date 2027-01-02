@@ -1,0 +1,7 @@
+[
+{"gauge":"1003SO","name":"Great Stour at West Gate Gardens","date":"2027-01-01","low":0.361,"average":0.395,"high":0.457,"readings":72},
+{"gauge":"E3401","name":"Little Stour at Littlebourne","date":"2027-01-01","low":-0.014,"average":-0.002,"high":0.007,"readings":96},
+{"gauge":"E3951","name":"Great Stour at Horton weir","date":"2027-01-01","low":0.318,"average":0.374,"high":0.527,"readings":96},
+{"gauge":"E3966","name":"Great Stour at Vauxhall Bridge","date":"2027-01-01","low":0.278,"average":0.358,"high":0.52,"readings":96},
+{"gauge":"E4060","name":"Nailbourne at Bekesbourne","date":"2027-01-01","low":0.762,"average":0.766,"high":0.797,"readings":96}
+]

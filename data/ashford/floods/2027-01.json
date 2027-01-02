@@ -1,5 +1,21 @@
 [
   {
+    "id": "flood:http://environment.data.gov.uk/flood-monitoring/id/floods/064WAF7Darent@2027-01-01T22:04:00.000Z@3",
+    "source": "ea-floods",
+    "area": "ashford",
+    "type": "flood",
+    "date": "2027-01-01T22:04:00.000Z",
+    "title": "River Darent from Westerham to Dartford",
+    "link": "https://check-for-flooding.service.gov.uk/target-area/064WAF7Darent",
+    "licence": "Open Government Licence v3.0",
+    "details": {
+      "level": 3,
+      "severity": "Flood alert",
+      "water": "River Darent",
+      "local": false
+    }
+  },
+  {
     "id": "flood:http://environment.data.gov.uk/flood-monitoring/id/floods/064WAF324@2027-01-01T16:05:00.000Z@3",
     "source": "ea-floods",
     "area": "ashford",
